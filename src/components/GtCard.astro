@@ -1,0 +1,9 @@
+---
+const { qs = [], id = 'GT sample' } = Astro.props;
+---
+<button class="flip" type="button" aria-pressed="false" aria-label="Flip the General Trivia card">
+  <span class="inner">
+    <span class="face back"><span class="gt-back" style="display:block"><span class="in"><b>AUTOPHILES</b></span></span></span>
+    <span class="face front"><span class="card-face gt" style="display:block"><span class="in"><span class="t">General Trivia</span>{qs.map(q => <span class="q"><i>{q[0]}</i>{q[1]}</span>)}<span class="id">{id}</span></span></span></span>
+  </span>
+</button>

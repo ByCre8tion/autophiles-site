@@ -1,0 +1,11 @@
+---
+// A named photo slot. Shows the stand in photo, or a labeled placeholder when USE_STANDINS is off.
+import { USE_STANDINS, GEN } from '../data/media.js';
+const { k, alt = '', label = '', cls = '', eager = false, film = true, cap = '' } = Astro.props;
+const show = USE_STANDINS && k && GEN[k];
+---
+<div class:list={['slot', cls, { film }]} data-slot={k}>
+  {show ? <img src={`/media/gen/${k}.jpg`} data-gen={k} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" width="1600" height="2000" />
+        : <div class="ph" role="img" aria-label={alt || label}>{label || 'Photo slot'}<br/>{k}</div>}
+  {cap && <span class="cap">{cap}</span>}
+</div>

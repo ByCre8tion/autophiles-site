@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import { faq } from '../data/faq.js';
+---
+<Base title="FAQ | AUTOPHILES™" description="Pre-order, shipping, gameplay and legal questions.">
+  <section class="phero"><div class="wrap"><p class="label red">FAQ</p><h1 class="h1">Questions, answered</h1><p class="lead">Still stuck? Email <a class="link" href="mailto:info@autophilesgame.com">info@autophilesgame.com</a>.</p></div></section>
+  <section class="sec"><div class="wrap" style="max-width:960px">
+    <div class="chips" data-filter role="group" aria-label="Filter questions"><button class="chip" data-g="all" aria-pressed="true">All</button><button class="chip" data-g="preorders" aria-pressed="false">Pre-orders and shipping</button><button class="chip" data-g="game" aria-pressed="false">The game</button><button class="chip" data-g="else" aria-pressed="false">Everything else</button></div>
+    <Faq items={faq} />
+  </div></section>
+</Base>

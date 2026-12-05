@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Card Correction | AUTOPHILES™" description="Found a wrong answer? Tell us.">
+  <section class="phero grid-paper"><div class="wrap"><p class="label red">Card Correction</p><h1 class="h1">Found a wrong answer?</h1><p class="lead">Good. We want to know. Give us the card and what you think is wrong, with a source if you’ve got one. A real person checks every report.</p></div></section>
+  <section class="sec"><div class="wrap" style="max-width:760px">
+    <form class="form" data-form="correction" novalidate>
+      <div class="two"><label class="f">Name<input name="name" required autocomplete="name" /></label><label class="f">Email<input name="email" type="email" required autocomplete="email" /></label></div>
+      <div class="two"><label class="f">Card ID (printed on the card) or vehicle name<input name="card" required placeholder="DB-0011" autocapitalize="characters" autocorrect="off" /></label><label class="f">Question<select name="q" required><option value="">Choose one</option><option>Q1</option><option>Q2</option><option>Q3</option></select></label></div>
+      <label class="f">What’s wrong<textarea name="what" required></textarea></label>
+      <label class="f">Source link<input name="src" type="url" placeholder="https://" /></label>
+      <p class="ok" hidden tabindex="-1">Thanks for keeping us honest. We’ll follow up once we’ve checked it. (Demo)</p>
+      <button class="btn btn-primary" type="submit" style="justify-self:start">Submit correction</button>
+    </form>
+  </div></section>
+</Base>

@@ -1,0 +1,22 @@
+---
+// Pinned zoom: a small card grows to fill the screen while the camera pushes in from the workbench to the box to the cards,
+// then shrinks back. Pattern after 21st.dev hero-scrub; uses stills instead of a frame sequence (swap in frames later).
+import { GEN } from '../data/media.js';
+const stages = [
+  { k: 'product-workbench', cap: 'The fuel pump box' },
+  { k: 'product-sun', cap: 'Open it up' },
+  { k: 'cards-worn', cap: '200 trivia cards' },
+];
+---
+<section class="scrub" data-scrubzoom data-stages={JSON.stringify(stages.map(s => s.k))} aria-label="A closer look at the Starter Deck">
+  <div class="scrub-pin">
+    <p class="scrub-t t1" aria-hidden="true"><span>Analog</span></p>
+    <div class="scrub-card">
+      <canvas aria-hidden="true"></canvas>
+      <ol class="scrub-caps">{stages.map((s, i) => <li class:list={[{ on: i === 0 }]}><span class="n">0{i + 1}</span>{s.cap}</li>)}</ol>
+      <span class="scrub-note">Concept art. Final packaging may vary.</span>
+    </div>
+    <p class="scrub-t t2" aria-hidden="true"><span>is King</span></p>
+    <p class="scrub-hint label" aria-hidden="true">Scroll</p>
+  </div>
+</section>

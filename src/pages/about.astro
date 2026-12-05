@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import Photo from '../components/Photo.astro';
+---
+<Base title="About | AUTOPHILES™" description="Built by car people. Checked like it matters." nav="about">
+  <section class="phero"><div class="wrap"><p class="label red">About</p><h1 class="h1">Built by car people. Checked like it matters.</h1><p class="lead">AUTOPHILES started with the same thing every car argument starts with: somebody at the table insisting they were right. [FOUNDER TO CONFIRM origin story details]</p></div></section>
+  <section class="sec"><div class="wrap aik">
+    <Photo k="dad-son-garage" alt="Stand in photo: a father and son working on an old pickup" label="Photo slot: founder story" />
+    <div><p class="label">The game</p><Title lines={['So we built a game', 'that settles it.']} /><p class="lead" style="margin-top:16px">Three questions per card. A General Trivia deck about the whole car world. A Vehicle Trivia deck where the car is right there on the back, so you learn to recognize it. Coverage runs from prewar to modern EVs, and from America to Europe and Japan.</p></div>
+  </div></section>
+  <section class="sec kraft"><div class="wrap aik">
+    <div><p class="label">Two things we’re picky about</p><Title lines={['Accuracy.', 'And the feel.']} /><p class="lead" style="margin-top:16px">First, accuracy: every card is audited before it’s printed. Second, the feel: Analog is King. Our boxes look like the fuel pumps and parts boxes we grew up around, because a car game should feel like it came from a garage.</p><p style="margin-top:20px"><a class="link" href="/card-correction">Found a wrong answer?</a></p></div>
+    <div style="display:grid;place-items:center;min-height:240px"><div class="stamp lg"><small>AUTOPHILES</small><b>INSPECTED 07</b><small>ANALOG IS KING</small></div></div>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><div><p class="label">Team</p><Title lines={['The crew']} /></div><p class="muted">[Headshots and titles to confirm]</p></div>
+    <div class="team" data-deal>
+      <div><Photo k="" alt="" label="Headshot slot: Josh Martin" /><p><strong>Josh Martin</strong><br /><span class="label">Founder</span></p></div>
+      <div><Photo k="" alt="" label="Headshot slot: Trevor Martin" /><p><strong>Trevor Martin</strong><br /><span class="label">COO</span></p></div>
+    </div>
+  </div></section>
+  <section class="sec dark final"><div class="wrap"><Title lines={['Pull up a chair.']} /><a class="btn btn-primary" href="/products/general-starter-deck">Pre-order the Starter Deck</a></div></section>
+</Base>

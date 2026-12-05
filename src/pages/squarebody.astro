@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import Photo from '../components/Photo.astro';
+import Faq from '../components/Faq.astro';
+---
+<Base title="Squarebody Syndicate × AUTOPHILES" description="The 1973–87 GM trucks finally get the trivia they deserve." nav="squarebody">
+  <section class="sec sb-band" style="padding-top:clamp(56px,8vw,104px)"><div class="wrap sb-in">
+    <div><p class="lockup">Squarebody Syndicate <i>×</i> AUTOPHILES</p><h1 class="h1" style="margin-top:14px"><span class="mask"><span>Squarebody Syndicate</span></span><span class="mask"><span>× AUTOPHILES</span></span></h1><p class="lead" style="margin-top:18px">The 1973–87 GM trucks finally get the trivia they deserve.</p>
+      <p style="margin-top:24px"><a class="btn btn-ivory" href="/products/general-starter-deck">Pre-order the Starter Deck + free Squarebody Expansion</a></p></div>
+    <Photo k="car-squarebody" alt="A two tone 1979 squarebody pickup in the desert" eager />
+  </div></section>
+  <section class="sec"><div class="wrap aik">
+    <div><p class="label">The offer</p><Title lines={['Free with every', 'Starter Deck']} /><p class="lead" style="margin-top:18px">Squarebody Syndicate keeps the Rounded Line era alive in die-cast. We put it on cards. Every AUTOPHILES Starter Deck pre-order comes with a free Squarebody Syndicate Expansion: 52 cards built around the trucks you already know by the sound of the door shutting.</p></div>
+    <div><p class="label">What’s in the expansion</p><ul class="callouts" style="margin-top:14px"><li><span class="num">01</span><span><b>Vehicle Trivia</b><span class="muted">Squarebody trucks</span></span><span class="q">Qty 25</span></li><li><span class="num">02</span><span><b>General Trivia</b></span><span class="q">Qty 25</span></li><li><span class="num">03</span><span><b>QR card</b></span><span class="q">Qty 1</span></li><li><span class="num">04</span><span><b>Decal card</b></span><span class="q">Qty 1</span></li></ul></div>
+  </div></section>
+  <section class="sec kraft"><div class="wrap sample">
+    <div><p class="label">Sample truck card · GMV1-010</p><Title lines={['Know your trucks?']} /><button class="btn btn-ink" data-reveal="gmv" aria-expanded="false" aria-controls="gmv" style="margin-top:22px">Reveal Q1</button></div>
+    <div class="gnx" id="gmv" style="background:var(--sb-blue)"><div class="in"><div class="t" style="border-color:var(--sb-blue)">1982 GMC K1500 Sierra Classic</div><div class="qq"><i>Sample question</i><p>Chevy called its smooth-sided pickup bed Fleetside. What did GMC call it?</p><p class="ans" hidden>Wideside</p></div><div class="id">GMV1-010</div></div></div>
+  </div></section>
+  <section class="sec dark"><div class="wrap"><div class="video"><Photo k="car-squarebody" alt="" label="Joe plays a round [January]" /><button class="play" data-video aria-label="Play: Squarebody Syndicate plays a round"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button><div class="meta"><span>Squarebody Syndicate plays a round</span><span>[Shoot in January]</span></div></div></div></section>
+  <section class="sec"><div class="wrap aik" style="align-items:start">
+    <div><p class="label">Squarebody list</p><Title lines={['Syndicate members', 'get it first.']} /><p class="lead" style="margin-top:16px">Get early word on Squarebody drops and new truck cards.</p></div>
+    <form class="form" data-form="squarebody" novalidate><input type="hidden" name="source" value="squarebody" /><label class="f">Email<input name="email" type="email" required autocomplete="email" /></label><p class="ok" hidden tabindex="-1">You’re on the Squarebody list. (Demo)</p><button class="btn btn-primary" type="submit" style="justify-self:start">Count me in</button></form>
+  </div></section>
+  <section class="sec kraft"><div class="wrap" style="max-width:900px">
+    <Faq prefix="sb" items={[{ q: 'Who ships my order?', a: 'AUTOPHILES. Your order, receipt and support all come from AUTOPHILES.' }, { q: 'Can I buy the expansion by itself?', a: 'Yes, $12.99. It’s built to shuffle into a Starter Deck. The Squarebody Booster is $4.99.' }]} />
+    <p class="disclaimer" style="margin-top:24px">Chevrolet and GMC are trademarks of General Motors. AUTOPHILES and Squarebody Syndicate are not affiliated with or endorsed by GM.</p>
+  </div></section>
+</Base>

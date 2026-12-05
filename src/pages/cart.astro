@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Cart | AUTOPHILES™" mbar={false}>
+  <section class="sec" style="padding-top:48px"><div class="wrap">
+    <p class="label red">Your cart</p><h1 class="h1" style="margin:12px 0 32px">Cart</h1>
+    <div id="cart-empty" hidden><p class="lead">Your cart is empty.</p><a class="btn btn-primary" href="/products/general-starter-deck" style="margin-top:16px">Start with the Starter Deck</a></div>
+    <div class="cart-grid" id="cart-full" hidden>
+      <ul class="lines" id="cart-lines"></ul>
+      <aside class="summary" aria-label="Order summary">
+        <h2 class="h3">Order summary</h2>
+        <div class="ln"><span>Subtotal</span><span id="c-sub" class="tnum">$0.00</span></div>
+        <div class="ln"><span>Free expansion value</span><span id="c-save" class="tnum">$0.00</span></div>
+        <div class="ln"><span>Shipping</span><span>At checkout</span></div>
+        <div class="tot"><span>Total</span><span id="c-total" class="tnum">$0.00</span></div>
+        <p class="label" style="margin:0">Pre-order · Est. ship spring 2027</p>
+        <button class="btn btn-primary" data-checkout>Check out</button>
+        <p class="muted" style="margin:0;font-size:.8125rem">Charged in full at checkout. Cancel anytime before shipping for a full refund. In the demo, the cart lives in this browser only.</p>
+      </aside>
+    </div>
+  </div></section>
+</Base>

@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Shops & Garages | AUTOPHILES™" description="Wholesale interest for shops, parts stores and game stores.">
+  <section class="phero"><div class="wrap"><p class="label red">Shops & Garages</p><h1 class="h1">Put AUTOPHILES on your counter.</h1><p class="lead">Auto shops, parts stores, private garages and game stores: if your customers argue about cars while they wait, we should talk. Wholesale opens after launch. Get on the early list.</p></div></section>
+  <section class="sec"><div class="wrap" style="max-width:760px">
+    <form class="form" data-form="shops" novalidate>
+      <div class="two"><label class="f">Business name<input name="biz" required autocomplete="organization" /></label><label class="f">Contact name<input name="name" required autocomplete="name" /></label></div>
+      <div class="two"><label class="f">Email<input name="email" type="email" required autocomplete="email" /></label><label class="f">Phone<input name="phone" type="tel" autocomplete="tel" /></label></div>
+      <div class="two"><label class="f">City/State<input name="city" required /></label><label class="f">Business type<select name="type" required><option value="">Choose one</option><option>Auto shop</option><option>Parts store</option><option>Garage</option><option>Game store</option><option>Other</option></select></label></div>
+      <label class="f">Estimated monthly units<input name="units" inputmode="numeric" /></label>
+      <label class="f">Notes<textarea name="notes"></textarea></label>
+      <p class="ok" hidden tabindex="-1">Thanks. You’re on the early wholesale list. (Demo)</p>
+      <button class="btn btn-primary" type="submit" style="justify-self:start">Request wholesale info</button>
+    </form>
+  </div></section>
+</Base>

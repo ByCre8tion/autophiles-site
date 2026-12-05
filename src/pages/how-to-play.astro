@@ -1,0 +1,83 @@
+---
+// Rules follow the AUTOPHILES Master Playbook v2.1 as quoted in the Handoff. Live text, not images.
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import Photo from '../components/Photo.astro';
+const terms = [['Driver', 'The player answering this turn'], ['Passenger', 'The player who holds the hand that supplies the card and reads it aloud'], ['Garage', 'Your personal collection of won Vehicle cards'], ['Used Car Lot', 'The shared pile of vehicles up for grabs'], ['Crusher', 'The discard pile'], ['Pass the Keys', 'End of turn. The Passenger becomes the next Driver.']];
+const lanes = [['1', "Passenger's Pick", 'Passenger chooses any card'], ['2,4', 'Trivia Lane', 'Passenger must choose a GT card'], ['3,5', 'Vehicle Alley', 'Passenger must choose a VT card'], ['6', 'Hijack', "Driver points to any card back in the Passenger's hand"]];
+---
+<Base title="How to Play | AUTOPHILES™" description="Rules for Track Day, Sunday Drive and Garage Talk." nav="play">
+  <section class="phero grid-paper"><div class="wrap"><p class="label red">How to Play · Playbook v2.1</p><h1 class="h1">Rolling in about 30 seconds</h1><p class="lead">AUTOPHILES is played out loud. One player drives and answers. The player next to them rides shotgun and reads. Every card has three questions that get harder as you go. Pick a mode and you’re rolling in about 30 seconds.</p></div></section>
+
+  <section class="sec"><div class="wrap aik" style="align-items:start">
+    <div><p class="label">Card anatomy</p><Title lines={['Two decks, three questions']} />
+      <ul class="callouts" style="margin-top:24px">
+        <li><span class="num">GT</span><span><b>General Trivia</b><span class="muted">Logo on the back. Earns Trivia Points.</span></span><span class="q">100 cards</span></li>
+        <li><span class="num">VT</span><span><b>Vehicle Trivia</b><span class="muted">The car on the back. Earns the car itself.</span></span><span class="q">100 cards</span></li>
+        <li><span class="num">Q</span><span><b>Q1 → Q2 → Q3</b><span class="muted">True/False → Multiple choice A–D → Direct answer</span></span><span class="q">Every card</span></li>
+      </ul></div>
+    <div><p class="label">Words you’ll hear at the table</p><Title lines={['The vocabulary']} />
+      <dl class="specs" style="margin-top:24px">{terms.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div>
+  </div></section>
+
+  <section class="sec kraft"><div class="wrap aik" style="align-items:start">
+    <div><p class="label">Setup · all scored modes</p><Title lines={['Setup']} />
+      <ol class="steps" style="margin-top:24px">
+        <li><span>First Driver: the last person to use a 10mm socket. Tie? Dirtiest fingernails wins.</span></li>
+        <li><span>Shuffle the whole deck (GT and VT together) and put it face-down in the middle.</span></li>
+        <li><span>Deal 5 cards to each player. Hold them with the questions facing you and the card backs facing out, so the Driver can see the backs but not the questions.</span></li>
+        <li><span>Play moves counter-clockwise (to the right). The Passenger sits to the Driver’s right.</span></li>
+      </ol></div>
+    <Photo k="cards-worn" alt="A hand of cards held backs out" label="Photo slot: hold your cards backs out" />
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><div><p class="label">Modes</p><Title lines={['Pick your mode']} /></div>
+      <div class="tabs" role="tablist" aria-label="Game modes"><button role="tab" aria-selected="true" aria-controls="m1" id="t1">Track Day</button><button role="tab" aria-selected="false" aria-controls="m2" id="t2" tabindex="-1">Sunday Drive</button><button role="tab" aria-selected="false" aria-controls="m3" id="t3" tabindex="-1">Garage Talk</button></div></div>
+
+    <div id="m1" role="tabpanel" aria-labelledby="t1" class="aik" style="align-items:start">
+      <div>
+        <p class="lead" style="margin-top:0"><strong>Goal:</strong> be first to a current balance of 1,500 Trivia Points, or park 5 vehicles in your Garage. Competitive, 2–6 players.</p>
+        <p>Before rolling, the Driver may spend 500 points to buy any vehicle from the Used Car Lot. Roll the die. The Passenger picks a card from their hand.</p>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin:22px 0"><div class="die" id="die" aria-live="polite">?</div><button class="btn btn-primary" data-roll="#die">Roll the die</button><span class="label" id="roll-out" aria-live="polite"></span></div>
+        <table class="table"><thead><tr><th>Roll</th><th>Lane</th><th>What happens</th></tr></thead><tbody>{lanes.map(([r, l, w]) => <tr data-match={r}><td class="tnum">{r.replace(',', ' or ')}</td><td><b>{l}</b></td><td>{w}</td></tr>)}</tbody></table>
+        <p class="muted" style="margin-top:14px"><strong>Detour:</strong> if the Passenger doesn’t have the card type rolled, it becomes Passenger’s Pick. No re-rolls.</p>
+      </div>
+      <div>
+        <h3 class="h3">GT cards (push your luck)</h3>
+        <p>Q1 right puts 100 points at stake. Stop and bank it, or go on. Q2 right raises it to 250. Q3 right scores 500. Miss after choosing to continue and you lose everything from that card. Points from earlier turns are safe.</p>
+        <h3 class="h3" style="margin-top:24px">VT cards (win the car)</h3>
+        <p>Q1 wrong sends the car to the Crusher. Q1 right sends it to the Used Car Lot, and you automatically go on to Q2. Q2 right puts the car in your Garage. Q2 wrong leaves it in the Lot. If a bonus vehicle is available, you can risk Q3. Q3 right keeps your car and lets you steal one from an opponent’s Garage or take one free from the Lot. Q3 wrong sends your car to the Crusher.</p>
+        <h3 class="h3" style="margin-top:24px">End of turn</h3>
+        <p>Refill hands to 5 and pass the keys. The game ends the instant someone hits a win condition.</p>
+        <div class="video" style="margin-top:20px"><Photo k="tailgate-game" alt="" label="Video: Track Day in 90 seconds" /><button class="play" data-video aria-label="Play: Track Day in 90 seconds"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button><div class="meta"><span>Track Day in 90 seconds</span><span>[Video to shoot]</span></div></div>
+      </div>
+    </div>
+
+    <div id="m2" role="tabpanel" aria-labelledby="t2" class="aik" style="align-items:start" hidden>
+      <div>
+        <p class="lead" style="margin-top:0"><strong>Goal:</strong> first to 1,000 Trivia Points, or 3 vehicles in your Garage (2–3 players) or 4 vehicles (4–8 players). Easy, 2–8 players, no die.</p>
+        <p>Before choosing, the Driver may spend 250 points to buy a vehicle from the Used Car Lot. The Driver points to any card back in the Passenger’s hand. The Passenger reads it. Answer until you miss. Points lock in as you earn them.</p>
+        <table class="table" style="margin-top:18px"><thead><tr><th>Question</th><th>GT points</th><th>VT result</th></tr></thead><tbody>
+          <tr><td>Q1</td><td><b>+100</b></td><td>Car goes to the Used Car Lot</td></tr><tr><td>Q2</td><td><b>+150</b></td><td>Car goes in your Garage</td></tr><tr><td>Q3</td><td><b>+250</b></td><td>Steal a car or take one free from the Lot. A miss keeps the car you already won.</td></tr></tbody></table>
+        <p class="muted" style="margin-top:14px">No hints, no lifelines. Just you and what you know.</p>
+      </div>
+      <div class="video"><Photo k="dad-son-garage" alt="" label="Video: Sunday Drive with the family" /><button class="play" data-video aria-label="Play: Sunday Drive with the family"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button><div class="meta"><span>Sunday Drive · 30 seconds</span><span>[Video to shoot]</span></div></div>
+    </div>
+
+    <div id="m3" role="tabpanel" aria-labelledby="t3" class="aik" style="align-items:start" hidden>
+      <div>
+        <p class="lead" style="margin-top:0">Social, any number of players. There are no points and no scoreboard.</p>
+        <ol class="steps"><li><span>Grab a card. Show off the back.</span></li><li><span>Pick any question and ask the person next to you, or the whole room.</span></li><li><span>Talk shop and talk trash. Argue specs. Tell the story about your uncle’s car.</span></li><li><span>Pass the deck.</span></li></ol>
+        <p class="muted" style="margin-top:14px">You win the night if you nail a Q3 everyone thought was impossible, shut down an argument with a cold, hard spec, or tell the best repair-gone-wrong story.</p>
+      </div>
+      <div class="video"><Photo k="pit-garage" alt="" label="Video: Garage Talk at the meet" /><button class="play" data-video aria-label="Play: Garage Talk at the meet"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button><div class="meta"><span>Garage Talk · 30 seconds</span><span>[Video to shoot]</span></div></div>
+    </div>
+  </div></section>
+
+  <section class="sec dark"><div class="wrap aik">
+    <div><p class="label">After you win (any mode)</p><Title lines={['Refuse interviews.']} /><p class="lead" style="margin-top:16px">Gloat, brag or do a victory dance. Post about it and tag @[handle]. Thank your sponsors in the victory speech. Refuse interviews.</p></div>
+    <div><p class="label">Downloads</p><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px"><a class="btn btn-line" href="#" aria-disabled="true">Full rules PDF [PLACEHOLDER]</a><a class="btn btn-line" href="#" aria-disabled="true">Quick rules sheet PDF [PLACEHOLDER]</a></div>
+      <p style="margin-top:22px">Still stuck? Email <a class="link" href="mailto:info@autophilesgame.com">info@autophilesgame.com</a> and a real person will sort it out.</p></div>
+  </div></section>
+</Base>

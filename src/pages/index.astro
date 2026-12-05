@@ -1,0 +1,236 @@
+---
+// Home. Module order and copy from the Agency Handoff (Page modules, Page Copy: Home).
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Pump from '../components/Pump.astro';
+import Title from '../components/Title.astro';
+import Faq from '../components/Faq.astro';
+import VtCard from '../components/VtCard.astro';
+import GtCard from '../components/GtCard.astro';
+import ScrubZoom from '../components/ScrubZoom.astro';
+import CarDropMenu from '../components/react/CarDropMenu.tsx';
+import VehicleFile from '../components/react/VehicleFile.tsx';
+import { homeFaq } from '../data/faq.js';
+const ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const modelT = [['Q1 True or false', 'The Ford Model T was built on a moving assembly line from its very first day of production in 1908.'], ['Q2 Multiple choice', 'Which transmission type did the Model T primarily use?'], ['Q3 Direct answer', 'What was the affectionate nickname the American public gave the Model T?']];
+const MARQ = ['Know your cars', 'Prove it', '200 cards', 'Three ways to play', '1908 Model T to 2024 Cybertruck', 'Analog is King'];
+const gtPending = [['Q1 True or false', '[Approved GT card text goes here]'], ['Q2 Multiple choice', '[Approved GT card text]'], ['Q3 Direct answer', '[Approved GT card text]']];
+---
+<Base>
+  <!-- 1 Hero -->
+  <section class="hero grid-paper">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="label red" data-hero>Automotive trivia card game · Pre-order</p>
+        <h1 class="display"><span class="mask"><span>Know your cars?</span></span><span class="mask"><span class="red">Prove it.</span></span></h1>
+        <p class="lead" data-hero>AUTOPHILES is the automotive trivia game for car people and everyone who’s had to listen to them. 200 cards, from a 1908 Model T to a 2024 Cybertruck. Three ways to play. One table full of arguments.</p>
+        <p class="perk" data-hero><b>Free</b><span>Squarebody Syndicate Expansion with every Starter Deck pre-order ($12.99 value)</span></p>
+        <div class="hero-ctas" data-hero>
+          <a class="btn btn-primary" href="/products/general-starter-deck">Pre-order the Starter Deck — $29.99 <Fragment set:html={ARROW} /></a>
+          <a class="btn btn-line" href="#how">See how it plays</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="tilt" data-tilt>
+          <Photo k="product-workbench" alt="AUTOPHILES General Starter Deck fuel pump box on a garage workbench, concept art" eager cap="Concept art. Final packaging may vary." />
+          <div class="meter"><Pump value="$29.99" /></div>
+          <div class="stamp" data-slam><small>AUTOPHILES</small><b>INSPECTED 07</b><small>EST. SHIP SPRING 2027</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="stripes" aria-hidden="true"></div>
+  <div class="marquee" aria-hidden="true"><div class="skew"><div class="track">{[0, 1].map(() => <div class="row">{MARQ.map(t => <><span>{t}</span><i></i></>)}</div>)}</div></div></div>
+
+  <ScrubZoom />
+
+  <!-- 2 What's in the box -->
+  <section class="sec" id="box">
+    <div class="wrap box-grid">
+      <div class="exploded" data-rise>
+        <Photo cls="scale-in" k="product-sun" alt="The Starter Deck box open with the cards in the tray, concept art" cap="Concept art" />
+      </div>
+      <div>
+        <p class="label">What’s in the box</p>
+        <Title lines={['Everything game night needs.', 'Nothing it doesn’t.']} />
+        <ul class="callouts" style="margin-top:28px">
+          <li><span class="num">01</span><span><b>200 trivia cards</b><span class="muted">100 General Trivia and 100 Vehicle Trivia</span></span><span class="q">Qty 200</span></li>
+          <li><span class="num">02</span><span><b>1 six sided die</b><span class="muted">For Track Day</span></span><span class="q">Qty 1</span></li>
+          <li><span class="num">03</span><span><b>Divider and quick rules</b><span class="muted">1 divider and 1 folded quick rules sheet</span></span><span class="q">Qty 2</span></li>
+        </ul>
+        <p class="muted" style="margin-top:18px">Keep score however you like: pen and paper, a parts-store receipt, or soapstone on scrap metal.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Two kinds of cards -->
+  <section class="sec kraft" id="how">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="label">Two kinds of cards</p><Title lines={['Two decks in one.', 'Both will humble somebody.']} /></div><p class="lead">Tap a card to flip it front to back.</p></div>
+      <div class="flats" data-deal>
+        <div class="flat"><GtCard qs={gtPending} /><div><p class="label">General Trivia</p><h3 class="h3" style="margin-top:8px">What do you know about the car world?</h3><p>History, motorsport, shop talk and car culture. Look for the AUTOPHILES logo on the back.</p></div></div>
+        <div class="flat"><VtCard qs={modelT} /><div><p class="label">Vehicle Trivia</p><h3 class="h3" style="margin-top:8px">What do you know about this exact car?</h3><p>The car is drawn on the back, year, make and model included. Play long enough and you’ll be calling out a G-body from across the parking lot.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Three questions per card -->
+  <section class="sec" data-climb>
+    <div class="wrap sample">
+      <div>
+        <p class="label">Three questions per card</p>
+        <Title lines={['Every card climbs.']} />
+        <ol class="climb">
+          <li><b>Q1</b><span><strong>True or False.</strong> Anyone at the table has a shot.</span></li>
+          <li><b>Q2</b><span><strong>Multiple choice.</strong> You’ll need to know a little.</span></li>
+          <li><b>Q3</b><span><strong>Direct answer.</strong> This is where the know-it-all earns it.</span></li>
+        </ol>
+        <button class="btn btn-ink" data-reveal="gnx" aria-expanded="false" aria-controls="gnx" style="margin-top:26px">Reveal Q1</button>
+      </div>
+      <div class="gnx" id="gnx" data-rise aria-live="polite">
+        <div class="in">
+          <div class="t">1987 Buick GNX</div>
+          <div class="qq"><i>Q1 · True or false</i><p>The Buick GNX was offered with a manual transmission from the factory.</p><p class="ans" hidden>False</p></div>
+          <div class="qq"><i>Q2 · Multiple choice</i><p>Which Buick model line sat underneath the GNX? A) Riviera B) Reatta C) LeSabre D) Regal</p><p class="ans" hidden>D) Regal</p></div>
+          <div class="qq"><i>Q3 · Direct answer</i><p>Which specialty company collaborated with Buick to build the GNX?</p><p class="ans" hidden>ASC/McLaren</p></div>
+          <div class="id">DB-0011</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Three ways to play -->
+  <section class="sec kraft">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="label">Three ways to play</p><Title lines={['Pick your pace.']} /></div><p class="lead">Track Day when you want stakes, Sunday Drive when the kids are in, and Garage Talk when you just want to argue.</p></div>
+      <div class="modes stack">
+        <article class="mode feature" style="--i:0">
+          <div class="top"><h3 class="h2">Track Day</h3><div class="die" data-die-auto aria-hidden="true">6</div></div>
+          <p>Competitive. Roll the die, take your risks, race to 1,500 Trivia Points or five cars in your Garage.</p>
+          <div class="ruled"><div><small>Players</small><b>2–6</b></div><div><small>Time</small><b>25–70 min</b></div><div><small>Die</small><b>Yes</b></div></div>
+        </article>
+        <article class="mode" style="--i:1">
+          <div class="top"><h3 class="h2">Sunday Drive</h3></div>
+          <p>Easy and quick. No die, no risk, points lock in as you go. Great with kids and casual fans.</p>
+          <div class="ruled"><div><small>Players</small><b>2–8</b></div><div><small>Time</small><b>6–20 min</b></div><div><small>Die</small><b>No</b></div></div>
+        </article>
+        <article class="mode" style="--i:2">
+          <div class="top"><h3 class="h2">Garage Talk</h3></div>
+          <p>No score, no setup. Pull a card, fire off a question, start an argument.</p>
+          <div class="ruled"><div><small>Players</small><b>Any</b></div><div><small>Time</small><b>As long as the stories last</b></div></div>
+        </article>
+      </div>
+      <p style="margin-top:28px"><a class="btn btn-line" href="/how-to-play">Read the full rules <Fragment set:html={ARROW} /></a></p>
+    </div>
+  </section>
+
+
+  <!-- 5b Garage (new, not in the Handoff module list) -->
+  <section class="sec" id="garage">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="label red">Vehicle Trivia</p><Title lines={['Win the car.', 'Fill your Garage.']} /></div><p class="lead">Get a Vehicle Trivia card right and the car on the card is yours. In Track Day, race to 1,500 Trivia Points or five cars in your Garage.</p></div>
+      <CarDropMenu client:visible />
+      <p class="label" style="margin-top:16px">Pick a ride and watch it land. Toy illustrations, not cards from the deck.</p>
+    </div>
+  </section>
+
+  <!-- 6 Gameplay video -->
+  <section class="sec dark">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="label">Video</p><Title lines={['Learn Track Day in 90 seconds.']} /></div><p class="lead">Then go embarrass your brother-in-law.</p></div>
+      <div class="video" data-rise>
+        <Photo k="tailgate-game" alt="" label="Video poster: Track Day in 90 seconds" />
+        <button class="play" data-video aria-label="Play: Track Day in 90 seconds"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+        <div class="meta"><span>Track Day in 90 seconds</span><span>Captions on · [Video to shoot]</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 Accuracy promise -->
+  <section class="sec">
+    <div class="wrap aik">
+      <div>
+        <p class="label">Accuracy promise</p>
+        <Title lines={['Checked.', 'Then checked again.']} />
+        <p class="lead" data-scrub style="margin-top:20px">Car people know when you’re wrong. Every AUTOPHILES card goes through a written audit for accuracy, wording and difficulty before it’s printed. We treat a wrong answer as a defect, not a typo. Think we missed one? Tell us and we’ll check it.</p>
+        <p style="margin-top:24px"><a class="btn btn-line" href="/card-correction">Report a card <Fragment set:html={ARROW} /></a></p>
+      </div>
+      <div class="slip" data-rise><h3 class="h4">Written card audit</h3><ul><li><span>Accuracy</span><span>Checked</span></li><li><span>Wording</span><span>Checked</span></li><li><span>Difficulty</span><span>Checked</span></li></ul><div class="stamp"><small>AUTOPHILES</small><b>INSPECTED</b><small>EVERY CARD</small></div></div>
+    </div>
+  </section>
+
+  <!-- 8 Analog is King -->
+  <section class="sec kraft">
+    <div class="wrap aik">
+      <Photo cls="scale-in" k="product-stack" alt="The Starter Deck fuel pump box and the Squarebody expansion box, concept art" cap="Concept art. Final packaging may vary." />
+      <div>
+        <p class="label">Analog is King</p>
+        <Title lines={['Built like the stuff', 'in your garage.']} />
+        <p class="lead" style="margin-top:20px">The Starter Deck box is printed as a 1970s–90s analog fuel pump: roller-number meters, grade plate and all. Boosters come in parts-counter packs, and expansions come in factory parts boxes. No glossy gimmicks. Just honest ink on paperboard.</p>
+        <div class="details" data-deal>
+          <div><p class="label">01</p><b>Roller number meters</b></div>
+          <div><p class="label">02</p><b>Grade plate</b></div>
+          <div><p class="label">03</p><b>Parts counter packs</b></div>
+          <div><p class="label">04</p><b>Factory parts boxes</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 8b Vehicle file (new) -->
+  <section class="sec file-sec" id="file">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="label red">Put your car on a card</p><Title lines={['Think your car', 'deserves a card?']} /></div><p class="lead">We’re picking the trucks, cars and builds for future decks, and we want to hear from the people who actually drive them.</p></div>
+      <div class="file-stage"><VehicleFile client:visible /></div>
+      <p style="margin-top:24px"><a class="btn btn-ivory" href="/nominate-your-ride">Nominate your ride <Fragment set:html={ARROW} /></a></p>
+    </div>
+  </section>
+
+  <!-- 9 Squarebody band -->
+  <section class="sec sb-band">
+    <div class="wrap sb-in">
+      <div>
+        <p class="lockup">Squarebody Syndicate <i>×</i> AUTOPHILES</p>
+        <Title lines={['Squarebody Syndicate', '× AUTOPHILES']} />
+        <p class="lead" style="margin-top:20px">Built for the 1973–87 GM truck faithful. Every Starter Deck pre-order comes with a free Squarebody Syndicate Expansion.</p>
+        <p style="margin-top:26px"><a class="btn btn-ivory" href="/squarebody">See the collab <Fragment set:html={ARROW} /></a></p>
+      </div>
+      <Photo cls="scale-in" k="car-squarebody" alt="A 1979 squarebody pickup at golden hour" />
+    </div>
+  </section>
+
+  <!-- 10 Email and SMS -->
+  <section class="sec">
+    <div class="wrap aik">
+      <div>
+        <p class="label">Email and SMS</p>
+        <Title lines={['Get on the list.']} />
+        <p class="lead" style="margin-top:18px">Early access to new decks, a weekly trivia question, and first word on ship dates. No spam. We’re too busy arguing about engines.</p>
+      </div>
+      <form class="form" data-form="home-list" novalidate>
+        <label class="f">Email<input name="email" type="email" required autocomplete="email" /></label>
+        <label class="f">Phone (optional)<input name="phone" type="tel" autocomplete="tel" inputmode="tel" /></label>
+        <label class="check"><input type="checkbox" name="sms" /><span>Text me launch news and the weekly trivia question.</span></label>
+        <p class="fine">By checking the box you agree to receive recurring automated marketing texts from AUTOPHILES at the number provided. Consent is not a condition of purchase. Msg and data rates may apply. Reply STOP to cancel, HELP for help. [SMS consent text to confirm with counsel]</p>
+        <p class="ok" hidden tabindex="-1">You’re on the list. (Demo: nothing was sent)</p>
+        <button class="btn btn-primary" type="submit" style="justify-self:start">Count me in</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 11 FAQ preview and final CTA -->
+  <section class="sec kraft">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="label">FAQ</p><Title lines={['Before you pre-order']} /></div><p><a class="link" href="/faq">Every answer</a></p></div>
+      <Faq items={homeFaq} prefix="hf" />
+    </div>
+  </section>
+  <section class="sec final">
+    <div class="wrap">
+      <Title lines={['Your table’s been arguing about cars for free.', '<span style="color:var(--red)">Make it official.</span>']} />
+      <a class="btn btn-primary" href="/products/general-starter-deck">Pre-order — $29.99 <Fragment set:html={ARROW} /></a>
+      <p class="label" style="margin-top:14px">Est. ship spring 2027</p>
+    </div>
+  </section>
+</Base>

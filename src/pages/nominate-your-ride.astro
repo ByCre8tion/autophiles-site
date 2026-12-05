@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Put Your Car on a Card | AUTOPHILES™" description="Nominate a vehicle for a future AUTOPHILES deck.">
+  <section class="phero grid-paper"><div class="wrap"><p class="label red">Put Your Car on a Card</p><h1 class="h1">Think your car deserves a card?</h1><p class="lead">We’re picking the trucks, cars and builds for future decks, and we want to hear from the people who actually drive them. Nominate a vehicle, vote on what comes next, or tell us about your own build. No promises, but we read every one.</p></div></section>
+  <section class="sec"><div class="wrap" style="max-width:760px">
+    <form class="form" data-form="nominate" novalidate>
+      <div class="two"><label class="f">Name<input name="name" required autocomplete="name" /></label><label class="f">Email<input name="email" type="email" required autocomplete="email" /></label></div>
+      <div class="two"><label class="f">Year<input name="year" required inputmode="numeric" pattern="[0-9]{4}" placeholder="1979" /></label><label class="f">Make<input name="make" required /></label></div>
+      <label class="f">Model<input name="model" required /></label>
+      <label class="f">Factory stock or your build?<select name="type" required><option value="">Choose one</option><option>Factory stock</option><option>My build</option></select></label>
+      <label class="f">Why it belongs in the game (200 characters)<textarea name="why" maxlength="200" required></textarea></label>
+      <label class="f">Photo (optional)<input name="photo" type="file" accept="image/*" /></label>
+      <label class="check"><input type="checkbox" name="consent" required /><span>Email me about my nomination and AUTOPHILES news.</span></label>
+      <p class="ok" hidden tabindex="-1">Got it. If your ride makes the cut, you’ll hear from us first. (Demo)</p>
+      <button class="btn btn-primary" type="submit" style="justify-self:start">Submit my ride</button>
+    </form>
+  </div></section>
+</Base>

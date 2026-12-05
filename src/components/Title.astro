@@ -1,0 +1,6 @@
+---
+// Section title that rises out of a mask. Each line is its own mask.
+const { lines = [], tag = 'h2', cls = 'h2', id } = Astro.props;
+const Tag = tag;
+---
+<Tag class={cls} id={id}>{lines.map(l => <span class="mask"><span set:html={l} /></span>)}</Tag>

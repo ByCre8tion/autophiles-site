@@ -1,0 +1,14 @@
+---
+// Fuel pump roller meter. Digits roll up like an analog pump when it scrolls into view.
+const { value, label = 'This sale', sub = ['Dollars', 'Cents'], size = '' } = Astro.props;
+const chars = String(value).split('');
+---
+<div class:list={['pump', size]} data-pump role="img" aria-label={`${label} ${value}`}>
+  <div class="lb">{label.toUpperCase()}</div>
+  <div class="win" aria-hidden="true">
+    {chars.map(c => /\d/.test(c)
+      ? <div class="wheel"><div class="strip" data-d={c}>{Array.from({ length: 30 }, (_, i) => <span>{i % 10}</span>)}</div></div>
+      : <div class="wheel sep">{c}</div>)}
+  </div>
+  {sub && <div class="sub" aria-hidden="true"><span>{sub[0].toUpperCase()}</span><span>{sub[1].toUpperCase()}</span></div>}
+</div>

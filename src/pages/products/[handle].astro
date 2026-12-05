@@ -1,0 +1,108 @@
+---
+// Product template, after the Handoff "Product page (template)" module order.
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import Pump from '../../components/Pump.astro';
+import Title from '../../components/Title.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { products, SHIP } from '../../data/products.js';
+export function getStaticPaths() { return products.map(p => ({ params: { handle: p.handle }, props: { p } })); }
+const { p } = Astro.props;
+const cross = products.filter(x => x.id !== p.id && ['starter', 'expansion', 'booster', 'booster2'].includes(x.id));
+const ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const acc = [
+  ['Pre-order terms', 'You’re charged in full at checkout. Est. ship spring 2027. Cancel anytime before shipping for a full refund. If the date moves, we’ll email you and you choose to wait or cancel.'],
+  ['Shipping', 'US only. [Rule pending: recommended $5.99 flat, free over $50.]'],
+  ['Players and age', 'Track Day 2–6 players, Sunday Drive 2–8, Garage Talk any number. Ages: [PENDING age grade decision].'],
+  ['Card counts', p.id === 'starter' ? 'Vehicle Trivia covers Prewar, Classics, Sports, Trucks, SUV, Luxury, Exotics and Race. General Trivia covers History, Motorsport, Shop and Culture.' : p.bullets.join('. ') + '.'],
+];
+---
+<Base title={`${p.title} | AUTOPHILES™`} description={p.short} nav="shop">
+  <div class={`accent-${p.accent}`}><div class="acc-bar" aria-hidden="true"></div></div>
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Home</a> / <a href="/shop">Shop</a> / {p.name}</p>
+    <div class="pdp">
+      <div class="gal">
+        <div class="main">{p.shots.map(([k, t], i) => <Photo k={k} alt={`${p.title}, ${t.toLowerCase()}, concept art`} cls={i === 0 ? 'on' : ''} eager={i === 0} cap="Concept art. Final packaging may vary." />)}</div>
+        {p.shots.length > 1 && <div class="thumbs" role="tablist" aria-label="Product photos">{p.shots.map(([k, t], i) => <button role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-shot={k} aria-label={t} tabindex={i === 0 ? 0 : -1}><Photo k={k} alt="" film={false} /></button>)}</div>}
+      </div>
+      <div class="buy">
+        <div class="tag" style="align-self:flex-start"><span>{p.badge}</span><span>{p.gate ? 'Coming later' : SHIP}</span></div>
+        <h1 class="h1">{p.name}</h1>
+        <Pump value={`$${p.price.toFixed(2)}`} size="lg" />
+        <p class="lead" style="margin:0">{p.short}</p>
+        {p.free && <div class="free"><span class="ic" aria-hidden="true">+</span><div><b>Free Squarebody Syndicate Expansion</b><small>Pre-order now and get a free Squarebody Syndicate Expansion ($12.99 value), added automatically to your order.</small></div></div>}
+        {p.id === 'booster' && <p class="label" style="margin:0">Free expansion with every Starter Deck · or add one for $4.99</p>}
+        {p.buy ? (
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+            <div class="qty"><button type="button" data-qty="-1" aria-label="Decrease quantity">−</button><output id="qty" aria-live="polite">1</output><button type="button" data-qty="1" aria-label="Increase quantity">+</button></div>
+            <button class="btn btn-primary" data-add={p.id} data-use-qty style="flex:1 1 220px">Pre-order — ${p.price.toFixed(2)} <Fragment set:html={ARROW} /></button>
+          </div>
+        ) : (
+          <form class="form notify" id="notify" data-form={`notify-${p.id}`} novalidate>
+            <p class="h3" style="margin:0">Still in the shop.</p>
+            <p style="margin:0">This pack is being built and checked. Drop your email and you’ll be first to know when it’s ready.</p>
+            <div class="inline"><label class="sr" for="ne">Email</label><input id="ne" type="email" required placeholder="Email" autocomplete="email" style="min-height:50px;border:1.5px solid var(--ink);border-radius:2px;padding:0 14px;background:#FBF7EE" /><button class="btn btn-ink" type="submit">Notify me</button></div>
+            <p class="ok" hidden tabindex="-1">You’re on the list for this one. (Demo)</p>
+          </form>
+        )}
+        {p.buy && <p class="label" style="margin:0">{SHIP} · Charged at checkout · Shop Pay at checkout</p>}
+        <ul class="bullets">{p.bullets.map(b => <li>{b}</li>)}</ul>
+        <dl class="specs">{p.specs.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec kraft">
+    <div class="wrap aik" style="align-items:start">
+      <div><p class="label">About this {p.id === 'starter' ? 'deck' : 'pack'}</p><Title lines={[p.id === 'starter' ? 'The full game in one fuel pump box.' : p.short]} />{p.long.map(t => <p class="lead" style="margin-top:16px">{t}</p>)}</div>
+      {p.inside.length > 0 && <div><p class="label">What’s inside</p><ul class="callouts" style="margin-top:14px">{p.inside.map(([n, t], i) => <li><span class="num">{String(i + 1).padStart(2, '0')}</span><span><b>{t}</b></span><span class="q">Qty {n}</span></li>)}</ul>{p.id === 'starter' && <p class="label" style="margin-top:14px">[VERIFY: score pad and 2 pencils under review, OI-22]</p>}</div>}
+    </div>
+  </section>
+
+  {p.buy && (
+  <section class="sec">
+    <div class="wrap aik">
+      <div>
+        <p class="label">How it plays</p>
+        <Title lines={['Every card climbs.']} />
+        <p class="lead" style="margin-top:16px">One player drives and answers. The player next to them rides shotgun and reads. Q1 is True/False, Q2 is multiple choice, Q3 is a direct answer.</p>
+        <p style="margin-top:22px"><a class="btn btn-line" href="/how-to-play">How to play <Fragment set:html={ARROW} /></a></p>
+      </div>
+      {p.id === 'starter' ? (
+        <div>
+          <div class="gnx" id="gnx"><div class="in"><div class="t">1987 Buick GNX</div>
+            <div class="qq"><i>Q1 · True or false</i><p>The Buick GNX was offered with a manual transmission from the factory.</p><p class="ans" hidden>False</p></div>
+            <div class="qq"><i>Q2 · Multiple choice</i><p>Which Buick model line sat underneath the GNX? A) Riviera B) Reatta C) LeSabre D) Regal</p><p class="ans" hidden>D) Regal</p></div>
+            <div class="qq"><i>Q3 · Direct answer</i><p>Which specialty company collaborated with Buick to build the GNX?</p><p class="ans" hidden>ASC/McLaren</p></div>
+            <div class="id">DB-0011</div></div></div>
+          <button class="btn btn-ink" data-reveal="gnx" aria-expanded="false" aria-controls="gnx" style="margin-top:16px">Reveal Q1</button>
+        </div>
+      ) : (
+        <div>
+          <div class="gnx" id="gmv" style="background:var(--sb-blue)"><div class="in"><div class="t" style="border-color:var(--sb-blue)">1982 GMC K1500 Sierra Classic</div>
+            <div class="qq"><i>Sample question</i><p>Chevy called its smooth-sided pickup bed Fleetside. What did GMC call it?</p><p class="ans" hidden>Wideside</p></div>
+            <div class="id">GMV1-010</div></div></div>
+          <button class="btn btn-ink" data-reveal="gmv" aria-expanded="false" aria-controls="gmv" style="margin-top:16px">Reveal Q1</button>
+        </div>
+      )}
+    </div>
+  </section>
+  )}
+
+  <section class="sec">
+    <div class="wrap" style="max-width:900px">
+      <div class="acc">
+        {acc.map(([q, a], i) => <div class="acc-item"><h3 style="margin:0"><button class="acc-btn" aria-expanded="false" aria-controls={`pa${i}`}><span>{q}</span><span class="pl" aria-hidden="true">+</span></button></h3><div class="acc-panel" id={`pa${i}`} hidden><p>{a}</p></div></div>)}
+      </div>
+      <p class="disclaimer" style="margin-top:28px">{p.gm && 'Chevrolet and GMC are trademarks of General Motors. Not affiliated with or endorsed by GM. '}Vehicle names and model designations are trademarks of their respective owners and are used for identification only. AUTOPHILES is not affiliated with or endorsed by any vehicle manufacturer. Product images may show concept art. Final packaging may vary.</p>
+    </div>
+  </section>
+
+  <section class="sec kraft">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="label">Cross-sell</p><Title lines={['Add to your garage']} /></div></div>
+      <div class="pgrid">{cross.slice(0, 3).map(x => <ProductCard p={x} />)}</div>
+    </div>
+  </section>
+</Base>

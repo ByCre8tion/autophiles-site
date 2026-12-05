@@ -1,0 +1,10 @@
+---
+// Vehicle Trivia card. Back: blueprint blue with line art. Front: the three questions.
+const { name = '1908 Ford Model T', id = 'USV0-002', art = '/media/model-t-lineart.png', qs = [] } = Astro.props;
+---
+<button class="flip" type="button" aria-pressed="false" aria-label={`Flip the ${name} card`}>
+  <span class="inner">
+    <span class="face back"><span class="vt-back" style="display:block"><span class="in"><span class="br">AUTOPHILES</span><span class="art"><img src={art} alt={`Card back: line drawing of a ${name}`} loading="lazy" /></span><span class="nm">{name}</span></span></span></span>
+    <span class="face front"><span class="card-face" style="display:block"><span class="in"><span class="t">{name}</span>{qs.map(q => <span class="q"><i>{q[0]}</i>{q[1]}</span>)}<span class="id">{id}</span></span></span></span>
+  </span>
+</button>

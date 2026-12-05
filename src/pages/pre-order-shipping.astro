@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+const rows = [['What you’re buying', 'A pre-order for a product that is in production. Product images may show concept art. Final packaging may vary slightly.'], ['Payment', 'Charged in full at checkout.'], ['Ship estimate', 'Spring 2027 [month]. Ships from our fulfillment partner within the US.'], ['Updates', 'We email every pre-order customer with production updates and the moment orders ship.'], ['If we’re late', 'We’ll email you a new estimated date and the reason for the delay. You can wait or cancel for a full refund, your choice. If we can’t give you a new date, we’ll tell you that too.'], ['Cancel anytime before shipping', 'Full refund to your original payment method.'], ['Mixed orders', 'Everything in a pre-order ships together when the Starter Deck ships.'], ['Shipping cost', '[Shipping rule pending. Recommended: flat $5.99, free on orders over $50.]']];
+---
+<Base title="Pre-Order & Shipping | AUTOPHILES™" description="How AUTOPHILES pre-orders work.">
+  <section class="phero"><div class="wrap"><p class="label red">Pre-Order & Shipping</p><h1 class="h1">How pre-orders work</h1></div></section>
+  <section class="sec"><div class="wrap" style="max-width:960px"><dl class="specs">{rows.map(([a, b]) => <div style="display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px"><dt>{a}</dt><dd style="text-align:left">{b}</dd></div>)}</dl>
+  <p class="muted" style="margin-top:24px">Questions? <a class="link" href="/contact">Contact us</a> or email info@autophilesgame.com.</p></div></section>
+</Base>

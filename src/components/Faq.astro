@@ -1,0 +1,11 @@
+---
+const { items = [], prefix = 'q' } = Astro.props;
+---
+<div class="acc">
+  {items.map((f, i) => (
+    <div class="acc-item" data-group={f.g}>
+      <h3 style="margin:0"><button class="acc-btn" aria-expanded="false" aria-controls={`${prefix}${i}`} id={`${prefix}${i}b`}><span>{f.q}</span><span class="pl" aria-hidden="true">+</span></button></h3>
+      <div class="acc-panel" id={`${prefix}${i}`} role="region" aria-labelledby={`${prefix}${i}b`} hidden><p>{f.a}</p></div>
+    </div>
+  ))}
+</div>

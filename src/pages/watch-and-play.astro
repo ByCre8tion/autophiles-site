@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import Photo from '../components/Photo.astro';
+const vids = [['Sunday Drive with the family', 'dad-son-garage'], ['Garage Talk at the meet', 'pit-garage'], ['Why we built AUTOPHILES (Josh Martin)', 'hood-food'], ['Squarebody Syndicate plays a round [January]', 'car-squarebody']];
+const ugc = ['tailgate-game', 'pol-belair', 'cards-worn', 'pol-charger', 'race-grid', 'pol-gnx', 'hood-food', 'pol-squarebody'];
+const PLAY = '<span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>';
+---
+<Base title="Watch & Play | AUTOPHILES™" description="Gameplay videos and game nights from the AUTOPHILES community." nav="watch">
+  <section class="phero"><div class="wrap"><p class="label red">Watch & Play</p><h1 class="h1">Watch it. Play it. Post it.</h1><p class="lead">The best way to learn AUTOPHILES is to watch somebody lose at it. Start here.</p></div></section>
+  <section class="sec"><div class="wrap">
+    <div class="video" data-rise><Photo k="tailgate-game" alt="" label="Featured video poster" /><button class="play" data-video aria-label="Play: Track Day in 90 seconds" set:html={PLAY} /><div class="meta"><span>Track Day in 90 seconds</span><span>Captions on · [Video to shoot]</span></div></div>
+    <div class="vgrid" style="margin-top:16px" data-deal>{vids.slice(0, 3).map(([t, k]) => <div><div class="video"><Photo k={k} alt="" label={`Video poster: ${t}`} /><button class="play" data-video aria-label={`Play: ${t}`} set:html={PLAY} /></div><p class="h4" style="margin-top:10px">{t}</p></div>)}</div>
+  </div></section>
+  <section class="sec kraft"><div class="wrap">
+    <div class="sec-head"><div><p class="label">#AutophilesGarage</p><Title lines={['From the Garage']} /></div><p class="lead">Your game nights, your trucks, your trash talk. Tag #AutophilesGarage and @[handle], or upload below, for a chance to be featured.</p></div>
+    <div class="ugc" data-deal>{ugc.map(k => <Photo k={k} alt="" label="UGC slot" />)}</div>
+    <p class="label" style="margin-top:12px">Stand in photos. Real community photos go here, credited, with permission.</p>
+  </div></section>
+  <section class="sec"><div class="wrap aik" style="align-items:start">
+    <div><p class="label">Submit</p><Title lines={['Send us your game night']} /></div>
+    <form class="form" data-form="ugc" novalidate>
+      <div class="two"><label class="f">Name<input name="name" required autocomplete="name" /></label><label class="f">Email<input name="email" type="email" required autocomplete="email" /></label></div>
+      <label class="f">Photo or video<input name="file" type="file" accept="image/*,video/*" required /></label>
+      <label class="f">Caption<input name="caption" /></label>
+      <label class="f">Instagram handle (optional)<input name="ig" autocapitalize="none" autocorrect="off" /></label>
+      <label class="check"><input type="checkbox" required /><span>I own this content and give AUTOPHILES permission to share it on its website and social channels with credit.</span></label>
+      <p class="ok" hidden tabindex="-1">Got it. Thanks for sending it in. (Demo)</p>
+      <button class="btn btn-primary" type="submit" style="justify-self:start">Send it</button>
+    </form>
+  </div></section>
+  <section class="sec dark final"><div class="wrap"><Title lines={['Seen enough?']} /><a class="btn btn-primary" href="/products/general-starter-deck">Pre-order — $29.99</a></div></section>
+</Base>

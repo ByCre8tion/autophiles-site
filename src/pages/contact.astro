@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Contact | AUTOPHILES™" description="Talk to AUTOPHILES.">
+  <section class="phero"><div class="wrap"><p class="label red">Contact</p><h1 class="h1">Talk to us.</h1><p class="lead">Order questions, rules arguments, partnership ideas. <a class="link" href="mailto:info@autophilesgame.com">info@autophilesgame.com</a>. We answer within one business day.</p></div></section>
+  <section class="sec"><div class="wrap" style="max-width:760px">
+    <form class="form" data-form="contact" novalidate>
+      <div class="two"><label class="f">Name<input name="name" required autocomplete="name" /></label><label class="f">Email<input name="email" type="email" required autocomplete="email" /></label></div>
+      <label class="f">Order number (optional)<input name="order" autocapitalize="characters" autocorrect="off" /></label>
+      <label class="f">Message<textarea name="msg" required></textarea></label>
+      <p class="ok" hidden tabindex="-1">Message sent. We’ll reply within one business day. (Demo)</p>
+      <button class="btn btn-primary" type="submit" style="justify-self:start">Send message</button>
+    </form>
+  </div></section>
+</Base>
