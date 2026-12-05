@@ -288,3 +288,26 @@ The box on the counter of a small tuning shop, a wall of wheels behind, a cat as
 - X6. 404 page (16:9): an empty parts shelf with one handwritten OUT OF STOCK style tag turned away so it is unreadable, dust, flash.
 - X7. Email header (16:9): a mailbox at the end of a dirt road with a fuel pump box poking out of it, morning light.
 - X8. Watch and Play poster (16:9): a camcorder on a tripod in a garage pointed at a table game in progress, the small flip screen glowing with the scene.
+
+## MASTER BOX BLOCK (paste into every product prompt)
+
+THE AUTOPHILES GENERAL STARTER DECK BOX, EXACT CONSTRUCTION
+
+Form. A rigid two piece card box: a lift off lid that drops over a base tray, the same construction as a Cards Against Humanity box. Outside dimensions 8.25 inches long, 2.75 inches wide, 2 inches deep. It is long and skinny: the length is three times the width, and the depth is a little less than the width. The lid is a shallow five sided cap, one large top face and four low walls. The base tray is a plain deep navy open top tray with the same 8.25 by 2.75 footprint and about 2 inches of wall, so the lid sits flush over it with only a hairline seam. The base has no artwork, only the same scuffed navy board.
+
+Lid top face, the only light blue surface. The top face measures 8.25 by 2.75 inches and is covered edge to edge by one graphic: a weathered light blue vintage gas pump panel, powder blue chipped enamel with rust freckles at the rivets and edges. Reading from the top of the panel downward: a riveted cream rectangular plate with AUTOPHILES in navy block capitals; below it a riveted cream meter housing with three black mechanical counter windows labeled THIS SALE 9.99, GALLONS 10.00, PER GALLON 0.99, then a small black plate reading SUPER LEADED in amber letters and 110 OCTANE in navy; down the right third of the panel a black pump nozzle hangs in its cradle with a winged A medallion on the handle, and its black hose runs down the right edge to the bottom; in the lower half a large round rust orange badge with a cream band reading GENERAL in navy capitals, STARTER DECK in rust below, and the small cream winged piston A emblem above the word; near the bottom a tilted cream sticker FOR RACING USE ONLY and a small checkered flag sticker RACE FUEL; the very bottom strip is navy with cream hazard stripes and the words CAUTION, EXPANSION PACKS SOLD SEPARATELY. The light blue panel stops exactly at the four edges of the top face. It does not wrap, it does not continue onto any side, and there is no light blue frame or border around it.
+
+Lid side walls, the only navy surfaces. All four walls are deep navy with a crackled dark varnish texture and cream lettering, each with a single vertical racing stripe of cream, rust orange and cream running its full length.
+Long wall A, 8.25 by 2 inches: AUTOMOTIVE TRIVIA CARDS in cream condensed capitals running the length of the wall, with the winged piston A emblem at one end.
+Long wall B, 8.25 by 2 inches: GENERAL RACING FUEL in cream capitals running the length, a rounded rectangle badge reading 110 OCTANE at one end, FOR RACING USE ONLY in small cream type and the winged piston A emblem at the other end.
+Short wall C, 2.75 by 2 inches: AUTOPHILES in cream block capitals with FUELING THE PASSION in small cream type beneath, flanked by small chevrons.
+Short wall D, 2.75 by 2 inches: AUTOPHILES in cream block capitals with BUILT FOR SPEED. MADE TO LAST. in small cream type beneath.
+The navy belongs on these four walls and on the base tray only. Navy never appears on the top face.
+
+How it reads in a photo. Lying flat, you see a long light blue rectangle on top with a thin 2 inch navy band on whichever walls face the camera. Standing on a short end, you see a tall skinny light blue front, 8.25 inches tall by 2.75 wide, with a thin navy sliver of a long wall down one side and the 2.75 by 2 inch navy short wall as its footprint. The box is never wider than 2.75 inches across the light blue face and never deeper than 2 inches, so it always looks slim, like a box of long matches, not like a cube or a tissue box.
+
+Material. Uncoated matte board with printed graphics, soft worn corners, a hairline seam where lid meets base, slight scuffing and fingerprints, ink texture visible, no gloss, no plastic sheen.
+
+CARDS. Regular poker size playing cards, 2.5 by 3.5 inches, rounded corners, every card in the scene the same size including any card held in a hand. Backs: deep blue blueprint print with white grid lines, a white line drawing of a square body pickup, AUTOPHILES in white across the top. Fronts: white with a thin navy frame, three short trivia text blocks, small logo at the bottom. Both designs cropped exactly to the card edge, no red line, no white margin.
+
+BLEND. Same lens, same focal plane and softness, same flash direction and shadows, same halation, same faded Kodak Gold color, grain and dust as the rest of the frame. No cutout edges, no sharper rendering than the surrounding photo.
