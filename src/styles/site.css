@@ -461,7 +461,7 @@ p { max-width: 65ch; }
   .menu-btn { display: grid; }
   .hero-in, .box-grid, .sample, .aik, .sb-in, .pdp, .cart-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-art { max-width: 560px; }
-  .hero .display { font-size: clamp(2.5rem, 10vw, 5.5rem); }
+  .hero .display { font-size: clamp(2rem, 10.4vw, 5.5rem); }
   .sec-head { grid-template-columns: minmax(0, 1fr); }
   .flats { grid-template-columns: minmax(0, 1fr); }
   .modes { grid-template-columns: minmax(0, 1fr); }
