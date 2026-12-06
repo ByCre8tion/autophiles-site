@@ -56,7 +56,8 @@ const trucks = [['C10', 'Half ton, two wheel drive'], ['K10', 'Half ton, four wh
   </div></section>
 
   <!-- Paint codes strip -->
-  <section class="sec s-blue" id="trucks"><div class="wrap">
+  <section class="sec s-blue" id="trucks">
+    <span class="ghost" aria-hidden="true">C10</span><div class="wrap">
     <div class="rhead"><p class="label">Drafting sheet · the Rounded Line</p><Title lines={['The trucks', 'on the cards']} /><p class="lead">The 1973 to 87 GM pickups and their kin. Exact card list and facts are checked against the Playbook before print.</p></div>
     <div class="strip">
       {trucks.map(([n, d], i) => <Blueprint sheet={`${i + 1} of ${trucks.length}`} scale="1:48" drawn="AP" date="2027"><svg viewBox="0 0 240 110" data-draw aria-hidden="true"><path d="M10 86h220"/><path d="M26 86v-28c0-4 2-6 6-6h64l10-22c2-4 4-6 8-6h50c4 0 6 2 8 6l6 12h40c4 0 6 2 6 6v38"/><path d="M32 52h64M96 52l10-22M172 52l-6-12M112 30h48"/><circle cx="64" cy="86" r="12"/><circle cx="186" cy="86" r="12"/>{i > 3 && <path d="M172 52v-24h-60"/>}</svg><p class="bp-cap"><b>{n}</b>{d}</p></Blueprint>)}
@@ -70,7 +71,8 @@ const trucks = [['C10', 'Half ton, two wheel drive'], ['K10', 'Half ton, four wh
   </section>
 
   <!-- The Syndicate family wall -->
-  <section class="sec s-cork" id="family"><div class="wrap">
+  <section class="sec s-cork" id="family">
+    <span class="ghost" aria-hidden="true">Est 1973</span><div class="wrap">
     <div class="rhead"><p class="label">The Syndicate family</p><Title lines={['Trucks from the', 'Syndicate family']} /><p class="lead">Builds and members with the game on the tailgate. Photos courtesy of Squarebody Syndicate, placeholders until they send them.</p></div>
     <div class="wall fam">
       <Polaroid k="car-squarebody" cap="Two tone C10, golden hour" tag="@squarebodysyndicate" tilt={-3} />

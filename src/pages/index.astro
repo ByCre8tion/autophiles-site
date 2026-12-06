@@ -20,12 +20,8 @@ const MARQ = ['Know your cars', 'Prove it', '200 cards', 'Three ways to play', '
 ---
 <Base over>
   <!-- 1 Hero -->
-  <section class="hero hero-photo" id="top" data-sweep>
-    <picture class="hero-bg" aria-hidden="true">
-      <source media="(max-width: 767px)" srcset="/media/hero-cards-m.jpg" />
-      <img src="/media/hero-cards.jpg" alt="" width="2400" height="1355" loading="eager" fetchpriority="high" decoding="async" data-hero-img />
-    </picture>
-    <div class="hero-shade" aria-hidden="true"></div>
+  <section class="hero hero-photo hero-split s-stencil" id="top" data-sweep>
+    <span class="ghost" aria-hidden="true">Prove it</span>
     <div class="wrap hero-in">
       <div class="hero-copy">
         <p class="label hero-kicker" data-hero><span class="dot"></span>Automotive trivia card game · Pre-orders open</p>
@@ -37,10 +33,14 @@ const MARQ = ['Know your cars', 'Prove it', '200 cards', 'Three ways to play', '
         </div>
         <p class="perk" data-hero><b>Free</b><span>Squarebody Syndicate Expansion with every Starter Deck pre-order ($12.99 value)</span></p>
       </div>
-      <div class="hero-foot" data-hero>
-        <span>Est. ship spring 2027</span><i></i><span>200 cards</span><i></i><span>Three ways to play</span><i></i><span class="cap-note">Concept photo. Final cards may vary.</span>
+      <div class="hero-pols" data-hero data-tilt3>
+        <figure class="polaroid taped hp1" style="--tilt:-3deg"><span class="ph"><img src="/media/hero-cards.jpg" alt="A card fan held up at the table, concept photo" width="2400" height="1355" loading="eager" fetchpriority="high" decoding="async" data-hero-img /></span><figcaption><span>Know your cars?</span><span class="dymo">Concept photo</span></figcaption></figure>
+        <Polaroid k="analog-pump" alt="The Starter Deck on a vintage gas pump at dusk, concept photo" cap="Analog is King" tilt={5} eager />
       </div>
     </div>
+    <div class="wrap"><div class="hero-foot" data-hero>
+      <span>Est. ship spring 2027</span><i></i><span>200 cards</span><i></i><span>Three ways to play</span><i></i><span class="cap-note">Concept photos. Final cards may vary.</span>
+    </div></div>
   </section>
   <Awning items={MARQ} skew />
 
@@ -67,6 +67,7 @@ const MARQ = ['Know your cars', 'Prove it', '200 cards', 'Three ways to play', '
 
   <!-- 3 How to play, one blueprint sheet -->
   <section class="sec s-blue" id="how">
+    <span class="ghost" aria-hidden="true">Deal</span>
     <div class="wrap">
       <div class="rhead"><p class="label">Sheet 1 of 3 · How to play</p><Title lines={['Deal. Roll.', 'Answer out loud.']} /><p class="lead">One player drives and answers. The player next to them rides shotgun and reads. Every card has three questions that get harder as you go. You’re rolling in about 30 seconds.</p></div>
       <div class="bp-grid">
@@ -142,6 +143,7 @@ const MARQ = ['Know your cars', 'Prove it', '200 cards', 'Three ways to play', '
 
   <!-- 6 Squarebody Syndicate band -->
   <section class="sec split sb-split" style="--cut:58%">
+    <span class="ghost" aria-hidden="true">1973</span>
     <div class="paint" aria-hidden="true"></div><div class="pin" aria-hidden="true"></div>
     <div class="wrap sb-in2">
       <div class="sb-top"><p class="label" style="color:#fff">Collab</p><p class="sb-lock">Squarebody Syndicate</p><p class="label" style="color:rgba(255,255,255,.75)">Syndicated since 1973</p></div>
