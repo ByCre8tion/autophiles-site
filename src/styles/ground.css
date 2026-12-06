@@ -4,16 +4,18 @@
    hard offsets and tilts are eased so the page reads printed rather than cartoon. */
 
 :root {
-  --g-white: linear-gradient(168deg, #FFFFFF 0%, #FBF8F2 46%, #F3EDE1 100%);
-  --g-white-2: linear-gradient(165deg, #FDFBF7 0%, #F6F1E7 60%, #FBF8F2 100%);
-  --g-cream: linear-gradient(162deg, #F5EFE3 0%, #EADFCB 60%, #E3D7C1 100%);
-  --g-ink: radial-gradient(70% 60% at 10% 0%, rgba(179,38,30,.38), rgba(179,38,30,0) 62%), radial-gradient(55% 50% at 100% 100%, rgba(242,235,221,.07), transparent 60%), linear-gradient(180deg, #2A2826 0%, #161514 100%);
+  /* White pass (Dec 6): every ivory tone becomes white or a neutral grey. Backgrounds run #FFFFFF to #EAEAEA. */
+  --ivory: #FFFFFF; --ivory-2: #F2F2F2; --kraft: #F0F0F0; --paper-3: #EAEAEA; --cream2: #F3F3F3; --card: #FFFFFF;
+  --rule-d: rgba(255,255,255,.16);
+  --g-white: linear-gradient(168deg, #FFFFFF 0%, #F6F6F6 46%, #EAEAEA 100%);
+  --g-white-2: linear-gradient(165deg, #FFFFFF 0%, #EDEDED 60%, #F7F7F7 100%);
+  --g-cream: linear-gradient(162deg, #F7F7F7 0%, #EEEEEE 60%, #EAEAEA 100%);
+  --g-ink: radial-gradient(70% 60% at 10% 0%, rgba(179,38,30,.38), rgba(179,38,30,0) 62%), radial-gradient(55% 50% at 100% 100%, rgba(255,255,255,.07), transparent 60%), linear-gradient(180deg, #2A2826 0%, #161514 100%);
   --g-red: radial-gradient(60% 70% at 90% 10%, rgba(255,120,100,.28), rgba(255,120,100,0) 60%), linear-gradient(165deg, #C12C23 0%, #9E2019 100%);
   --g-blue: radial-gradient(60% 55% at 72% 40%, rgba(120,170,220,.38), rgba(42,85,130,0) 65%), linear-gradient(180deg, #2F5D8C 0%, #1F4066 100%);
-  --check: repeating-linear-gradient(90deg, #F2EBDD 0 14px, #1A1A1A 14px 28px);
+  --check: repeating-linear-gradient(90deg, #FFFFFF 0 14px, #1A1A1A 14px 28px);
   --hard: 3px 3px 0 var(--ink), 0 18px 40px -24px rgba(26,26,26,.45);
   --hard-sm: 2px 2px 0 var(--ink);
-  --card: #FDFAF4;
 }
 
 /* ---------- Grounds ---------- */
@@ -37,7 +39,7 @@ body, .dk-paper, .dk-hero, .dk-state, .sub-hero { background: var(--g-white); }
 
 /* ---------- Ghost words ---------- */
 .dk-sec, .dk-hero, .dk-cut, .dk-shuffle { overflow: clip; }
-.ghost { position: absolute; right: -.03em; bottom: -.16em; z-index: 0; margin: 0; font: 700 clamp(7rem, 20vw, 20rem)/.8 var(--f-head); text-transform: uppercase; letter-spacing: -.02em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.5px rgba(242,235,221,.14); pointer-events: none; user-select: none; }
+.ghost { position: absolute; right: -.03em; bottom: -.16em; z-index: 0; margin: 0; font: 700 clamp(7rem, 20vw, 20rem)/.8 var(--f-head); text-transform: uppercase; letter-spacing: -.02em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.14); pointer-events: none; user-select: none; }
 .dk-cut .ghost, .dk-shuffle .ghost { -webkit-text-stroke-color: rgba(255,248,238,.16); }
 .dk-paper .ghost, .dk-cream2 .ghost { -webkit-text-stroke-color: rgba(26,26,26,.08); }
 .ghost ~ .wrap, .dk-ink > .wrap, .dk-cut > .wrap, .sb-blue > .wrap { position: relative; z-index: 1; }
@@ -47,14 +49,14 @@ body, .dk-paper, .dk-hero, .dk-state, .sub-hero { background: var(--g-white); }
 .dk-hero { position: relative; }
 .dk-hero-ph { position: absolute; inset: 0 0 0 38%; z-index: 0; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%, #000 100%), linear-gradient(180deg, #000 0%, #000 70%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0%, #000 34%, #000 100%), linear-gradient(180deg, #000 0%, #000 70%, transparent 100%); mask-composite: intersect; }
 .dk-hero-ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; filter: saturate(.78) contrast(1.04); opacity: .9; }
-.dk-hero-ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(251,248,242,.95) 0%, rgba(251,248,242,.55) 30%, rgba(251,248,242,.18) 100%), linear-gradient(0deg, rgba(251,248,242,.9) 0%, rgba(251,248,242,0) 40%); }
+.dk-hero-ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.55) 30%, rgba(255,255,255,.18) 100%), linear-gradient(0deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 40%); }
 .ghost.gh-hero { top: 20px; bottom: auto; right: -.02em; font-size: clamp(8rem, 22vw, 22rem); -webkit-text-stroke-color: rgba(26,26,26,.07); z-index: 1; }
 .dk-hero-in, .dk-hero-foot { position: relative; z-index: 2; }
 .dk-bigA { opacity: .14; color: var(--ink); }
 .dk-hand-cards .pc { box-shadow: 4px 4px 0 var(--ink), 0 30px 60px -30px rgba(26,26,26,.6); }
 @media (max-width: 1023px) {
   .dk-hero-ph { inset: auto 0 0 0; height: 62%; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 40%); mask-image: linear-gradient(180deg, transparent 0%, #000 40%); }
-  .dk-hero-ph::after { background: linear-gradient(180deg, rgba(251,248,242,.95) 0%, rgba(251,248,242,.3) 55%, rgba(251,248,242,.6) 100%); }
+  .dk-hero-ph::after { background: linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.3) 55%, rgba(255,255,255,.6) 100%); }
   .ghost { font-size: 28vw; }
 }
 

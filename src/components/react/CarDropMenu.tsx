@@ -1076,7 +1076,7 @@ function buildCar(body: CarBody, color: string, mats: Mats) {
 /*                                   Stage                                    */
 /* -------------------------------------------------------------------------- */
 
-const STAGE = "#F2EBDD";
+const STAGE = "#F4F4F4";
 const ELEV = (30 * Math.PI) / 180;
 const TARGET = new THREE.Vector3(0, 0.8, 0);
 
