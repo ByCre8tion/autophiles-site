@@ -289,7 +289,7 @@
 /* Mode card photo */
 .mode .mphoto { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
 .mode .mphoto img { width: 100%; height: 100%; object-fit: cover; opacity: .28; filter: saturate(.8) contrast(1.1); transition: opacity .8s, transform 1.4s var(--ease); }
-.mode .mphoto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(34,34,34,.98) 0%, rgba(34,34,34,.92) 45%, rgba(34,34,34,.55) 100%); }
+.mode .mphoto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(34,34,34,1) 0%, rgba(34,34,34,.97) 42%, rgba(34,34,34,.86) 68%, rgba(34,34,34,.62) 100%); }
 .mode > *:not(.mphoto) { position: relative; z-index: 1; }
 @media (hover: hover) and (pointer: fine) { .mode:hover .mphoto img { opacity: .4; transform: scale(1.04); } }
 /* Image reveal on load */
