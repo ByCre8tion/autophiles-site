@@ -5,15 +5,19 @@ import Title from '../components/Title.astro';
 import Ticket from '../components/Ticket.astro';
 import Warranty from '../components/Warranty.astro';
 import Icon from '../components/Icon.astro';
+import Polaroid from '../components/Polaroid.astro';
 import { faq } from '../data/faq.js';
 const groups = [['all', 'All'], ['game', 'The game'], ['preorders', 'Pre-orders and shipping'], ['else', 'Everything else']];
 ---
 <Base title="FAQ | AUTOPHILES™" description="Answers about the game, pre-orders, shipping and the Squarebody expansion." nav="">
-  <section class="sec s-paper" data-rhero><div class="wrap">
+  <section class="sec s-paper" data-rhero><div class="wrap faq-hero">
+    <div>
     <p class="label" data-r>Service desk</p>
     <h1 class="display" style="margin-top:12px" data-r>Questions<span class="red">.</span></h1>
     <p class="lead" data-r>Answers from the people who wrote the rules. Pull a ticket, or look one up.</p>
     <label class="lookup" data-r><Icon name="search" /><input type="search" placeholder="Ticket no. or keyword" aria-label="Search the questions" data-ticket-search /></label>
+    </div>
+    <div class="faq-pics" data-r><Polaroid k="whats-in-box" cap="Everything in the box" tag="Shop" tilt={-3} /><Polaroid k="setup-overhead" cap="Set up in thirty seconds" tag="Setup" tilt={2} pin="tacked" /></div>
   </div></section>
   <section class="sec s-kraft" style="padding-top:40px"><div class="wrap">
     <div class="ftabs" data-ftabs role="group" aria-label="Filter">{groups.map(([g, t]) => <button type="button" data-g={g} aria-pressed={g === 'all' ? 'true' : 'false'}>{t}</button>)}</div>
@@ -23,6 +27,10 @@ const groups = [['all', 'All'], ['game', 'The game'], ['preorders', 'Pre-orders 
   <section class="sec s-paper"><div class="wrap"><Warranty title="Register your deck" id="faq" /></div></section>
 </Base>
 <style>
+  .faq-hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px clamp(32px, 5vw, 72px); align-items: center; }
+  .faq-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; padding: 10px; }
+  .faq-pics .polaroid:last-child { margin-top: 48px; }
+  @media (max-width: 1023px) { .faq-hero { grid-template-columns: 1fr; } }
   .lookup { display: flex; align-items: center; gap: 12px; max-width: 520px; margin-top: 28px; border: 1.5px solid var(--ink); border-radius: 2px; padding: 0 14px; background: #FBF7EE; }
   .lookup input { flex: 1; border: 0; background: transparent; min-height: 54px; font: 500 1rem var(--f-mono); color: var(--ink); }
   .lookup input:focus { outline: none; }

@@ -2,6 +2,7 @@
 // Cart: the invoice pad. Shopify replaces the logic; the look carries over to the Shopify cart section.
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import Polaroid from '../components/Polaroid.astro';
 ---
 <Base title="Cart | AUTOPHILES™" mbar={false}>
   <section class="sec s-kraft" style="padding-top:48px"><div class="wrap">
@@ -10,7 +11,7 @@ import Icon from '../components/Icon.astro';
         <div><p class="label">Autophiles parts counter</p><h1 class="h1" style="margin-top:6px">Invoice</h1></div>
         <div class="inv-meta"><span class="rstamp sm ink" data-today>Dec 2027</span><span class="label">Order no. <b data-orderno>AP 0000</b></span></div>
       </header>
-      <div id="cart-empty" hidden class="inv-empty"><p class="hand">Nothing on the ticket yet.</p><a class="btn btn-primary" href="/products/general-starter-deck">Pre-order the Starter Deck</a></div>
+      <div id="cart-empty" hidden class="inv-empty"><div><p class="hand">Nothing on the ticket yet.</p><a class="btn btn-primary" href="/products/general-starter-deck">Pre-order the Starter Deck</a></div><Polaroid k="deck-hero" cap="The General Starter Deck, $29.99" tag="Start here" tilt={3} pin="tacked" /></div>
       <div class="cart-grid inv-grid" id="cart-full" hidden>
         <ul class="lines print-in" id="cart-lines"></ul>
         <aside class="summary stub2" aria-label="Order summary">
@@ -36,7 +37,9 @@ import Icon from '../components/Icon.astro';
   .invoice::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: repeating-linear-gradient(90deg, var(--red) 0 28px, transparent 28px 40px); opacity: .85; }
   .inv-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; padding-bottom: 20px; border-bottom: 2px solid var(--ink); margin-bottom: 8px; }
   .inv-meta { display: grid; gap: 10px; justify-items: end; }
-  .inv-empty { padding: 48px 0 24px; display: grid; gap: 18px; justify-items: start; }
+  .inv-empty { padding: 48px 0 24px; display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 24px; align-items: center; }
+  .inv-empty > div { display: grid; gap: 18px; justify-items: start; }
+  @media (max-width: 640px) { .inv-empty { grid-template-columns: 1fr; } }
   .inv-empty .hand { font-size: 2rem; margin: 0; color: #3A3733; transform: rotate(-2deg); }
   .inv-grid { align-items: start; }
   :global(.invoice .lines) { margin: 0; padding: 0; list-style: none; }

@@ -8,6 +8,8 @@ import Warranty from '../components/Warranty.astro';
 import FlipNum from '../components/FlipNum.astro';
 import VtCard from '../components/VtCard.astro';
 import GtCard from '../components/GtCard.astro';
+import Polaroid from '../components/Polaroid.astro';
+import Photo from '../components/Photo.astro';
 const modelT = [['Q1 True or false', 'The Ford Model T was built on a moving assembly line from its very first day of production in 1908.'], ['Q2 Multiple choice', 'Which transmission type did the Model T primarily use?'], ['Q3 Direct answer', 'What was the affectionate nickname the American public gave the Model T?']];
 const gtPending = [['Q1 True or false', '[Approved GT card text goes here]'], ['Q2 Multiple choice', '[Approved GT card text]'], ['Q3 Direct answer', '[Approved GT card text]']];
 const terms = [['wheel', 'Driver', 'The player answering this turn'], ['seat', 'Passenger', 'The player who holds the hand that supplies the card and reads it aloud'], ['garage', 'Garage', 'Your personal collection of won Vehicle cards'], ['lot', 'Used Car Lot', 'The shared pile of vehicles up for grabs'], ['crusher', 'Crusher', 'The discard pile'], ['hand', 'Pass the Keys', 'End of turn. The Passenger becomes the next Driver.'], ['card', 'Trivia Lane', 'A roll of 2 or 4. The Passenger must choose a GT card'], ['truck', 'Vehicle Alley', 'A roll of 3 or 5. The Passenger must choose a VT card'], ['die', 'Hijack', 'A roll of 6. The Driver points to any card back in the Passenger’s hand']];
@@ -19,6 +21,10 @@ const steps = [['First Driver', 'The last person to use a 10mm socket. Tie? Dirt
     <h1 class="display" style="margin-top:12px" data-r>How to <span class="red">play.</span></h1>
     <p class="lead" data-r>Three modes, one deck, no screen. AUTOPHILES is played out loud. One player drives and answers. The player next to them rides shotgun and reads. Every card has three questions that get harder as you go. Pick a mode and you’re rolling in about 30 seconds.</p>
   </div></section>
+  <section class="band" aria-label="Hold your cards backs out">
+    <img src="/media/gen/htp-backsout.jpg" data-gen="htp-backsout" alt="A player holds a fan of five cards with the blueprint backs facing out, concept photo" loading="eager" decoding="async" width="1792" height="2400" />
+    <div class="wrap"><span class="cap-hand">Backs out. Questions toward you.</span><span class="dymo">Concept photo</span></div>
+  </section>
   <nav class="sticky-sub" aria-label="On this page"><div class="wrap in"><a href="#anatomy">Card anatomy</a><a href="#vocab">Vocabulary</a><a href="#setup">Setup</a><a href="#modes">Game modes</a><a href="#score">Scoring</a></div></nav>
 
   <!-- Card anatomy -->
@@ -62,9 +68,10 @@ const steps = [['First Driver', 'The last person to use a 10mm socket. Tie? Dirt
   <!-- Vocabulary -->
   <section class="sec s-paper" id="vocab"><div class="wrap">
     <div class="rhead"><p class="label">Parts list</p><Title lines={['Words you’ll hear', 'at the table']} /></div>
-    <table class="vocab"><thead><tr><th>Ref</th><th>Term</th><th>Means</th></tr></thead><tbody>
+    <div class="vocab-grid"><table class="vocab"><thead><tr><th>Ref</th><th>Term</th><th>Means</th></tr></thead><tbody>
       {terms.map(([ic, t, d], i) => <tr class="ico-hover"><td class="tnum">{String(i + 1).padStart(2, '0')}</td><td><span class="ico-row"><Icon name={ic} /> <b>{t}</b></span></td><td>{d}</td></tr>)}
     </tbody></table>
+    <div class="vocab-pics"><Polaroid k="htp-cardhand" cap="One card, three questions" tag="Anatomy" tilt={-3} /><Polaroid k="first-person" cap="Your hand, your turn" tag="Driver" tilt={2.5} pin="tacked" /></div></div>
   </div></section>
 
   <!-- Setup -->
@@ -93,7 +100,7 @@ const steps = [['First Driver', 'The last person to use a 10mm socket. Tie? Dirt
   <section class="sec s-stencil" id="modes" data-sweep><div class="wrap">
     <div class="rhead"><p class="label">Game modes</p><Title lines={['Pick your pace.']} /><p class="lead">Track Day when you want stakes. Sunday Drive when the kids are in. Garage Talk when you just want to argue.</p></div>
     <div class="modes stack rmodes">
-      <article class="mode feature"><div class="top"><div><p class="label">Mode 01 · Competitive</p><h3 class="h2">Track <span class="stencil">Day</span></h3>
+      <article class="mode feature"><div class="mphoto" aria-hidden="true"><img src="/media/gen/mode-trackday.jpg" data-gen="mode-trackday" alt="" loading="lazy" /></div><div class="top"><div><p class="label">Mode 01 · Competitive</p><h3 class="h2">Track <span class="stencil">Day</span></h3>
           <div class="mstats"><div><FlipNum value="2" tone="lt" /><i>to</i><FlipNum value="6" tone="lt" /><span class="label">Players</span></div><div><span class="rstamp lt sm">1,500 pts</span><span class="label">or 5 in the Garage</span></div></div>
           <div class="roll"><div class="die" id="die" aria-live="polite">?</div><button class="btn btn-ivory" data-roll="#die">Roll the die</button><span class="label" id="roll-out" aria-live="polite"></span></div></div><Icon name="flag" size="xl" /></div>
         <div class="mbody">
@@ -103,7 +110,7 @@ const steps = [['First Driver', 'The last person to use a 10mm socket. Tie? Dirt
           <p><strong>VT cards, win the car.</strong> Q1 wrong sends the car to the Crusher. Q1 right sends it to the Used Car Lot and you go on to Q2. Q2 right parks it in your Garage. Q3 right keeps your car and lets you steal one from an opponent’s Garage or take one free from the Lot. Q3 wrong sends your car to the Crusher.</p>
         </div>
       </article>
-      <article class="mode feature"><div class="top"><div><p class="label">Mode 02 · Easy</p><h3 class="h2">Sunday <span class="stencil">Drive</span></h3>
+      <article class="mode feature"><div class="mphoto" aria-hidden="true"><img src="/media/gen/mode-sunday.jpg" data-gen="mode-sunday" alt="" loading="lazy" /></div><div class="top"><div><p class="label">Mode 02 · Easy</p><h3 class="h2">Sunday <span class="stencil">Drive</span></h3>
           <div class="mstats"><div><FlipNum value="2" tone="lt" /><i>to</i><FlipNum value="8" tone="lt" /><span class="label">Players · no die</span></div><div><span class="rstamp lt sm">1,000 pts</span><span class="label">or 3 to 4 in the Garage</span></div></div></div><Icon name="road" size="xl" /></div>
         <div class="mbody">
           <p>Before choosing, the Driver may spend 250 points to buy a vehicle from the Used Car Lot. The Driver points to any card back in the Passenger’s hand. The Passenger reads it. Answer until you miss. Points lock in as you earn them.</p>
@@ -111,7 +118,7 @@ const steps = [['First Driver', 'The last person to use a 10mm socket. Tie? Dirt
           <p class="muted">Win with 3 vehicles at 2 to 3 players, 4 vehicles at 4 to 8. No hints, no lifelines. Just you and what you know.</p>
         </div>
       </article>
-      <article class="mode feature"><div class="top"><div><p class="label">Mode 03 · Social</p><h3 class="h2">Garage <span class="stencil">Talk</span></h3>
+      <article class="mode feature"><div class="mphoto" aria-hidden="true"><img src="/media/gen/mode-garagetalk.jpg" data-gen="mode-garagetalk" alt="" loading="lazy" /></div><div class="top"><div><p class="label">Mode 03 · Social</p><h3 class="h2">Garage <span class="stencil">Talk</span></h3>
           <div class="mstats"><div><span class="rstamp lt sm">Any number</span><span class="label">No table, no die, no score</span></div></div></div><Icon name="mugs" size="xl" /></div>
         <div class="mbody">
           <ul class="lanes"><li><b>1</b>Grab a card. Show off the back.</li><li><b>2</b>Pick any question and ask the person next to you, or the whole room.</li><li><b>3</b>Talk shop and talk trash. Argue specs. Tell the story about your uncle’s car.</li><li><b>4</b>Pass the deck.</li></ul>
@@ -126,6 +133,7 @@ const steps = [['First Driver', 'The last person to use a 10mm socket. Tie? Dirt
     <div><div class="rhead"><p class="label">Scoring</p><Title lines={['The honest', 'scoreboard']} /><p class="lead">Trivia Points by question, buy prices for the Used Car Lot, and the win lines. Keep it on whatever is nearest.</p></div>
       <p class="muted"><strong>After you win, any mode:</strong> gloat, brag or do a victory dance. Post about it and tag the shop. Thank your sponsors in the victory speech. Refuse interviews.</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px"><a class="btn btn-line" href="#" aria-disabled="true">Full rules PDF [placeholder]</a><a class="btn btn-line" href="/faq">Questions</a></div></div>
+    <div class="score-side"><Polaroid k="scoring-receipt" cap="Pencil tallies on a parts store receipt" tag="Score" tilt={3} pin="tacked" />
     <div class="receipt print-in" aria-label="Scoring receipt">
       <div class="hd">Autophiles parts counter<br/>Scoring ticket</div>
       <div class="r"><span>Track Day · GT Q1</span><span>100</span></div>
@@ -140,7 +148,7 @@ const steps = [['First Driver', 'The last person to use a 10mm socket. Tie? Dirt
       <div class="r t"><span>Sunday Drive · win</span><span>1,000 or 3 to 4 cars</span></div>
       <div class="r"><span>Garage Talk</span><span>No score</span></div>
       <span class="hand">Josh 350 · Trev 600 · Ben 100</span>
-    </div>
+    </div></div>
   </div></section>
 
   <section class="sec s-kraft"><div class="wrap"><Warranty title="Get the rules sheet" line="The quick rules PDF when it is final, plus the shop bulletin. One email a week at most." id="htp" /></div></section>
@@ -159,6 +167,12 @@ const steps = [['First Driver', 'The last person to use a 10mm socket. Tie? Dirt
 
 <style>
   .phero2 { padding-top: clamp(48px, 7vw, 96px); padding-bottom: clamp(40px, 5vw, 64px); }
+  .vocab-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px clamp(32px, 5vw, 72px); align-items: start; }
+  .vocab-pics { display: grid; gap: 28px; position: sticky; top: 120px; padding: 10px 24px; }
+  .score-side { position: relative; }
+  .score-side .polaroid { position: absolute; right: -10px; top: -40px; width: 230px; z-index: 2; }
+  .score-side .receipt { margin-top: 90px; }
+  @media (max-width: 1023px) { .vocab-grid { grid-template-columns: 1fr; } .vocab-pics { position: static; grid-template-columns: 1fr 1fr; } .score-side .polaroid { position: static; width: 240px; margin-bottom: 16px; } .score-side .receipt { margin-top: 0; } }
   .phero2 .lead { margin-top: 22px; }
   .anat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .anat-in { display: grid; grid-template-columns: minmax(0, 220px) 1fr; gap: 20px; align-items: center; }

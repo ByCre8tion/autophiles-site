@@ -41,7 +41,7 @@ const trucks = [['C10', 'Half ton, two wheel drive'], ['K10', 'Half ton, four wh
 
   <!-- The expansion -->
   <section class="sec s-paper" id="expansion"><div class="wrap counter">
-    <div class="counter-art" data-rise><Photo cls="scale-in" k="product-stack" alt="The Squarebody Syndicate expansion box with the Starter Deck, concept art" cap="Concept art. Final packaging may vary." /><div class="counter-stamp stamp rstamp"><small>With every Starter Deck</small>Free</div></div>
+    <div class="counter-art" data-rise data-tilt3><Photo cls="scale-in" k="product-stack" alt="The Squarebody Syndicate expansion box with the Starter Deck, concept art" cap="Concept art. Final packaging may vary." /><div class="counter-stamp stamp rstamp"><small>With every Starter Deck</small>Free</div></div>
     <div>
       <div class="rhead"><p class="label">At the counter</p><Title lines={['The Squarebody', 'Syndicate Expansion']} /><p class="lead">25 Vehicle Trivia cards on the trucks, 25 General Trivia cards, a QR card and a decal card. Paper banded, in a factory parts style box. Built to shuffle into any Starter Deck.</p></div>
       <div class="counter-row">
@@ -64,12 +64,17 @@ const trucks = [['C10', 'Half ton, two wheel drive'], ['K10', 'Half ton, four wh
     <p class="label" style="margin-top:18px">Sample truck card GMV1 010: Chevy called its smooth sided pickup bed Fleetside. What did GMC call it? <span class="hand" style="font-size:1.25rem;color:#fff">Wideside.</span></p>
   </div></section>
 
+  <section class="band" aria-label="A round on the tailgate at the meet">
+    <img src="/media/gen/sqb-tailgate.jpg" data-gen="sqb-tailgate" alt="Three friends playing a round on a square body tailgate at a truck meet, concept photo" loading="lazy" decoding="async" width="2528" height="1696" />
+    <div class="wrap"><span class="cap-hand">Garage Talk, tailgate edition.</span><span class="dymo">Concept photo</span></div>
+  </section>
+
   <!-- The Syndicate family wall -->
   <section class="sec s-cork" id="family"><div class="wrap">
     <div class="rhead"><p class="label">The Syndicate family</p><Title lines={['Trucks from the', 'Syndicate family']} /><p class="lead">Builds and members with the game on the tailgate. Photos courtesy of Squarebody Syndicate, placeholders until they send them.</p></div>
     <div class="wall fam">
       <Polaroid k="car-squarebody" cap="Two tone C10, golden hour" tag="@squarebodysyndicate" tilt={-3} />
-      <Polaroid k="pol-squarebody" cap="Tailgate round at the meet" tag="@squarebodysyndicate" tilt={2} pin="tacked" />
+      <Polaroid k="sqb-tailgate2" cap="Tailgate round at the meet" tag="@squarebodysyndicate" tilt={2} pin="tacked" />
       <Polaroid cap="Syndicate Series SS01" empty="Their photo here" tilt={-1} />
       <Polaroid cap="Syndicate Series SS02" empty="Their photo here" tilt={3} pin="tacked" />
       <Polaroid cap="1973 C30 crew cab" empty="Their photo here" tilt={-2} />

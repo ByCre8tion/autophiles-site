@@ -111,3 +111,24 @@ $$('[data-rhero]').forEach(h => {
 });
 
 addEventListener('load', () => ScrollTrigger.refresh());
+
+// Photos fade in as they load
+const inImg = img => img.classList.add('in');
+$$('img[data-gen]').forEach(img => { if (img.complete && img.naturalWidth) inImg(img); else { img.addEventListener('load', () => inImg(img), { once: true }); img.addEventListener('error', () => inImg(img), { once: true }); } });
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.querySelectorAll) n.querySelectorAll('img[data-gen]').forEach(img => { if (img.complete && img.naturalWidth) inImg(img); else img.addEventListener('load', () => inImg(img), { once: true }); }); }))).observe(document.body, { childList: true, subtree: true });
+
+// Objects tilt toward the cursor (product photo, tags) on desktop
+if (!light) $$('[data-tilt3]').forEach(el => {
+  el.classList.add('tilt3');
+  const rx = gsap.quickTo(el, 'rotationX', { duration: .8, ease: 'power3.out' }), ry = gsap.quickTo(el, 'rotationY', { duration: .8, ease: 'power3.out' });
+  gsap.set(el, { transformPerspective: 900 });
+  el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - .5) * 8); rx(-((e.clientY - r.top) / r.height - .5) * 6); });
+  el.addEventListener('pointerleave', () => { rx(0); ry(0); });
+});
+
+// Photo bands and walls drift on scroll
+if (!light) {
+  $$('.band img').forEach(img => gsap.fromTo(img, { yPercent: -8, scale: 1.12 }, { yPercent: 8, scale: 1.12, ease: 'none', scrollTrigger: { trigger: img.closest('.band'), start: 'top bottom', end: 'bottom top', scrub: true } }));
+  $$('.wall').forEach(wall => Array.from(wall.children).forEach((c, i) => { if (c.classList.contains('note')) return; gsap.to(c, { y: (i % 3 === 0 ? -36 : i % 3 === 1 ? 20 : -12), ease: 'none', scrollTrigger: { trigger: wall, start: 'top bottom', end: 'bottom top', scrub: 1 } }); }));
+  $$('.counter-art, .inspect, .setup-art').forEach(el => gsap.fromTo(el, { y: 30 }, { y: -30, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 1 } }));
+}

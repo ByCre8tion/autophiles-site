@@ -3,7 +3,9 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 ---
 <Base title="Vehicle not found | AUTOPHILES™" mbar={false}>
-  <section class="sec s-stencil lost" data-sweep><div class="wrap">
+  <section class="sec s-stencil lost" data-sweep>
+    <img class="lost-bg" src="/media/gen/zones-overhead.jpg" data-gen="zones-overhead" alt="" aria-hidden="true" loading="eager" decoding="async" />
+    <div class="wrap">
     <div class="tow" data-rise>
       <div class="tow-head"><span class="label">Tow ticket</span><span class="stamp rstamp" style="font-size:1.75rem">No. 404</span></div>
       <h1 class="h1" style="margin:10px 0 6px">Vehicle not found<br/>at this address.</h1>
@@ -20,7 +22,8 @@ import Icon from '../components/Icon.astro';
   </div></section>
 </Base>
 <style>
-  .lost { min-height: 86svh; display: grid; align-items: center; }
+  .lost { min-height: 86svh; display: grid; align-items: center; overflow: hidden; }
+  .lost-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .22; filter: saturate(.6) contrast(1.1); z-index: 0; }
   .tow-head { display: flex; justify-content: space-between; align-items: center; }
   .tow-rows { margin-top: 10px; }
   .tow .hook { color: var(--ink); }

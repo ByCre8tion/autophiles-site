@@ -47,7 +47,7 @@ const MARQ = ['Know your cars', 'Prove it', '200 cards', 'Three ways to play', '
   <!-- 2 The product -->
   <section class="sec s-paper" id="box">
     <div class="wrap counter">
-      <div class="counter-art" data-rise>
+      <div class="counter-art" data-rise data-tilt3>
         <Photo cls="scale-in" k="product-workbench" alt="The Starter Deck fuel pump box on a garage workbench, concept art" cap="Concept art. Final packaging may vary." eager />
         <div class="counter-stamp stamp rstamp"><small>Autophiles</small>Inspected 07</div>
       </div>
@@ -97,8 +97,19 @@ const MARQ = ['Know your cars', 'Prove it', '200 cards', 'Three ways to play', '
         </Blueprint>
       </div>
       <div class="deal-row" data-deal aria-hidden="true">{[1,2,3,4,5].map(() => <div class="vt-back mini"><div class="in"><div class="br">AUTOPHILES</div><div class="art"><img src="/media/model-t-lineart.png" alt="" loading="lazy" /></div><div class="nm">1908 Ford Model T</div></div></div>)}</div>
+      <div class="strip3 wall" style="margin-top:40px">
+        <Polaroid k="htp-roles" cap="The Passenger reads. The Driver answers." tag="Roles" tilt={-2} />
+        <Polaroid k="htp-die" cap="Track Day: the die picks the lane" tag="Roll" tilt={1.5} pin="tacked" />
+        <Polaroid k="htp-win" cap="Fifth car in the Garage. Game over." tag="Win" tilt={-1} />
+      </div>
       <p style="margin-top:28px"><a class="btn btn-line" href="/how-to-play">Read the full rules <Fragment set:html={ARROW} /></a></p>
     </div>
+  </section>
+
+  <!-- 3b Photo band -->
+  <section class="band" aria-label="A full round at the garage table">
+    <img src="/media/gen/round-wide.jpg" data-gen="round-wide" alt="Six friends around a steel garage table mid round, concept photo" loading="lazy" decoding="async" width="2752" height="1536" />
+    <div class="wrap"><span class="cap-hand">Six friends, one deck, no screen.</span><span class="dymo">Concept photo</span></div>
   </section>
 
   <!-- 4 Accuracy and defects -->
@@ -113,8 +124,8 @@ const MARQ = ['Know your cars', 'Prove it', '200 cards', 'Three ways to play', '
         </ul>
         <div class="slip2 hand"><span>Found a mistake?</span><a class="link" href="/card-correction">Report a card correction</a></div>
       </div>
-      <div class="inspect" data-rise>
-        <div class="flats one"><VtCard qs={modelT} /></div>
+      <div class="inspect" data-rise data-tilt3>
+        <Photo cls="scale-in" k="card-front-bench" alt="The 1957 Bel Air trivia card on an oil stained workbench, concept photo" cap="Concept photo" />
         <div class="stamp rstamp inspect-stamp"><small>Written card audit</small>Inspected 07</div>
       </div>
     </div>
@@ -134,6 +145,7 @@ const MARQ = ['Know your cars', 'Prove it', '200 cards', 'Three ways to play', '
     <div class="paint" aria-hidden="true"></div><div class="pin" aria-hidden="true"></div>
     <div class="wrap sb-in2">
       <div class="sb-top"><p class="label" style="color:#fff">Collab</p><p class="sb-lock">Squarebody Syndicate</p><p class="label" style="color:rgba(255,255,255,.75)">Syndicated since 1973</p></div>
+      <div class="sb-photo" data-rise><Photo cls="scale-in" k="cobrand-tailgate" alt="The Squarebody Syndicate expansion and the Starter Deck on a C10 tailgate, concept photo" cap="Concept photo" /></div>
       <div class="sb-bot"><p class="sb-lock ink">× AUTOPHILES</p><p class="lead" style="margin:10px 0 0;max-width:40ch">Built for the 1973–87 GM truck faithful. Every Starter Deck pre-order comes with a free Squarebody Syndicate Expansion.</p><p style="margin-top:22px"><a class="btn btn-ink" href="/squarebody">See the collab <Fragment set:html={ARROW} /></a></p></div>
     </div>
   </section>
@@ -173,13 +185,18 @@ const MARQ = ['Know your cars', 'Prove it', '200 cards', 'Three ways to play', '
   .inspect-stamp { position: absolute; left: -16px; bottom: 12%; font-size: 2rem; padding: 12px 18px; }
   :global(.flats.one) { display: block; }
   .sb-split { padding: 0; overflow: hidden; }
-  .sb-in2 { display: grid; gap: 56px; padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 96px); }
+  .sb-in2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "top photo" "bot photo"; gap: 24px clamp(32px, 5vw, 72px); padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 96px); align-items: end; }
+  .sb-top { grid-area: top; } .sb-bot { grid-area: bot; } .sb-photo { grid-area: photo; }
+  .sb-photo :global(.slot) { aspect-ratio: 16 / 10; transform: rotate(1.5deg); }
+  .strip3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 900px; }
+  .inspect :global(.slot) { aspect-ratio: 4 / 5; }
   .sb-lock { margin: 6px 0; font: 700 clamp(2.5rem, 1rem + 5.4vw, 5.75rem)/.9 var(--f-head); text-transform: uppercase; color: #fff; }
   .sb-lock.ink { color: var(--ink); }
   .sb-bot { padding-top: 24px; }
   .tickets { max-width: 880px; }
   .ticket.all { display: grid; grid-template-columns: 84px 1fr auto; align-items: center; gap: 16px; padding-right: 18px; min-height: 72px; text-decoration: none; margin-top: 12px; }
   .ticket.all .pl { font-family: var(--f-mono); }
-  @media (max-width: 1023px) { .counter, .counter-row { grid-template-columns: 1fr; } .bp-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 1023px) { .counter, .counter-row { grid-template-columns: 1fr; } .bp-grid { grid-template-columns: 1fr; } .sb-in2 { grid-template-columns: 1fr; grid-template-areas: "top" "photo" "bot"; } }
+  @media (max-width: 640px) { .strip3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .strip3 :global(figcaption) { display: none; } .strip3 :global(.polaroid) { padding-bottom: 6%; } }
   @media (max-width: 640px) { .deal-row { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .ticket.all { grid-template-columns: 64px 1fr auto; } .inspect-stamp { left: 0; font-size: 1.4rem; } }
 </style>
