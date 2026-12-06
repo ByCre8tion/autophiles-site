@@ -79,3 +79,40 @@ body, .dk-paper, .dk-hero, .dk-state, .sub-hero { background: var(--g-white); }
 .inspect-stamp, .rstamp { opacity: .78; transform: rotate(-4deg); }
 .dk-cut, .dk-shuffle { position: relative; }
 .file-sec .ghost { top: 10px; bottom: auto; }
+
+/* ---------- Mobile native pass (Dec 6) ---------- */
+/* Hover effects only where a pointer can hover. On touch the first tap would otherwise stick them on. */
+@media (hover: none), (pointer: coarse) {
+  .btn:hover, .dk-prod:hover, .pcard:hover, .product-card:hover, .dk-fan .pc-mode:hover { transform: none; }
+  .btn:hover { box-shadow: var(--hard-sm); }
+  .btn-ivory:hover { box-shadow: 2px 2px 0 var(--red); }
+  .dk-prod:hover, .pcard:hover, .product-card:hover { box-shadow: var(--hard); }
+  .dk-fan .pc-mode:hover { box-shadow: 4px 4px 0 var(--red), 0 20px 44px -26px rgba(26,26,26,.5); }
+  .pc:hover .pc-ph img, .dk-prod:hover .dk-prod-ph img { transform: none; }
+  .dk-hand:hover .h1c { transform: translateX(-38%) rotate(-12deg); }
+  .dk-hand:hover .h3c { transform: translateX(36%) rotate(10deg); }
+  .dk-hand:hover .h2c { transform: translateX(-4%) translateY(-4%) rotate(-3deg); }
+  .logo:hover .mark-img { transform: none; }
+  .btn-line:hover { background: var(--card); }
+  .btn-primary:hover { background: var(--red); }
+}
+/* Press feedback on touch down, not on release */
+.btn:active, .dk-prod:active, .pc:active, .sheet a:active, .ftr a:active { transition-duration: .1s; }
+.dk-prod:active, .pcard:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+/* Small tap targets: footer, policy and menu links get a 44px hit area through padding */
+.ftr a, .sheet .more a, .legal a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+/* Phone hero: photo only behind the hand of cards, lighter, and CTAs full width */
+@media (max-width: 767px) {
+  .dk-hero-ph { height: 46%; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 45%); mask-image: linear-gradient(180deg, transparent 0%, #000 45%); }
+  .dk-hero-ph img { opacity: .8; }
+  .dk-hero-ph::after { background: linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(255,255,255,.35) 50%, rgba(255,255,255,.55) 100%); }
+  .dk-ctas { flex-direction: column; }
+  .dk-ctas .btn { width: 100%; justify-content: center; }
+  .dk-perk { background: rgba(255,255,255,.7); padding: 10px 12px; border-radius: 6px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .ghost.gh-hero { display: none; }
+}
+/* Horizontal strips own horizontal panning only; the page keeps vertical */
+.dk-strip, .dk-marq, .thumbs { touch-action: pan-y; }
+/* Inner scrollers do not drag the page with them */
+.sheet, .thumbs, .cart-list { overscroll-behavior: contain; }
+@media (max-width: 767px) { .dk-hero-foot { background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.92) 30%); margin-top: -40px; padding-top: 58px; } }
