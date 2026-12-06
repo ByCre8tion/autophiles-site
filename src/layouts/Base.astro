@@ -9,7 +9,7 @@ import '@fontsource/ibm-plex-mono/500.css';
 import '@fontsource/ibm-plex-mono/600.css';
 import '../styles/site.css';
 import { GEN } from '../data/media.js';
-const { title = 'AUTOPHILES™ | Automotive Trivia Card Game', description = 'The automotive trivia game for car people and everyone who’s had to listen to them.', nav = '', mbar = true } = Astro.props;
+const { title = 'AUTOPHILES™ | Automotive Trivia Card Game', description = 'The automotive trivia game for car people and everyone who’s had to listen to them.', nav = '', mbar = true, over = false } = Astro.props;
 const NAV = [['/shop', 'Shop', 'shop'], ['/how-to-play', 'How to Play', 'play'], ['/watch-and-play', 'Watch & Play', 'watch'], ['/squarebody', 'Squarebody', 'squarebody'], ['/about', 'About', 'about']];
 const SITE = Astro.site?.href || '';
 ---
@@ -31,14 +31,14 @@ const SITE = Astro.site?.href || '';
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%23B3261E'/%3E%3Ctext x='16' y='24' font-family='Arial Narrow,Arial' font-weight='700' font-size='21' fill='%23F2EBDD' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E" />
   <script is:inline define:vars={{ GEN }}>window.AP_GEN = GEN; document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('pre'); setTimeout(() => document.documentElement.classList.remove('pre'), 3500); }</script>
 </head>
-<body>
+<body class:list={[{ 'over-page': over }]}>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="inked"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="9" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.6" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
   <a class="skip" href="#main">Skip to content</a>
   <div class="announce"><span class="l">Pre-orders are open. Free Squarebody Syndicate Expansion with every Starter Deck. Est. ship spring 2027.</span><span class="s">Pre-orders open. Free expansion with every Starter Deck.</span></div>
-  <header class="hdr">
+  <header class:list={['hdr', { over }]} data-hdr>
     <div class="wrap hdr-in">
-      <a class="logo" href="/" aria-label="AUTOPHILES home">AUTOPHILES<span class="tm">™</span></a>
-      <nav class="nav" aria-label="Main">{NAV.map(([h, t, k]) => <a href={h} aria-current={k === nav ? 'page' : undefined}>{t}</a>)}</nav>
+      <a class="logo" href="/" aria-label="AUTOPHILES home"><span class="mark" aria-hidden="true">A</span>AUTOPHILES<span class="tm">™</span></a>
+      <nav class="nav" aria-label="Main">{NAV.map(([h, t, k]) => <a href={h} aria-current={k === nav ? 'page' : undefined}><span>{t}</span></a>)}</nav>
       <div class="hdr-cta">
         <a class="cart-btn" href="/cart" aria-label="Cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span class="n" data-cart-count data-zero>0</span></a>
         <a class="btn btn-primary btn-sm" href="/products/general-starter-deck">Pre-order</a>

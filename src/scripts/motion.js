@@ -38,7 +38,9 @@ if (!reduce) {
     tl.from('.hero [data-hero]', { y: 24, opacity: 0, duration: .9, ease, stagger: .08, clearProps: 'all' }, .3);
     if (art) tl.fromTo(art, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.25, ease: 'expo.inOut', clearProps: 'clipPath' }, .15);
     if (art) tl.fromTo(art.querySelector('img, .ph'), { scale: 1.18 }, { scale: 1, duration: 1.6, ease, clearProps: 'transform' }, .15);
-    tl.from('.hero-art .meter', { yPercent: -60, opacity: 0, duration: .8, ease, clearProps: 'opacity' }, .95);
+    const bg = hero.querySelector('[data-hero-img]');
+    if (bg) tl.fromTo(bg, { scale: 1.08 }, { scale: 1, duration: 2.4, ease, clearProps: 'transform' }, 0);
+    if (hero.querySelector('.hero-art .meter')) tl.from('.hero-art .meter', { yPercent: -60, opacity: 0, duration: .8, ease, clearProps: 'opacity' }, .95);
     const slam = hero.querySelector('[data-slam]');
     if (slam) {
       tl.fromTo(slam, { scale: 1.8, opacity: 0, rotate: -18 }, { scale: 1, opacity: 1, rotate: -8, duration: .3, ease: 'power4.in', clearProps: 'transform,opacity' }, 1.4);
@@ -48,7 +50,8 @@ if (!reduce) {
 
     if (!light) {
       // Scroll drift: art rises faster than the copy
-      gsap.to('.hero-art', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+      if (bg) gsap.to(bg, { yPercent: 10, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+      if (hero.querySelector('.hero-art')) gsap.to('.hero-art', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
       gsap.to('.hero-copy', { yPercent: 8, opacity: .35, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
       // Box tilts toward the cursor
       const tilt = hero.querySelector('[data-tilt]');

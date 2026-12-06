@@ -104,3 +104,11 @@ $$('form[data-form]').forEach(f => f.addEventListener('submit', e => {
   $$('input:not([type=checkbox]), textarea, select', f).forEach(i => { if (i.type !== 'hidden') i.value = ''; });
   say('Sent. (Demo: nothing left this browser)');
 }));
+
+// Header over the photo hero: transparent while the hero is in view, solid afterwards
+const hdr = document.querySelector('[data-hdr].over'), heroEl = document.querySelector('.hero-photo');
+if (hdr && heroEl && 'IntersectionObserver' in window) {
+  const sentinel = document.createElement('div'); sentinel.style.cssText = 'position:absolute;top:0;left:0;height:90px;width:1px;pointer-events:none';
+  heroEl.prepend(sentinel);
+  new IntersectionObserver(([e]) => hdr.classList.toggle('solid', !e.isIntersecting), { threshold: 0 }).observe(sentinel);
+}

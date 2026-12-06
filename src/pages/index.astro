@@ -16,26 +16,27 @@ const modelT = [['Q1 True or false', 'The Ford Model T was built on a moving ass
 const MARQ = ['Know your cars', 'Prove it', '200 cards', 'Three ways to play', '1908 Model T to 2024 Cybertruck', 'Analog is King'];
 const gtPending = [['Q1 True or false', '[Approved GT card text goes here]'], ['Q2 Multiple choice', '[Approved GT card text]'], ['Q3 Direct answer', '[Approved GT card text]']];
 ---
-<Base>
+<Base over>
   <!-- 1 Hero -->
-  <section class="hero grid-paper">
+  <section class="hero hero-photo" id="top">
+    <picture class="hero-bg" aria-hidden="true">
+      <source media="(max-width: 767px)" srcset="/media/hero-cards-m.jpg" />
+      <img src="/media/hero-cards.jpg" alt="" width="2400" height="1355" loading="eager" fetchpriority="high" decoding="async" data-hero-img />
+    </picture>
+    <div class="hero-shade" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <div class="hero-copy">
-        <p class="label red" data-hero>Automotive trivia card game · Pre-order</p>
+        <p class="label hero-kicker" data-hero><span class="dot"></span>Automotive trivia card game · Pre-orders open</p>
         <h1 class="display"><span class="mask"><span>Know your cars?</span></span><span class="mask"><span class="red">Prove it.</span></span></h1>
         <p class="lead" data-hero>AUTOPHILES is the automotive trivia game for car people and everyone who’s had to listen to them. 200 cards, from a 1908 Model T to a 2024 Cybertruck. Three ways to play. One table full of arguments.</p>
-        <p class="perk" data-hero><b>Free</b><span>Squarebody Syndicate Expansion with every Starter Deck pre-order ($12.99 value)</span></p>
         <div class="hero-ctas" data-hero>
-          <a class="btn btn-primary" href="/products/general-starter-deck">Pre-order the Starter Deck — $29.99 <Fragment set:html={ARROW} /></a>
+          <a class="btn btn-primary" href="/products/general-starter-deck">Pre-order the Starter Deck · $29.99 <Fragment set:html={ARROW} /></a>
           <a class="btn btn-line" href="#how">See how it plays</a>
         </div>
+        <p class="perk" data-hero><b>Free</b><span>Squarebody Syndicate Expansion with every Starter Deck pre-order ($12.99 value)</span></p>
       </div>
-      <div class="hero-art">
-        <div class="tilt" data-tilt>
-          <Photo k="product-workbench" alt="AUTOPHILES General Starter Deck fuel pump box on a garage workbench, concept art" eager cap="Concept art. Final packaging may vary." />
-          <div class="meter"><Pump value="$29.99" /></div>
-          <div class="stamp" data-slam><small>AUTOPHILES</small><b>INSPECTED 07</b><small>EST. SHIP SPRING 2027</small></div>
-        </div>
+      <div class="hero-foot" data-hero>
+        <span>Est. ship spring 2027</span><i></i><span>200 cards</span><i></i><span>Three ways to play</span><i></i><span class="cap-note">Concept photo. Final cards may vary.</span>
       </div>
     </div>
   </section>
