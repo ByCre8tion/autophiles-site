@@ -7,7 +7,10 @@ import '@fontsource/work-sans/500.css';
 import '@fontsource/work-sans/600.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '@fontsource/ibm-plex-mono/600.css';
+import '@fontsource/caveat/500.css';
 import '../styles/site.css';
+import '../styles/retro.css';
+import Icons from '../components/Icons.astro';
 import { GEN } from '../data/media.js';
 const { title = 'AUTOPHILES™ | Automotive Trivia Card Game', description = 'The automotive trivia game for car people and everyone who’s had to listen to them.', nav = '', mbar = true, over = false } = Astro.props;
 const NAV = [['/shop', 'Shop', 'shop'], ['/how-to-play', 'How to Play', 'play'], ['/watch-and-play', 'Watch & Play', 'watch'], ['/squarebody', 'Squarebody', 'squarebody'], ['/about', 'About', 'about']];
@@ -32,6 +35,7 @@ const SITE = Astro.site?.href || '';
   <script is:inline define:vars={{ GEN }}>window.AP_GEN = GEN; document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('pre'); setTimeout(() => document.documentElement.classList.remove('pre'), 3500); }</script>
 </head>
 <body class:list={[{ 'over-page': over }]}>
+  <Icons />
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="inked"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="9" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.6" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
   <a class="skip" href="#main">Skip to content</a>
   <div class="announce"><span class="l">Pre-orders are open. Free Squarebody Syndicate Expansion with every Starter Deck. Est. ship spring 2027.</span><span class="s">Pre-orders open. Free expansion with every Starter Deck.</span></div>
@@ -57,18 +61,15 @@ const SITE = Astro.site?.href || '';
       <div class="ftr-top">
         <div>
           <a class="logo" href="/" style="color:var(--ivory)">AUTOPHILES<span class="tm">™</span></a>
-          <p style="color:#C9C1B2;margin:14px 0 18px;max-width:38ch">Get on the list. Early access to new decks, a weekly trivia question, and first word on ship dates.</p>
-          <form class="form" data-form="footer" novalidate style="max-width:440px">
-            <div class="inline"><label class="sr" for="fe">Email</label><input id="fe" name="email" type="email" required placeholder="Email" autocomplete="email" style="background:transparent;border:1.5px solid var(--ivory);color:var(--ivory);min-height:50px;border-radius:2px;padding:0 14px" /><button class="btn btn-ivory" type="submit">Count me in</button></div>
-            <p class="ok" hidden style="color:var(--ivory);border-color:var(--ivory);background:transparent;margin:0">You’re on the list. (Demo: nothing was sent)</p>
-          </form>
+          <p style="color:#C9C1B2;margin:14px 0 0;max-width:38ch;font:500 .8125rem/1.6 var(--f-mono)">The automotive trivia card game. Printed on paper, played out loud. No app, no screen, no batteries.</p>
           <div class="socials"><a href="#" aria-label="Instagram [handle pending]"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a><a href="#" aria-label="TikTok [handle pending]"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3v11a4 4 0 1 1-4-4"/><path d="M14 3c1 3 3 4.5 6 4.5"/></svg></a><a href="#" aria-label="YouTube [handle pending]"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></a></div>
         </div>
         <div><h3>Game</h3><ul><li><a href="/shop">Shop</a></li><li><a href="/how-to-play">How to Play</a></li><li><a href="/watch-and-play">Watch & Play</a></li><li><a href="/nominate-your-ride">Put Your Car on a Card</a></li></ul></div>
         <div><h3>Help</h3><ul><li><a href="/faq">FAQ</a></li><li><a href="/pre-order-shipping">Pre-Order & Shipping</a></li><li><a href="/contact">Contact</a></li><li><a href="/card-correction">Card Correction</a></li></ul></div>
         <div><h3>Company</h3><ul><li><a href="/about">About</a></li><li><a href="/shops">Shops & Garages</a></li><li><a href="/squarebody">Squarebody</a></li></ul></div>
       </div>
-      <p class="king" aria-label="Analog is King"><span><b>Analog</b></span> <span><b>is</b></span> <span><b class="r">King</b></span></p>
+      <p class="cut-mark" aria-hidden="true">Autophiles</p>
+      <p class="king-hand hand" aria-label="Analog is King">Analog is King.</p>
       <div class="legal">
         <nav aria-label="Policies"><a href="/pre-order-shipping">Refund policy</a><a href="/pre-order-shipping">Shipping policy</a><a href="#">Privacy policy</a><a href="#">Terms of service</a></nav>
         <p style="margin:0;max-width:none">AUTOPHILES™ is a trademark of Autophiles LLC [VERIFY legal entity name]. Vehicle names and model designations are trademarks of their respective owners and are used for identification only. AUTOPHILES is not affiliated with or endorsed by any vehicle manufacturer.</p>
@@ -80,6 +81,7 @@ const SITE = Astro.site?.href || '';
   <script>
     import '../scripts/interactions.js';
     import '../scripts/motion.js';
+    import '../scripts/retro.js';
   </script>
 </body>
 </html>

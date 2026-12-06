@@ -1,12 +1,32 @@
 ---
+// FAQ: the service desk. Copy from the Agency Handoff and the Playbook; rarity questions stay out until the gate clears.
 import Base from '../layouts/Base.astro';
-import Faq from '../components/Faq.astro';
+import Title from '../components/Title.astro';
+import Ticket from '../components/Ticket.astro';
+import Warranty from '../components/Warranty.astro';
+import Icon from '../components/Icon.astro';
 import { faq } from '../data/faq.js';
+const groups = [['all', 'All'], ['game', 'The game'], ['preorders', 'Pre-orders and shipping'], ['else', 'Everything else']];
 ---
-<Base title="FAQ | AUTOPHILES™" description="Pre-order, shipping, gameplay and legal questions.">
-  <section class="phero"><div class="wrap"><p class="label red">FAQ</p><h1 class="h1">Questions, answered</h1><p class="lead">Still stuck? Email <a class="link" href="mailto:info@autophilesgame.com">info@autophilesgame.com</a>.</p></div></section>
-  <section class="sec"><div class="wrap" style="max-width:960px">
-    <div class="chips" data-filter role="group" aria-label="Filter questions"><button class="chip" data-g="all" aria-pressed="true">All</button><button class="chip" data-g="preorders" aria-pressed="false">Pre-orders and shipping</button><button class="chip" data-g="game" aria-pressed="false">The game</button><button class="chip" data-g="else" aria-pressed="false">Everything else</button></div>
-    <Faq items={faq} />
+<Base title="FAQ | AUTOPHILES™" description="Answers about the game, pre-orders, shipping and the Squarebody expansion." nav="">
+  <section class="sec s-paper" data-rhero><div class="wrap">
+    <p class="label" data-r>Service desk</p>
+    <h1 class="display" style="margin-top:12px" data-r>Questions<span class="red">.</span></h1>
+    <p class="lead" data-r>Answers from the people who wrote the rules. Pull a ticket, or look one up.</p>
+    <label class="lookup" data-r><Icon name="search" /><input type="search" placeholder="Ticket no. or keyword" aria-label="Search the questions" data-ticket-search /></label>
   </div></section>
+  <section class="sec s-kraft" style="padding-top:40px"><div class="wrap">
+    <div class="ftabs" data-ftabs role="group" aria-label="Filter">{groups.map(([g, t]) => <button type="button" data-g={g} aria-pressed={g === 'all' ? 'true' : 'false'}>{t}</button>)}</div>
+    <div class="tickets">{faq.map((f, i) => <Ticket n={i + 1} q={f.q} a={f.a} g={f.g} id={`t${String(i + 1).padStart(3, '0')}`} />)}</div>
+    <div class="slip3"><span class="hand">Still stuck?</span><a class="btn btn-line" href="/contact">Write the shop</a><a class="btn btn-line" href="/card-correction">Report a card correction</a></div>
+  </div></section>
+  <section class="sec s-paper"><div class="wrap"><Warranty title="Register your deck" id="faq" /></div></section>
 </Base>
+<style>
+  .lookup { display: flex; align-items: center; gap: 12px; max-width: 520px; margin-top: 28px; border: 1.5px solid var(--ink); border-radius: 2px; padding: 0 14px; background: #FBF7EE; }
+  .lookup input { flex: 1; border: 0; background: transparent; min-height: 54px; font: 500 1rem var(--f-mono); color: var(--ink); }
+  .lookup input:focus { outline: none; }
+  .tickets { max-width: 900px; }
+  .slip3 { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 40px; }
+  .slip3 .hand { font-size: 1.75rem; color: var(--ink-2); transform: rotate(-2deg); }
+</style>

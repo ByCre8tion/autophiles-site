@@ -1,0 +1,10 @@
+---
+const { title = 'General Starter Deck', rows = [], code = 'AP GSD 001', rot = -2 } = Astro.props;
+---
+<div class="ptag" style={`--rot:${rot}deg`}>
+  <span class="string" aria-hidden="true"></span>
+  <p class="title">{title}</p>
+  <dl>{rows.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+  <div class="barcode" aria-hidden="true"></div><small aria-hidden="true">{code}</small>
+  <slot />
+</div>

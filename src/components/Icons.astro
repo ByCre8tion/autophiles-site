@@ -1,0 +1,39 @@
+---
+// AUTOPHILES icon sprite. Drawn on a 24px grid as parts manual line art: front or side elevations only, single stroke, no fills.
+// Rendered once per page by Base.astro; <Icon name="die" /> places a <use>.
+---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="spray" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <symbol id="i-deck" viewBox="0 0 24 24"><rect x="5" y="3" width="12" height="17" rx="1.5"/><path d="M8 20.5h12a1.5 1.5 0 0 0 1.5-1.5V8"/><path d="M8.5 7.5h5M8.5 10h5M8.5 12.5h3"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="5.5" y="2.5" width="13" height="19" rx="1.5"/><path d="M8.5 6.5h7M8.5 9h7M8.5 11.5h4"/><path d="M8.5 17.5h3"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M9 21l-4.6-8a1.4 1.4 0 0 1 2.4-1.4L8 13V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 11V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 11V6a1.5 1.5 0 0 1 3 0v6"/><path d="M17 12V8.5a1.5 1.5 0 0 1 3 0V15c0 3.5-2 6-5.5 6H9"/></symbol>
+    <symbol id="i-die" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="8" cy="8" r=".9"/><circle cx="16" cy="8" r=".9"/><circle cx="12" cy="12" r=".9"/><circle cx="8" cy="16" r=".9"/><circle cx="16" cy="16" r=".9"/></symbol>
+    <symbol id="i-garage" viewBox="0 0 24 24"><path d="M3 20V9l9-5 9 5v11"/><path d="M6 20V11h12v9"/><path d="M6 14h12M6 17h12"/></symbol>
+    <symbol id="i-lot" viewBox="0 0 24 24"><path d="M4 7h16v8H4z"/><path d="M12 15v6M8 21h8"/><path d="M7 11h3M13 10h4M13 12.5h3"/></symbol>
+    <symbol id="i-crusher" viewBox="0 0 24 24"><path d="M5 9h14v10H5z"/><path d="M5 9l2-5h10l2 5"/><path d="M8 12h8M8 15h8M11 9v10"/></symbol>
+    <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3.5v6.3M4 14l5.8-1.4M20 14l-5.8-1.4"/></symbol>
+    <symbol id="i-seat" viewBox="0 0 24 24"><path d="M7 4h6a2 2 0 0 1 2 2v7H7z"/><path d="M5 13h12a2 2 0 0 1 2 2v3H5a2 2 0 0 1-2-2v-1a2 2 0 0 1 2-2z"/><path d="M6 18v2M16 18v2"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V3"/><path d="M5 4h13l-2 4 2 4H5"/><path d="M8 4v8M11 4v8M14 4v8M5 6.7h13M5 9.3h12"/></symbol>
+    <symbol id="i-road" viewBox="0 0 24 24"><path d="M3 20c6-2 4-8 9-9s3-7 9-8"/><path d="M4 16c4-1 3-5 7-6"/><path d="M12 14c4-1 3-5 7-6"/></symbol>
+    <symbol id="i-mugs" viewBox="0 0 24 24"><path d="M3 9h8v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/><path d="M11 11h2a2 2 0 0 1 0 4h-2"/><path d="M14 5h7v6a3 3 0 0 1-3 3h-1"/><path d="M6 6c0-1.5 1-1.5 1-3M9 6c0-1.5 1-1.5 1-3"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 5h3l1 10h11l2-7H7.5"/><path d="M7 15l-1 3h13"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 10h18v9H3z"/><path d="M3 10l2-4h14l2 4"/><path d="M8 6v4M16 6v4M6 14h4"/></symbol>
+    <symbol id="i-nozzle" viewBox="0 0 24 24"><path d="M6 4h8v9H6z"/><path d="M14 7h3l2 2v4h-5"/><path d="M8 13v7h4v-7"/><path d="M19 13v5"/><path d="M9 7h2"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M4 4h8l9 9-8 8-9-9z"/><circle cx="8.5" cy="8.5" r="1.4"/><path d="M8.5 7V3"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21z"/><path d="M9 8h6M9 11h6M9 14h4"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 16V9h9l1-4h7l3 5v6"/><path d="M12 9h7"/><path d="M2 16h20"/><circle cx="7" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/><path d="M4 12h5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/><path d="M7 10v4M10 9.5v5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/><circle cx="6" cy="6" r="1.6"/><circle cx="18" cy="18" r="1.6"/><circle cx="18" cy="6" r="1.6"/><circle cx="6" cy="18" r="1.6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="7" cy="7" r="1.4"/><circle cx="17" cy="12" r="1.4"/><circle cx="7" cy="17" r="1.4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><path d="M8 10.5a2.5 2.5 0 0 1 2.5-2.5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 7l9 6 9-6"/><path d="M15 8h4v3h-4z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/><path d="M4 8v4M20 8v4"/></symbol>
+    <symbol id="i-hook" viewBox="0 0 24 24"><path d="M12 2v6"/><path d="M12 8c-3 0-5 2-5 5s2 5 5 5 5-2 5-5"/><path d="M14.5 13h5"/><circle cx="12" cy="20.5" r="1.3"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M10 2h4M12 2v3"/></symbol>
+    <symbol id="i-tally" viewBox="0 0 24 24"><path d="M5 5v14M9 5v14M13 5v14M17 5v14"/><path d="M3 17l18-10"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></symbol>
+    <symbol id="i-pump" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M8 7h5v5H8z"/><path d="M16 9h2l2 2v6a1.5 1.5 0 0 1-3 0v-3h-1"/><path d="M3 21h15"/></symbol>
+  </defs>
+</svg>

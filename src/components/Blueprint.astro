@@ -1,0 +1,7 @@
+---
+const { sheet = '1 of 1', scale = 'NTS', drawn = 'AP', date = '2027', class: cls = '' } = Astro.props;
+---
+<div class:list={['bp', cls]}>
+  <slot />
+  <div class="bp-tb" aria-hidden="true"><span>Sheet</span><span>{sheet}</span><span>Scale</span><span>{scale}</span><span>Drawn</span><span>{drawn}</span><span>Date</span><span>{date}</span></div>
+</div>

@@ -1,30 +1,119 @@
 ---
+// Squarebody Syndicate x AUTOPHILES. Concept: two tone paint, the body line divides the brands. Their words come from their site; nothing invented.
 import Base from '../layouts/Base.astro';
 import Title from '../components/Title.astro';
+import Icon from '../components/Icon.astro';
+import PartsTag from '../components/PartsTag.astro';
+import Pump from '../components/Pump.astro';
+import Blueprint from '../components/Blueprint.astro';
+import Polaroid from '../components/Polaroid.astro';
 import Photo from '../components/Photo.astro';
-import Faq from '../components/Faq.astro';
+import Warranty from '../components/Warranty.astro';
+const ARROW = '<svg class="ico" style="width:18px;height:18px" aria-hidden="true"><use href="#i-arrow"/></svg>';
+const trucks = [['C10', 'Half ton, two wheel drive'], ['K10', 'Half ton, four wheel drive'], ['C20 / K20', 'Three quarter ton'], ['C30 / K30', 'One ton, dually and crew cab'], ['Blazer / Jimmy', 'Full size SUV'], ['Suburban', 'Three row wagon']];
 ---
-<Base title="Squarebody Syndicate × AUTOPHILES" description="The 1973–87 GM trucks finally get the trivia they deserve." nav="squarebody">
-  <section class="sec sb-band" style="padding-top:clamp(56px,8vw,104px)"><div class="wrap sb-in">
-    <div><p class="lockup">Squarebody Syndicate <i>×</i> AUTOPHILES</p><h1 class="h1" style="margin-top:14px"><span class="mask"><span>Squarebody Syndicate</span></span><span class="mask"><span>× AUTOPHILES</span></span></h1><p class="lead" style="margin-top:18px">The 1973–87 GM trucks finally get the trivia they deserve.</p>
-      <p style="margin-top:24px"><a class="btn btn-ivory" href="/products/general-starter-deck">Pre-order the Starter Deck + free Squarebody Expansion</a></p></div>
-    <Photo k="car-squarebody" alt="A two tone 1979 squarebody pickup in the desert" eager />
+<Base title="Squarebody Syndicate × AUTOPHILES" description="The 1973 to 87 GM trucks finally get the trivia they deserve. Free expansion with every Starter Deck pre-order." nav="squarebody">
+  <!-- Hero: the body line -->
+  <section class="split hero2" style="--cut:54%" data-rhero>
+    <div class="paint" aria-hidden="true"></div><div class="pin" aria-hidden="true"></div>
+    <div class="wrap h2in">
+      <div class="h2top">
+        <p class="label" style="color:#fff" data-r>Collab · Syndicated since 1973</p>
+        <h1 class="display" style="color:#fff" data-r>Squarebody<br/>Syndicate</h1>
+        <p class="lead" style="color:rgba(255,255,255,.85)" data-r>“It’s not just a hobby. It’s a lifestyle.” The 1973 to 87 GM truck faithful, and the shop that keeps the Rounded Line on the road.</p>
+      </div>
+      <svg class="profile" viewBox="0 0 1200 300" data-draw aria-label="Side profile of a square body pickup" data-r>
+        <path d="M60 230h1080"/>
+        <path d="M120 230v-70c0-10 6-16 16-16h300l40-80c6-12 14-18 28-18h220c14 0 22 6 28 18l20 44h300c10 0 16 6 16 16v106"/>
+        <path d="M136 144h300M436 144l40-80M736 144l-20-44M516 64h200"/>
+        <path d="M476 76h200l16 40H460z"/><path d="M700 76l20 40"/>
+        <circle cx="300" cy="230" r="46"/><circle cx="300" cy="230" r="22"/><circle cx="900" cy="230" r="46"/><circle cx="900" cy="230" r="22"/>
+        <path d="M160 200h120M1000 200h60"/><text x="130" y="276">1973 to 1987</text><text x="960" y="276">Two tone</text>
+      </svg>
+      <div class="h2bot">
+        <p class="label" data-r>× AUTOPHILES</p>
+        <h2 class="display" style="font-size:clamp(2.5rem,1rem+5.4vw,5.75rem)" data-r>Two names.<br/><span class="red">One body line.</span></h2>
+        <p class="lead" data-r>Every AUTOPHILES Starter Deck pre-order comes with a free Squarebody Syndicate Expansion: 52 cards built around the trucks you already know by the sound of the door shutting.</p>
+        <p data-r style="margin-top:22px"><a class="btn btn-primary" href="/products/general-starter-deck">Pre-order the Starter Deck · $29.99 <Fragment set:html={ARROW} /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- The expansion -->
+  <section class="sec s-paper" id="expansion"><div class="wrap counter">
+    <div class="counter-art" data-rise><Photo cls="scale-in" k="product-stack" alt="The Squarebody Syndicate expansion box with the Starter Deck, concept art" cap="Concept art. Final packaging may vary." /><div class="counter-stamp stamp rstamp"><small>With every Starter Deck</small>Free</div></div>
+    <div>
+      <div class="rhead"><p class="label">At the counter</p><Title lines={['The Squarebody', 'Syndicate Expansion']} /><p class="lead">25 Vehicle Trivia cards on the trucks, 25 General Trivia cards, a QR card and a decal card. Paper banded, in a factory parts style box. Built to shuffle into any Starter Deck.</p></div>
+      <div class="counter-row">
+        <PartsTag title="Squarebody Syndicate Expansion" rows={[['Part no.', 'AP G3 EXP SB01'], ['Vehicle Trivia', '25'], ['General Trivia', '25'], ['QR and decal', '2'], ['Box', '4.41 × 2.68 × 1.42 in']]} code="AP G3 EXP SB01" rot={2} />
+        <div class="counter-buy">
+          <div class="strike"><Pump value="$12.99" label="Alone" size="sm" /><span class="rstamp sm">Free with pre-order</span></div>
+          <a class="btn btn-ink" href="/products/squarebody-syndicate-expansion" data-add="expansion">Add it alone · $12.99</a>
+          <p class="muted" style="margin:0;max-width:34ch">One free expansion per Starter Deck pre-order, while the offer lasts. The Squarebody Booster is $4.99.</p>
+        </div>
+      </div>
+    </div>
   </div></section>
-  <section class="sec"><div class="wrap aik">
-    <div><p class="label">The offer</p><Title lines={['Free with every', 'Starter Deck']} /><p class="lead" style="margin-top:18px">Squarebody Syndicate keeps the Rounded Line era alive in die-cast. We put it on cards. Every AUTOPHILES Starter Deck pre-order comes with a free Squarebody Syndicate Expansion: 52 cards built around the trucks you already know by the sound of the door shutting.</p></div>
-    <div><p class="label">What’s in the expansion</p><ul class="callouts" style="margin-top:14px"><li><span class="num">01</span><span><b>Vehicle Trivia</b><span class="muted">Squarebody trucks</span></span><span class="q">Qty 25</span></li><li><span class="num">02</span><span><b>General Trivia</b></span><span class="q">Qty 25</span></li><li><span class="num">03</span><span><b>QR card</b></span><span class="q">Qty 1</span></li><li><span class="num">04</span><span><b>Decal card</b></span><span class="q">Qty 1</span></li></ul></div>
+
+  <!-- Paint codes strip -->
+  <section class="sec s-blue" id="trucks"><div class="wrap">
+    <div class="rhead"><p class="label">Drafting sheet · the Rounded Line</p><Title lines={['The trucks', 'on the cards']} /><p class="lead">The 1973 to 87 GM pickups and their kin. Exact card list and facts are checked against the Playbook before print.</p></div>
+    <div class="strip">
+      {trucks.map(([n, d], i) => <Blueprint sheet={`${i + 1} of ${trucks.length}`} scale="1:48" drawn="AP" date="2027"><svg viewBox="0 0 240 110" data-draw aria-hidden="true"><path d="M10 86h220"/><path d="M26 86v-28c0-4 2-6 6-6h64l10-22c2-4 4-6 8-6h50c4 0 6 2 8 6l6 12h40c4 0 6 2 6 6v38"/><path d="M32 52h64M96 52l10-22M172 52l-6-12M112 30h48"/><circle cx="64" cy="86" r="12"/><circle cx="186" cy="86" r="12"/>{i > 3 && <path d="M172 52v-24h-60"/>}</svg><p class="bp-cap"><b>{n}</b>{d}</p></Blueprint>)}
+    </div>
+    <p class="label" style="margin-top:18px">Sample truck card GMV1 010: Chevy called its smooth sided pickup bed Fleetside. What did GMC call it? <span class="hand" style="font-size:1.25rem;color:#fff">Wideside.</span></p>
   </div></section>
-  <section class="sec kraft"><div class="wrap sample">
-    <div><p class="label">Sample truck card · GMV1-010</p><Title lines={['Know your trucks?']} /><button class="btn btn-ink" data-reveal="gmv" aria-expanded="false" aria-controls="gmv" style="margin-top:22px">Reveal Q1</button></div>
-    <div class="gnx" id="gmv" style="background:var(--sb-blue)"><div class="in"><div class="t" style="border-color:var(--sb-blue)">1982 GMC K1500 Sierra Classic</div><div class="qq"><i>Sample question</i><p>Chevy called its smooth-sided pickup bed Fleetside. What did GMC call it?</p><p class="ans" hidden>Wideside</p></div><div class="id">GMV1-010</div></div></div>
+
+  <!-- The Syndicate family wall -->
+  <section class="sec s-cork" id="family"><div class="wrap">
+    <div class="rhead"><p class="label">The Syndicate family</p><Title lines={['Trucks from the', 'Syndicate family']} /><p class="lead">Builds and members with the game on the tailgate. Photos courtesy of Squarebody Syndicate, placeholders until they send them.</p></div>
+    <div class="wall fam">
+      <Polaroid k="car-squarebody" cap="Two tone C10, golden hour" tag="@squarebodysyndicate" tilt={-3} />
+      <Polaroid k="pol-squarebody" cap="Tailgate round at the meet" tag="@squarebodysyndicate" tilt={2} pin="tacked" />
+      <Polaroid cap="Syndicate Series SS01" empty="Their photo here" tilt={-1} />
+      <Polaroid cap="Syndicate Series SS02" empty="Their photo here" tilt={3} pin="tacked" />
+      <Polaroid cap="1973 C30 crew cab" empty="Their photo here" tilt={-2} />
+    </div>
   </div></section>
-  <section class="sec dark"><div class="wrap"><div class="video"><Photo k="car-squarebody" alt="" label="Joe plays a round [January]" /><button class="play" data-video aria-label="Play: Squarebody Syndicate plays a round"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button><div class="meta"><span>Squarebody Syndicate plays a round</span><span>[Shoot in January]</span></div></div></div></section>
-  <section class="sec"><div class="wrap aik" style="align-items:start">
-    <div><p class="label">Squarebody list</p><Title lines={['Syndicate members', 'get it first.']} /><p class="lead" style="margin-top:16px">Get early word on Squarebody drops and new truck cards.</p></div>
-    <form class="form" data-form="squarebody" novalidate><input type="hidden" name="source" value="squarebody" /><label class="f">Email<input name="email" type="email" required autocomplete="email" /></label><p class="ok" hidden tabindex="-1">You’re on the Squarebody list. (Demo)</p><button class="btn btn-primary" type="submit" style="justify-self:start">Count me in</button></form>
+
+  <!-- Garage Talk band -->
+  <section class="sec s-stencil" data-sweep><div class="wrap gt3">
+    <div><p class="label">Garage Talk was made for truck meets</p><Title lines={['No table. No die.', 'Just the deck.']} /></div>
+    <ol class="gt3-steps"><li><Icon name="deck" size="lg" /><span>Bring the deck</span></li><li><Icon name="truck" size="lg" /><span>Find a tailgate</span></li><li><Icon name="mugs" size="lg" /><span>Read a card out loud</span></li></ol>
+    <p><a class="btn btn-line" href="/how-to-play#modes">Read Garage Talk rules <Fragment set:html={ARROW} /></a></p>
   </div></section>
-  <section class="sec kraft"><div class="wrap" style="max-width:900px">
-    <Faq prefix="sb" items={[{ q: 'Who ships my order?', a: 'AUTOPHILES. Your order, receipt and support all come from AUTOPHILES.' }, { q: 'Can I buy the expansion by itself?', a: 'Yes, $12.99. It’s built to shuffle into a Starter Deck. The Squarebody Booster is $4.99.' }]} />
-    <p class="disclaimer" style="margin-top:24px">Chevrolet and GMC are trademarks of General Motors. AUTOPHILES and Squarebody Syndicate are not affiliated with or endorsed by GM.</p>
+
+  <!-- Who they are -->
+  <section class="sec s-paper" id="who"><div class="wrap aik" style="align-items:start">
+    <div><div class="rhead"><p class="label">Who they are</p><Title lines={['Squarebody', 'Syndicate']} /><p class="lead">Apparel, merchandise and custom builds for fans of the 1973 to 87 GM square body trucks, led by Joe Yezzi and Rob Yezzi. Their own words: “It’s not just a hobby. It’s a lifestyle.” Longer intro and a portrait to come from them.</p></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-line" href="https://squarebodysyndicate.com" rel="noopener" target="_blank">squarebodysyndicate.com <Fragment set:html={ARROW} /></a><a class="btn btn-line" href="https://www.instagram.com/squarebodysyndicate/" rel="noopener" target="_blank">Instagram</a></div>
+      <p class="disclaimer" style="margin-top:28px;font-size:.8125rem;color:var(--ink-3)">Chevrolet and GMC are trademarks of General Motors. AUTOPHILES and Squarebody Syndicate are not affiliated with or endorsed by GM.</p></div>
+    <Polaroid cap="Joe and Rob Yezzi" empty="Portrait to come" tilt={-2} pin="tacked" />
   </div></section>
+
+  <section class="sec s-kraft"><div class="wrap"><Warranty title="Syndicate members get it first" line="Early word on Squarebody drops and new truck cards, plus the shop bulletin." id="sb" /></div></section>
 </Base>
+<style>
+  .hero2 { padding: clamp(120px, 14vw, 180px) 0 clamp(56px, 7vw, 96px); background: var(--ivory) var(--fiber); background-size: 520px; }
+  .h2in { display: grid; gap: 24px; }
+  .h2top .display { margin-top: 12px; }
+  .profile { width: 100%; max-width: 1100px; height: auto; stroke: #fff; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; mix-blend-mode: difference; }
+  .profile text { fill: #fff; font: 500 12px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; stroke: none; }
+  .h2bot { padding-top: 10px; max-width: 760px; }
+  .h2bot .display { margin-top: 8px; }
+  .counter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px clamp(32px, 5vw, 72px); align-items: center; }
+  .counter-art { position: relative; }
+  .counter-art :global(.slot) { aspect-ratio: 4 / 5; }
+  .counter-stamp { position: absolute; right: -8px; bottom: 28px; }
+  .counter-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .counter-buy { display: grid; gap: 18px; justify-items: start; }
+  .strike { display: grid; gap: 10px; justify-items: start; }
+  .strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .strip :global(.bp-cap) { margin-top: 8px; }
+  .wall.fam { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .gt3 { display: grid; gap: 28px; }
+  .gt3-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 900px; }
+  .gt3-steps li { display: flex; align-items: center; gap: 14px; border-top: 1px solid rgba(242,235,221,.3); padding-top: 14px; font: 600 1.125rem/1.1 var(--f-head); text-transform: uppercase; counter-increment: s; }
+  @media (max-width: 1023px) { .counter, .counter-row, .strip { grid-template-columns: 1fr; } .wall.fam { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .wall.fam { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gt3-steps { grid-template-columns: 1fr; } }
+</style>

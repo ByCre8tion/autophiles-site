@@ -1,0 +1,10 @@
+---
+// Polaroid frame. Real photo via k (a media slot) or src; empty slot when neither is given.
+import { GEN } from '../data/media.js';
+const { k, src, alt = '', cap = '', tag = '', tilt = 0, pin = 'taped', empty = 'Your photo here', eager = false } = Astro.props;
+const url = src || (k && GEN[k] ? `/media/gen/${k}.jpg` : '');
+---
+<figure class:list={['polaroid', pin]} style={`--tilt:${tilt}deg`}>
+  {url ? <span class="ph"><img src={url} data-gen={k} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" /></span> : <span class="ph empty">{empty}</span>}
+  <figcaption><span>{cap}</span>{tag && <span class="dymo">{tag}</span>}</figcaption>
+</figure>

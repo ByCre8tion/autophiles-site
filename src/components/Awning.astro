@@ -1,0 +1,7 @@
+---
+const { items = [], blue = false, skew = false } = Astro.props;
+const row = items.flatMap(t => Array.isArray(t) ? t : [t]);
+---
+<div class:list={['awning', { blue }]} aria-hidden="true">
+  <div class:list={{ skew }}><div class="track">{[0, 1].map(() => <div class="row">{row.map(t => <><span>{t}</span><em>◆</em></>)}</div>)}</div></div>
+</div>

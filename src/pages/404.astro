@@ -1,9 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 ---
-<Base title="Wrong turn | AUTOPHILES™">
-  <section class="sec grid-paper" style="min-height:60svh;display:grid;align-items:center"><div class="wrap aik">
-    <div><p class="label red">Error 404 · Part not found</p><h1 class="display" style="margin-top:14px">Wrong turn.</h1><p class="lead">That page isn’t on the shelf. Head back to the counter.</p><div class="hero-ctas"><a class="btn btn-primary" href="/products/general-starter-deck">See the Starter Deck</a><a class="btn btn-line" href="/">Back home</a></div></div>
-    <div class="vt-back" style="max-width:260px;aspect-ratio:2.5/3.5;justify-self:center"><div class="in"><div class="br">AUTOPHILES</div><div class="art"><img src="/media/model-t-lineart.png" alt="Line drawing of a Model T" data-wipe /></div><div class="nm">404 · Lost</div></div></div>
+<Base title="Vehicle not found | AUTOPHILES™" mbar={false}>
+  <section class="sec s-stencil lost" data-sweep><div class="wrap">
+    <div class="tow" data-rise>
+      <div class="tow-head"><span class="label">Tow ticket</span><span class="stamp rstamp" style="font-size:1.75rem">No. 404</span></div>
+      <h1 class="h1" style="margin:10px 0 6px">Vehicle not found<br/>at this address.</h1>
+      <p class="muted" style="margin:0 0 10px">That page is not on the lot. Pick a row below and we will get you back to the counter.</p>
+      <svg class="hook" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 0v6"/><path d="M12 6c-3 0-5 2-5 5s2 5 5 5 5-2 5-5"/><path d="M14.5 11h5"/><rect x="8" y="16.5" width="8" height="7" rx="1" transform="rotate(-6 12 20)"/></svg>
+      <div class="tow-rows">
+        <div class="row"><a href="/">Back to the lot</a><span>Home</span></div>
+        <div class="row"><a href="/how-to-play">Read the manual</a><span>How to Play</span></div>
+        <div class="row"><a href="/faq">Ask the shop</a><span>FAQ</span></div>
+        <div class="row"><a href="/products/general-starter-deck">Pre-order the Starter Deck</a><span>$29.99</span></div>
+      </div>
+      <p class="hand" style="margin:18px 0 0;font-size:1.4rem;color:#3A3733;transform:rotate(-1deg)">Keys are at the counter. Ask for Josh.</p>
+    </div>
   </div></section>
 </Base>
+<style>
+  .lost { min-height: 86svh; display: grid; align-items: center; }
+  .tow-head { display: flex; justify-content: space-between; align-items: center; }
+  .tow-rows { margin-top: 10px; }
+  .tow .hook { color: var(--ink); }
+</style>

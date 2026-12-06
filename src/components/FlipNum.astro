@@ -1,0 +1,10 @@
+---
+// Split flap counter. value may contain a dot; digits roll in retro.js when scrolled into view.
+const { value = '0', tone = '', label } = Astro.props;
+const chars = String(value).split('');
+---
+<span class:list={['flipnum', tone]} data-flip role="img" aria-label={label || String(value)}>
+  {chars.map(c => /\d/.test(c)
+    ? <span class="d"><span class="r" data-d={c}>{Array.from({ length: 10 }, (_, i) => <span>{i}</span>)}</span></span>
+    : <span class="sep">{c}</span>)}
+</span>

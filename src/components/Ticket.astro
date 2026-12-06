@@ -1,0 +1,8 @@
+---
+const { n = 1, q, a, id, g = '' } = Astro.props;
+const num = String(n).padStart(3, '0');
+---
+<details class="ticket" id={id} data-group={g}>
+  <summary><span class="stub">Ticket<b>{num}</b></span><span class="q">{q}</span><span class="pl" aria-hidden="true">+</span></summary>
+  <div class="a"><div><p set:html={a} /></div></div>
+</details>

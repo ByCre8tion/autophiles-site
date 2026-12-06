@@ -1,0 +1,16 @@
+---
+const { title = 'Register your deck', line = 'The shop bulletin: new decks, ship dates and a weekly trivia question. One email a week at most.', id = 'w' } = Astro.props;
+---
+<form class="warranty" data-form="warranty" data-warranty novalidate>
+  <div class="wh">
+    <div><p class="label">Owner registration card</p><h2 class="h2" style="margin-top:8px">{title}</h2><p class="muted" style="margin:10px 0 0;max-width:46ch">{line}</p></div>
+    <div class="box" aria-hidden="true">Stamp<br/>here<span class="rstamp sm">Registered</span></div>
+  </div>
+  <div class="lines">
+    <div class="ln"><label for={`${id}-e`}>Email</label><input id={`${id}-e`} name="email" type="email" required autocomplete="email" placeholder="you@garage.com" /></div>
+    <div class="ln"><label for={`${id}-p`}>Mobile (optional)</label><input id={`${id}-p`} name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(555) 555 0199" /></div>
+  </div>
+  <label class="consent"><input type="checkbox" name="sms" /><span>Text me too. Ship date alerts and launch day drops only. Message and data rates may apply. Reply STOP to quit.</span></label>
+  <div class="wf"><small>Form no. AP 1973 · Demo: nothing is sent</small><button class="btn btn-primary" type="submit">Mail it <svg class="ico" style="width:18px;height:18px"><use href="#i-arrow"/></svg></button></div>
+  <p class="ok" hidden>Registered. We will write when there is something worth reading.</p>
+</form>

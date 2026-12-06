@@ -1,22 +1,53 @@
 ---
+// Cart: the invoice pad. Shopify replaces the logic; the look carries over to the Shopify cart section.
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 ---
 <Base title="Cart | AUTOPHILES™" mbar={false}>
-  <section class="sec" style="padding-top:48px"><div class="wrap">
-    <p class="label red">Your cart</p><h1 class="h1" style="margin:12px 0 32px">Cart</h1>
-    <div id="cart-empty" hidden><p class="lead">Your cart is empty.</p><a class="btn btn-primary" href="/products/general-starter-deck" style="margin-top:16px">Start with the Starter Deck</a></div>
-    <div class="cart-grid" id="cart-full" hidden>
-      <ul class="lines" id="cart-lines"></ul>
-      <aside class="summary" aria-label="Order summary">
-        <h2 class="h3">Order summary</h2>
-        <div class="ln"><span>Subtotal</span><span id="c-sub" class="tnum">$0.00</span></div>
-        <div class="ln"><span>Free expansion value</span><span id="c-save" class="tnum">$0.00</span></div>
-        <div class="ln"><span>Shipping</span><span>At checkout</span></div>
-        <div class="tot"><span>Total</span><span id="c-total" class="tnum">$0.00</span></div>
-        <p class="label" style="margin:0">Pre-order · Est. ship spring 2027</p>
-        <button class="btn btn-primary" data-checkout>Check out</button>
-        <p class="muted" style="margin:0;font-size:.8125rem">Charged in full at checkout. Cancel anytime before shipping for a full refund. In the demo, the cart lives in this browser only.</p>
-      </aside>
+  <section class="sec s-kraft" style="padding-top:48px"><div class="wrap">
+    <div class="invoice">
+      <header class="inv-head">
+        <div><p class="label">Autophiles parts counter</p><h1 class="h1" style="margin-top:6px">Invoice</h1></div>
+        <div class="inv-meta"><span class="rstamp sm ink" data-today>Dec 2027</span><span class="label">Order no. <b data-orderno>AP 0000</b></span></div>
+      </header>
+      <div id="cart-empty" hidden class="inv-empty"><p class="hand">Nothing on the ticket yet.</p><a class="btn btn-primary" href="/products/general-starter-deck">Pre-order the Starter Deck</a></div>
+      <div class="cart-grid inv-grid" id="cart-full" hidden>
+        <ul class="lines print-in" id="cart-lines"></ul>
+        <aside class="summary stub2" aria-label="Order summary">
+          <p class="label">Tear here</p>
+          <div class="ln"><span>Subtotal</span><span id="c-sub" class="tnum">$0.00</span></div>
+          <div class="ln"><span>Free expansion value</span><span id="c-save" class="tnum">$0.00</span></div>
+          <div class="ln"><span>Shipping</span><span>At checkout</span></div>
+          <div class="tot"><span>Total</span><span id="c-total" class="tnum">$0.00</span></div>
+          <button class="btn btn-primary" data-checkout>Check out <Icon name="arrow" /></button>
+          <p class="hand" style="margin:0;font-size:1.2rem;color:#3A3733">Charged in full at checkout. Ships spring 2027. Cancel any time before shipping for a full refund.</p>
+          <p class="label" style="margin:0"><a class="link" href="/pre-order-shipping">Pre-order and shipping terms</a> · Demo: the cart lives in this browser only.</p>
+        </aside>
+      </div>
     </div>
   </div></section>
 </Base>
+<script>
+  const d = new Date(); const el = document.querySelector('[data-today]'); if (el) el.textContent = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const o = document.querySelector('[data-orderno]'); if (o) { let n = localStorage.getItem('ap_orderno'); if (!n) { n = 'AP ' + String(1000 + Math.floor(Math.random() * 8999)); localStorage.setItem('ap_orderno', n); } o.textContent = n; }
+</script>
+<style>
+  .invoice { position: relative; max-width: 1040px; margin: 0 auto; background: #FBF8F0 var(--fiber); background-size: 420px; border: 1px solid rgba(26,26,26,.4); padding: clamp(22px, 4vw, 48px); box-shadow: 0 1px 0 rgba(26,26,26,.3), 0 20px 40px -30px rgba(26,26,26,.7); }
+  .invoice::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: repeating-linear-gradient(90deg, var(--red) 0 28px, transparent 28px 40px); opacity: .85; }
+  .inv-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; padding-bottom: 20px; border-bottom: 2px solid var(--ink); margin-bottom: 8px; }
+  .inv-meta { display: grid; gap: 10px; justify-items: end; }
+  .inv-empty { padding: 48px 0 24px; display: grid; gap: 18px; justify-items: start; }
+  .inv-empty .hand { font-size: 2rem; margin: 0; color: #3A3733; transform: rotate(-2deg); }
+  .inv-grid { align-items: start; }
+  :global(.invoice .lines) { margin: 0; padding: 0; list-style: none; }
+  :global(.invoice .line) { border-bottom: 1px dotted rgba(26,26,26,.4); }
+  :global(.invoice .line .nm) { font: 600 1.125rem/1.2 var(--f-head); text-transform: uppercase; }
+  :global(.invoice .line .meta) { font: 500 .75rem var(--f-mono); }
+  :global(.invoice .line.gift .meta) { color: var(--red) !important; }
+  :global(.invoice .line .pr) { font: 600 1.125rem var(--f-mono); font-variant-numeric: tabular-nums; }
+  :global(.invoice .line .qty button) { font-family: var(--f-mono); }
+  :global(.invoice .line.gift .pr::after) { content: "Free"; display: inline-block; margin-left: 10px; padding: 3px 7px; border: 2px double var(--red); color: var(--red); font: 700 .75rem var(--f-head); letter-spacing: .08em; text-transform: uppercase; transform: rotate(-6deg); filter: url(#inked); }
+  .stub2 { border: 0; border-left: 2px dashed rgba(26,26,26,.45); border-radius: 0; background: transparent; padding-left: 28px; }
+  .stub2 .ln, .stub2 .tot { font-family: var(--f-mono); }
+  @media (max-width: 900px) { .stub2 { border-left: 0; border-top: 2px dashed rgba(26,26,26,.45); padding: 24px 0 0; } .inv-head { flex-direction: column; align-items: flex-start; } .inv-meta { justify-items: start; } }
+</style>
