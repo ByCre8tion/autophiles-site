@@ -1,15 +1,32 @@
 ---
 import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
 ---
 <Base title="Contact | AUTOPHILES™" description="Talk to AUTOPHILES.">
-  <section class="phero"><div class="wrap"><p class="label red">Contact</p><h1 class="h1">Talk to us.</h1><p class="lead">Order questions, rules arguments, partnership ideas. <a class="link" href="mailto:info@autophilesgame.com">info@autophilesgame.com</a>. We answer within one business day.</p></div></section>
-  <section class="sec"><div class="wrap" style="max-width:760px">
-    <form class="form" data-form="contact" novalidate>
-      <div class="two"><label class="f">Name<input name="name" required autocomplete="name" /></label><label class="f">Email<input name="email" type="email" required autocomplete="email" /></label></div>
-      <label class="f">Order number (optional)<input name="order" autocapitalize="characters" autocorrect="off" /></label>
+  <section class="dk-sec dk-paper sub-hero"><div class="wrap">
+    <div class="dhead">
+      <div><p class="dl"><b>01</b> Contact</p><Title tag="h1" lines={['Talk to us.']} /></div>
+      <div class="dhead-r"><p class="lead">Order questions, rules arguments, partnership ideas. <a class="link" href="mailto:info@autophilesgame.com">info@autophilesgame.com</a>. We answer within one business day.</p></div>
+    </div>
+  </div></section>
+  <section class="dk-sec dk-cream2"><div class="wrap sub-split">
+    <aside class="sub-aside">
+      <p class="dl"><b>02</b> Other ways in</p>
+      <h2 class="sub-h">Maybe it’s already answered.</h2>
+      <ul class="sub-list">
+        <li><i>01</i><b>Email</b><span><a href="mailto:info@autophilesgame.com">info@autophilesgame.com</a></span></li>
+        <li><i>02</i><b>Pre-orders</b><span>Charges, ship dates and refunds. <a href="/pre-order-shipping">Read the terms</a>.</span></li>
+        <li><i>03</i><b>A card is wrong</b><span>Send it straight to the checkers. <a href="/card-correction">Report a correction</a>.</span></li>
+        <li><i>04</i><b>Rules and more</b><span>The service desk has the quick ones. <a href="/faq">Open the FAQ</a>.</span></li>
+      </ul>
+    </aside>
+    <form class="form dk-form dk-card" data-form="contact" novalidate>
+      <div class="fh"><b>Write the shop</b><small>Form no. AP 2001</small></div>
+      <div class="two"><label class="f">Name<input name="name" required autocomplete="name" /></label><label class="f">Email<input name="email" type="email" required autocomplete="email" placeholder="you@garage.com" /></label></div>
+      <label class="f">Order number (optional)<input name="order" autocapitalize="characters" autocorrect="off" placeholder="AP 0000" /></label>
       <label class="f">Message<textarea name="msg" required></textarea></label>
       <p class="ok" hidden tabindex="-1">Message sent. We’ll reply within one business day. (Demo)</p>
-      <button class="btn btn-primary" type="submit" style="justify-self:start">Send message</button>
+      <div class="ff"><small>Demo: nothing is sent</small><button class="btn btn-primary" type="submit">Send message <svg class="ico" style="width:18px;height:18px" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
     </form>
   </div></section>
 </Base>

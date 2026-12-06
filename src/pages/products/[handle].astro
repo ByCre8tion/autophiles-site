@@ -53,18 +53,18 @@ const acc = [
     </div>
   </div>
 
-  <section class="sec kraft">
+  <section class="dk-sec dk-cream2 pdp-sec">
     <div class="wrap aik" style="align-items:start">
-      <div><p class="label">About this {p.id === 'starter' ? 'deck' : 'pack'}</p><Title lines={[p.id === 'starter' ? 'The full game in one fuel pump box.' : p.short]} />{p.long.map(t => <p class="lead" style="margin-top:16px">{t}</p>)}</div>
-      {p.inside.length > 0 && <div><p class="label">What’s inside</p><ul class="callouts" style="margin-top:14px">{p.inside.map(([n, t], i) => <li><span class="num">{String(i + 1).padStart(2, '0')}</span><span><b>{t}</b></span><span class="q">Qty {n}</span></li>)}</ul>{p.id === 'starter' && <p class="label" style="margin-top:14px">[VERIFY: score pad and 2 pencils under review, OI-22]</p>}</div>}
+      <div><p class="dl"><b>01</b> About this {p.id === 'starter' ? 'deck' : 'pack'}</p><Title lines={[p.id === 'starter' ? 'The full game in one fuel pump box.' : p.short]} />{p.long.map(t => <p class="lead" style="margin-top:16px">{t}</p>)}</div>
+      {p.inside.length > 0 && <div class="dk-card pdp-in"><p class="dl"><b>02</b> What’s inside</p><ul class="callouts">{p.inside.map(([n, t], i) => <li><span class="num">{String(i + 1).padStart(2, '0')}</span><span><b>{t}</b></span><span class="q">Qty {n}</span></li>)}</ul>{p.id === 'starter' && <p class="label" style="margin-top:14px">[VERIFY: score pad and 2 pencils under review, OI-22]</p>}</div>}
     </div>
   </section>
 
   {p.buy && (
-  <section class="sec">
+  <section class="dk-sec dk-paper">
     <div class="wrap aik">
       <div>
-        <p class="label">How it plays</p>
+        <p class="dl"><b>03</b> How it plays</p>
         <Title lines={['Every card climbs.']} />
         <p class="lead" style="margin-top:16px">One player drives and answers. The player next to them rides shotgun and reads. Q1 is True/False, Q2 is multiple choice, Q3 is a direct answer.</p>
         <p style="margin-top:22px"><a class="btn btn-line" href="/how-to-play">How to play <Fragment set:html={ARROW} /></a></p>
@@ -90,18 +90,19 @@ const acc = [
   </section>
   )}
 
-  <section class="sec">
-    <div class="wrap" style="max-width:900px">
-      <div class="acc">
+  <section class="dk-sec dk-paper" style={p.buy ? 'padding-top:0' : undefined}>
+    <div class="wrap">
+      <div class="dhead"><div><p class="dl"><b>{p.buy ? "04" : "03"}</b> Good to know</p><Title lines={['The fine print.']} /></div><div class="dhead-r"><p class="lead">Pre-order terms, shipping, players and what’s in the box. <a class="link" href="/pre-order-shipping">Full terms</a>.</p></div></div>
+      <div class="dk-card pdp-acc"><div class="acc">
         {acc.map(([q, a], i) => <div class="acc-item"><h3 style="margin:0"><button class="acc-btn" aria-expanded="false" aria-controls={`pa${i}`}><span>{q}</span><span class="pl" aria-hidden="true">+</span></button></h3><div class="acc-panel" id={`pa${i}`} hidden><p>{a}</p></div></div>)}
-      </div>
+      </div></div>
       <p class="disclaimer" style="margin-top:28px">{p.gm && 'Chevrolet and GMC are trademarks of General Motors. Not affiliated with or endorsed by GM. '}Vehicle names and model designations are trademarks of their respective owners and are used for identification only. AUTOPHILES is not affiliated with or endorsed by any vehicle manufacturer. Product images may show concept art. Final packaging may vary.</p>
     </div>
   </section>
 
-  <section class="sec kraft">
+  <section class="dk-sec dk-cream2">
     <div class="wrap">
-      <div class="sec-head"><div><p class="label">Cross-sell</p><Title lines={['Add to your garage']} /></div></div>
+      <div class="dhead"><div><p class="dl"><b>{p.buy ? "05" : "04"}</b> Cross-sell</p><Title lines={['Add to your', 'garage.']} /></div><div class="dhead-r"><a class="btn btn-line" href="/shop">See the shop <Fragment set:html={ARROW} /></a></div></div>
       <div class="pgrid">{cross.slice(0, 3).map(x => <ProductCard p={x} />)}</div>
     </div>
   </section>

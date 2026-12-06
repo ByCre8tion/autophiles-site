@@ -1,219 +1,161 @@
 ---
-// How to Play: the service manual. Rules follow the AUTOPHILES Master Playbook v2.1 as quoted in the Handoff.
+// How to Play: a round in four cards, then the three modes and the scoring. Rules follow the AUTOPHILES Master Playbook v2.1.
 import Base from '../layouts/Base.astro';
 import Title from '../components/Title.astro';
 import Icon from '../components/Icon.astro';
-import Blueprint from '../components/Blueprint.astro';
-import Warranty from '../components/Warranty.astro';
-import FlipNum from '../components/FlipNum.astro';
-import VtCard from '../components/VtCard.astro';
-import GtCard from '../components/GtCard.astro';
 import Polaroid from '../components/Polaroid.astro';
-import Photo from '../components/Photo.astro';
-const modelT = [['Q1 True or false', 'The Ford Model T was built on a moving assembly line from its very first day of production in 1908.'], ['Q2 Multiple choice', 'Which transmission type did the Model T primarily use?'], ['Q3 Direct answer', 'What was the affectionate nickname the American public gave the Model T?']];
-const gtPending = [['Q1 True or false', '[Approved GT card text goes here]'], ['Q2 Multiple choice', '[Approved GT card text]'], ['Q3 Direct answer', '[Approved GT card text]']];
-const terms = [['wheel', 'Driver', 'The player answering this turn'], ['seat', 'Passenger', 'The player who holds the hand that supplies the card and reads it aloud'], ['garage', 'Garage', 'Your personal collection of won Vehicle cards'], ['lot', 'Used Car Lot', 'The shared pile of vehicles up for grabs'], ['crusher', 'Crusher', 'The discard pile'], ['hand', 'Pass the Keys', 'End of turn. The Passenger becomes the next Driver.'], ['card', 'Trivia Lane', 'A roll of 2 or 4. The Passenger must choose a GT card'], ['truck', 'Vehicle Alley', 'A roll of 3 or 5. The Passenger must choose a VT card'], ['die', 'Hijack', 'A roll of 6. The Driver points to any card back in the Passenger’s hand']];
-const steps = [['First Driver', 'The last person to use a 10mm socket. Tie? Dirtiest fingernails wins.'], ['Shuffle', 'Shuffle the whole deck, GT and VT together, and put it face down in the middle.'], ['Deal five', 'Deal 5 cards to each player. Hold them with the questions facing you and the card backs facing out.'], ['Set the die and score sheet', 'Track Day uses the die. Keep score however you like: pen and paper, a parts store receipt, or soapstone on scrap metal.'], ['Pass the keys', 'Play moves counter clockwise. The Passenger sits to the Driver’s right.']];
+const MODES = [
+  { id: 'td', n: '01', mk: 'TD', k: 'r-party', tag: 'Competitive', name: 'Track Day', stats: [['Players', '2–6'], ['Die', 'Yes'], ['Win', '1,500 pts or 5 cars']],
+    rules: ['<b>Roll</b> 2 or 4 is a GT card, 3 or 5 a VT card, 6 is a Hijack.', '<b>GT</b> 100, 250, 500. Bank it or push on. Miss and lose it.', '<b>VT</b> Q2 parks the car in your Garage. Q3 steals one.', '<b>Buy</b> any car from the Lot for 500.'] },
+  { id: 'sd', n: '02', mk: 'SD', k: 'r-cooler', tag: 'Easy', name: 'Sunday Drive', stats: [['Players', '2–8'], ['Die', 'No'], ['Win', '1,000 pts or 3–4 cars']],
+    rules: ['<b>Pick</b> Point at any card back in the Passenger’s hand.', '<b>Answer</b> until you miss. Points lock in: 100, 150, 250.', '<b>Cars</b> Q2 parks it. Q3 steals one. A miss keeps what you won.', '<b>Buy</b> any car from the Lot for 250.'] },
+  { id: 'gt', n: '03', mk: 'GT', k: 'r-laughing', tag: 'Social', name: 'Garage Talk', stats: [['Players', 'Any'], ['Die', 'No'], ['Win', 'Bragging rights']],
+    rules: ['<b>Grab</b> a card and show off the back.', '<b>Ask</b> any question, to one person or the room.', '<b>Argue</b> specs. Tell the story about your uncle’s car.', '<b>Pass</b> the deck.'] },
+];
+const WINS = [
+  { k: 'r-tailgate-farm', cap: 'Tailgate round at the silos', tag: 'Garage Talk' },
+  { k: 'r-diner', cap: 'Diner booth, one die', tag: 'Track Day' },
+  { k: 'r-hood-food', cap: 'Hood as a table', tag: 'Sunday Drive' },
+  { k: 'r-beer-hand', cap: 'Stole the C10 on a Q3', tag: 'Track Day' },
+  { k: 'r-garage-table', cap: 'Shop night, six players', tag: 'Garage Talk' },
+  { k: '', cap: 'Your win here', tag: '' },
+];
+const STEPS = [
+  { n: '01', t: 'Deal', k: 'r-hand-gt', c: 'Shuffle GT and VT together. Five cards each, questions facing you, backs facing out. The last person to use a 10mm socket drives first.' },
+  { n: '02', t: 'Roll', k: 'r-dice', c: 'In Track Day the die picks the lane. Sunday Drive skips the die: the Driver points at a card back.' },
+  { n: '03', t: 'Answer', k: 'r-bar-hands', c: 'The Passenger reads. Q1 is easy. Q3 is for the real ones. Stop and bank, or push on and risk the card.' },
+  { n: '04', t: 'Park it', k: 'r-two-play', c: 'Right answers park cars in your Garage. Pass the keys counter clockwise and the Passenger drives next.' },
+];
 ---
-<Base title="How to Play | AUTOPHILES™" description="Rules for Track Day, Sunday Drive and Garage Talk." nav="play">
-  <section class="sec s-paper phero2" data-rhero><div class="wrap">
-    <p class="label" data-r>Service manual · Playbook v2.1</p>
-    <h1 class="display" style="margin-top:12px" data-r>How to <span class="red">play.</span></h1>
-    <p class="lead" data-r>Three modes, one deck, no screen. AUTOPHILES is played out loud. One player drives and answers. The player next to them rides shotgun and reads. Every card has three questions that get harder as you go. Pick a mode and you’re rolling in about 30 seconds.</p>
-  </div></section>
-  <section class="band" aria-label="Hold your cards backs out">
-    <img src="/media/gen/htp-backsout.jpg" data-gen="htp-backsout" alt="A player holds a fan of five cards with the blueprint backs facing out, concept photo" loading="eager" decoding="async" width="1792" height="2400" />
-    <div class="wrap"><span class="cap-hand">Backs out. Questions toward you.</span><span class="dymo">Concept photo</span></div>
-  </section>
-  <nav class="sticky-sub" aria-label="On this page"><div class="wrap in"><a href="#anatomy">Card anatomy</a><a href="#vocab">Vocabulary</a><a href="#setup">Setup</a><a href="#modes">Game modes</a><a href="#score">Scoring</a></div></nav>
-
-  <!-- Card anatomy -->
-  <section class="sec s-blue" id="anatomy"><div class="wrap">
-    <div class="rhead"><p class="label">Card anatomy</p><Title lines={['Two decks.', 'Three questions each.']} /><p class="lead">Tap a card to flip it. Every card climbs the same way: True or False, multiple choice A to D, then a direct answer only the real ones get.</p></div>
-    <div class="anat">
-      <Blueprint sheet="VT 1 of 2" scale="1:1" drawn="AP" date="2027" class="anat-plate">
-        <div class="anat-in">
-          <div class="anat-card"><VtCard qs={modelT} /></div>
-          <ul class="leaders" data-draw>
-            <li><i>1</i><span>Year, make and model on the back</span></li>
-            <li><i>2</i><span>White line drawing of the exact car</span></li>
-            <li><i>3</i><span>Category tab: American, Euro, JDM</span></li>
-            <li><i>4</i><span>Q1 True or False · Q2 A to D · Q3 Direct</span></li>
-            <li><i>5</i><span>Answers in red, card ID at the foot</span></li>
-          </ul>
-        </div>
-        <p class="bp-cap"><b>Vehicle Trivia</b> The car is on the back. Win it for your Garage. 100 cards.</p>
-      </Blueprint>
-      <Blueprint sheet="GT 2 of 2" scale="1:1" drawn="AP" date="2027" class="anat-plate">
-        <div class="anat-in">
-          <div class="anat-card"><GtCard qs={gtPending} /></div>
-          <ul class="leaders" data-draw>
-            <li><i>1</i><span>The pistons, gear and flag mark on the back</span></li>
-            <li><i>2</i><span>History, motorsport, shop talk, culture</span></li>
-            <li><i>3</i><span>Earns Trivia Points: 100, 250, 500</span></li>
-            <li><i>4</i><span>Push your luck or bank what you have</span></li>
-          </ul>
-        </div>
-        <p class="bp-cap"><b>General Trivia</b> The whole car world. Earns points. 100 cards.</p>
-      </Blueprint>
-    </div>
-    <div class="counts">
-      <div><FlipNum value="100" tone="lt" /><span class="label">GT cards</span></div>
-      <div><FlipNum value="100" tone="lt" /><span class="label">VT cards</span></div>
-      <div><FlipNum value="3" tone="lt" /><span class="label">Questions per card</span></div>
-      <div><FlipNum value="1" tone="lt" /><span class="label">Die</span></div>
+<Base title="How to Play | AUTOPHILES™" description="Watch a round, then learn the rules for Track Day, Sunday Drive and Garage Talk." nav="play">
+  <section class="dk-sec dk-paper sub-hero htp-hero"><div class="wrap">
+    <div class="dhead">
+      <div><p class="dl"><b>01</b> Service manual · Playbook v2.1</p><Title tag="h1" lines={['How to', 'play.']} /></div>
+      <div class="dhead-r"><p class="lead">Three modes, one deck, no screen. One player drives and answers, the player next to them reads. Every card has three questions that get harder as you go. You’re rolling in about 30 seconds.</p></div>
     </div>
   </div></section>
 
-  <!-- Vocabulary -->
-  <section class="sec s-paper" id="vocab"><div class="wrap">
-    <div class="rhead"><p class="label">Parts list</p><Title lines={['Words you’ll hear', 'at the table']} /></div>
-    <div class="vocab-grid"><table class="vocab"><thead><tr><th>Ref</th><th>Term</th><th>Means</th></tr></thead><tbody>
-      {terms.map(([ic, t, d], i) => <tr class="ico-hover"><td class="tnum">{String(i + 1).padStart(2, '0')}</td><td><span class="ico-row"><Icon name={ic} /> <b>{t}</b></span></td><td>{d}</td></tr>)}
-    </tbody></table>
-    <div class="vocab-pics"><Polaroid k="htp-cardhand" cap="One card, three questions" tag="Anatomy" tilt={-3} /><Polaroid k="first-person" cap="Your hand, your turn" tag="Driver" tilt={2.5} pin="tacked" /></div></div>
+  <!-- Watch a round: the demo video (merged from Watch & Play) -->
+  <section class="dk-sec dk-ink" id="watch"><div class="wrap">
+    <div class="dhead">
+      <div><p class="dl"><b>02</b> Now showing</p><Title lines={['Watch a round.', 'Then play one.']} /></div>
+      <div class="dhead-r"><p class="lead">The best way to learn AUTOPHILES is to watch somebody lose at it. Three minutes, start to finish.</p></div>
+    </div>
+    <div class="htp-video">
+      <img src="/media/gen/r-group-night.jpg" alt="" loading="lazy" />
+      <button class="htp-play" data-video aria-label="Play: How to play AUTOPHILES, the demo round"><Icon name="play" size="lg" /></button>
+      <span class="htp-vlabel">Demo round · about 3 min</span>
+    </div>
+    <ul class="htp-chapters"><li><Icon name="deck" /> Setup and the deal</li><li><Icon name="die" /> Track Day, roll by roll</li><li><Icon name="tally" /> Scoring on a receipt</li></ul>
   </div></section>
 
-  <!-- Setup -->
-  <section class="sec s-kraft" id="setup"><div class="wrap setup">
-    <div>
-      <div class="rhead"><p class="label">Setup · all scored modes</p><Title lines={['Five steps.', 'Thirty seconds.']} /></div>
-      <ol class="setup-steps" data-setup>
-        {steps.map(([h, t], i) => <li data-step={i + 1}><span class="n">{String(i + 1).padStart(2, '0')}</span><div><b>{h}</b><p>{t}</p></div></li>)}
-      </ol>
-    </div>
-    <div class="setup-art">
-      <Blueprint sheet="Table" scale="Plan" drawn="AP" date="2027">
-        <svg viewBox="0 0 400 300" data-table data-draw aria-label="Table plan: deck in the middle, five cards per player, die and score sheet">
-          <rect x="40" y="40" width="320" height="220" rx="8"/>
-          <g class="st st2"><rect x="178" y="118" width="44" height="64" rx="4"/><rect x="183" y="113" width="44" height="64" rx="4"/><text x="166" y="200">Deck</text></g>
-          <g class="st st3"><g>{[0,1,2,3,4].map(i => <rect x={60 + i * 16} y="214" width="22" height="32" rx="2" transform={`rotate(${(i - 2) * 6} ${71 + i * 16} 246)`}/>)}</g><g>{[0,1,2,3,4].map(i => <rect x={250 + i * 16} y="54" width="22" height="32" rx="2" transform={`rotate(${(i - 2) * 6} ${261 + i * 16} 86)`}/>)}</g><g>{[0,1,2,3,4].map(i => <rect x="50" y={70 + i * 16} width="32" height="22" rx="2"/>)}</g><g>{[0,1,2,3,4].map(i => <rect x="318" y={150 + i * 16} width="32" height="22" rx="2"/>)}</g><text x="120" y="282">5 cards each</text></g>
-          <g class="st st4"><rect x="268" y="196" width="28" height="28" rx="6" transform="rotate(-14 282 210)"/><circle cx="276" cy="204" r="1.6"/><circle cx="288" cy="216" r="1.6"/><rect x="104" y="56" width="40" height="52"/><path d="M110 66h28M110 74h28M110 82h18"/><text x="86" y="124">Score</text></g>
-          <g class="st st5"><path d="M200 94c40 0 60 20 60 40" /><path d="M254 124l6 12 6-12"/><text x="214" y="88">Counter clockwise</text></g>
-          <g class="st st1"><circle cx="110" cy="246" r="6"/><text x="52" y="266">Driver</text></g>
-        </svg>
-      </Blueprint>
-    </div>
-  </div></section>
-
-  <!-- Game modes -->
-  <section class="sec s-stencil" id="modes" data-sweep><div class="wrap">
-    <div class="rhead"><p class="label">Game modes</p><Title lines={['Pick your pace.']} /><p class="lead">Track Day when you want stakes. Sunday Drive when the kids are in. Garage Talk when you just want to argue.</p></div>
-    <div class="modes stack rmodes">
-      <article class="mode feature"><div class="mphoto" aria-hidden="true"><img src="/media/gen/mode-trackday.jpg" data-gen="mode-trackday" alt="" loading="lazy" /></div><div class="top"><div><p class="label">Mode 01 · Competitive</p><h3 class="h2">Track <span class="stencil">Day</span></h3>
-          <div class="mstats"><div><FlipNum value="2" tone="lt" /><i>to</i><FlipNum value="6" tone="lt" /><span class="label">Players</span></div><div><span class="rstamp lt sm">1,500 pts</span><span class="label">or 5 in the Garage</span></div></div>
-          <div class="roll"><div class="die" id="die" aria-live="polite">?</div><button class="btn btn-ivory" data-roll="#die">Roll the die</button><span class="label" id="roll-out" aria-live="polite"></span></div></div><Icon name="flag" size="xl" /></div>
-        <div class="mbody">
-          <p>Before rolling, the Driver may spend 500 points to buy any vehicle from the Used Car Lot. Roll the die. The Passenger picks a card from their hand.</p>
-          <ul class="lanes"><li><b>1</b>Passenger’s Pick</li><li><b>2, 4</b>Trivia Lane, a GT card</li><li><b>3, 5</b>Vehicle Alley, a VT card</li><li><b>6</b>Hijack, the Driver points at any card back</li></ul>
-          <p><strong>GT cards, push your luck.</strong> Q1 right puts 100 points at stake. Stop and bank it, or go on. Q2 right raises it to 250. Q3 right scores 500. Miss after choosing to continue and you lose everything from that card.</p>
-          <p><strong>VT cards, win the car.</strong> Q1 wrong sends the car to the Crusher. Q1 right sends it to the Used Car Lot and you go on to Q2. Q2 right parks it in your Garage. Q3 right keeps your car and lets you steal one from an opponent’s Garage or take one free from the Lot. Q3 wrong sends your car to the Crusher.</p>
-        </div>
-      </article>
-      <article class="mode feature"><div class="mphoto" aria-hidden="true"><img src="/media/gen/mode-sunday.jpg" data-gen="mode-sunday" alt="" loading="lazy" /></div><div class="top"><div><p class="label">Mode 02 · Easy</p><h3 class="h2">Sunday <span class="stencil">Drive</span></h3>
-          <div class="mstats"><div><FlipNum value="2" tone="lt" /><i>to</i><FlipNum value="8" tone="lt" /><span class="label">Players · no die</span></div><div><span class="rstamp lt sm">1,000 pts</span><span class="label">or 3 to 4 in the Garage</span></div></div></div><Icon name="road" size="xl" /></div>
-        <div class="mbody">
-          <p>Before choosing, the Driver may spend 250 points to buy a vehicle from the Used Car Lot. The Driver points to any card back in the Passenger’s hand. The Passenger reads it. Answer until you miss. Points lock in as you earn them.</p>
-          <ul class="lanes"><li><b>Q1</b>+100 · the car goes to the Used Car Lot</li><li><b>Q2</b>+150 · the car goes in your Garage</li><li><b>Q3</b>+250 · steal a car or take one free from the Lot. A miss keeps the car you already won.</li></ul>
-          <p class="muted">Win with 3 vehicles at 2 to 3 players, 4 vehicles at 4 to 8. No hints, no lifelines. Just you and what you know.</p>
-        </div>
-      </article>
-      <article class="mode feature"><div class="mphoto" aria-hidden="true"><img src="/media/gen/mode-garagetalk.jpg" data-gen="mode-garagetalk" alt="" loading="lazy" /></div><div class="top"><div><p class="label">Mode 03 · Social</p><h3 class="h2">Garage <span class="stencil">Talk</span></h3>
-          <div class="mstats"><div><span class="rstamp lt sm">Any number</span><span class="label">No table, no die, no score</span></div></div></div><Icon name="mugs" size="xl" /></div>
-        <div class="mbody">
-          <ul class="lanes"><li><b>1</b>Grab a card. Show off the back.</li><li><b>2</b>Pick any question and ask the person next to you, or the whole room.</li><li><b>3</b>Talk shop and talk trash. Argue specs. Tell the story about your uncle’s car.</li><li><b>4</b>Pass the deck.</li></ul>
-          <p class="muted">You win the night if you nail a Q3 everyone thought was impossible, shut down an argument with a cold, hard spec, or tell the best repair gone wrong story.</p>
-        </div>
-      </article>
+  <!-- A round in four cards: they stack as you scroll -->
+  <section class="dk-sec dk-paper" id="setup"><div class="wrap">
+    <div class="dhead"><div><p class="dl"><b>03</b> A round</p><Title lines={['Four moves.', 'That’s a turn.']} /></div></div>
+    <div class="dk-steps">
+      {STEPS.map((s, i) => (
+        <article class="dk-step" style={`--i:${i}`}>
+          <header class="dk-step-h"><h3>{s.t}</h3><span>Step {s.n} / 04</span></header>
+          <div class="dk-step-body">
+            <div class="dk-step-c"><div class="dk-step-n">{s.n}</div><p>{s.c}</p></div>
+            <div class="dk-step-ph"><img src={`/media/gen/${s.k}.jpg`} alt="" loading="lazy" /></div>
+          </div>
+        </article>
+      ))}
     </div>
   </div></section>
 
-  <!-- Scoring receipt -->
-  <section class="sec s-paper" id="score"><div class="wrap aik" style="align-items:start">
-    <div><div class="rhead"><p class="label">Scoring</p><Title lines={['The honest', 'scoreboard']} /><p class="lead">Trivia Points by question, buy prices for the Used Car Lot, and the win lines. Keep it on whatever is nearest.</p></div>
-      <p class="muted"><strong>After you win, any mode:</strong> gloat, brag or do a victory dance. Post about it and tag the shop. Thank your sponsors in the victory speech. Refuse interviews.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px"><a class="btn btn-line" href="#" aria-disabled="true">Full rules PDF [placeholder]</a><a class="btn btn-line" href="/faq">Questions</a></div></div>
-    <div class="score-side"><Polaroid k="scoring-receipt" cap="Pencil tallies on a parts store receipt" tag="Score" tilt={3} pin="tacked" />
-    <div class="receipt print-in" aria-label="Scoring receipt">
-      <div class="hd">Autophiles parts counter<br/>Scoring ticket</div>
-      <div class="r"><span>Track Day · GT Q1</span><span>100</span></div>
-      <div class="r"><span>Track Day · GT Q2</span><span>250</span></div>
-      <div class="r"><span>Track Day · GT Q3</span><span>500</span></div>
-      <div class="r"><span>Track Day · buy from Lot</span><span>500</span></div>
-      <div class="r t"><span>Track Day · win</span><span>1,500 or 5 cars</span></div>
-      <div class="r"><span>Sunday Drive · Q1</span><span>100</span></div>
-      <div class="r"><span>Sunday Drive · Q2</span><span>150</span></div>
-      <div class="r"><span>Sunday Drive · Q3</span><span>250</span></div>
-      <div class="r"><span>Sunday Drive · buy from Lot</span><span>250</span></div>
-      <div class="r t"><span>Sunday Drive · win</span><span>1,000 or 3 to 4 cars</span></div>
-      <div class="r"><span>Garage Talk</span><span>No score</span></div>
-      <span class="hand">Josh 350 · Trev 600 · Ben 100</span>
-    </div></div>
+  <!-- Game modes: three cards, the short version -->
+  <section class="dk-sec dk-ink" id="modes"><div class="wrap">
+    <div class="dhead">
+      <div><p class="dl"><b>04</b> Game modes</p><Title lines={['Pick your', 'pace.']} /></div>
+      <div class="dhead-r"><p class="lead">Track Day for stakes. Sunday Drive when the kids are in. Garage Talk when you just want to argue.</p></div>
+    </div>
+    <div class="gm">
+      {MODES.map(m => (
+        <article class:list={['gm-card', `gm-${m.id}`]} data-rise>
+          <span class="pc-ix tl" aria-hidden="true"><b>{m.n}</b><i>{m.mk}</i></span>
+          <span class="gm-ph"><img src={`/media/gen/${m.k}.jpg`} alt="" loading="lazy" /></span>
+          <p class="gm-tag">{m.tag}</p>
+          <h3>{m.name}</h3>
+          <dl class="gm-stats">{m.stats.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+          <ol class="gm-rules">{m.rules.map(r => <li><span set:html={r} /></li>)}</ol>
+          <span class="pc-ix br" aria-hidden="true"><b>{m.n}</b><i>{m.mk}</i></span>
+        </article>
+      ))}
+    </div>
   </div></section>
 
-  <section class="sec s-kraft"><div class="wrap"><Warranty title="Get the rules sheet" line="The quick rules PDF when it is final, plus the shop bulletin. One email a week at most." id="htp" /></div></section>
+  <!-- Scoring + the winners' wall: the receipt pinned on the cork with the game night photos -->
+  <section class="dk-sec dk-cream2" id="score"><div class="wrap">
+    <div class="dhead">
+      <div><p class="dl"><b>05</b> Scoring · the winners’ wall</p><Title lines={['Keep score.', 'Then brag.']} /></div>
+      <div class="dhead-r"><p class="lead">Keep score on whatever is nearest. Won? Gloat, thank your sponsors, refuse interviews, and post the proof. Tag <b>@autophilesgame</b> and <b>#AutophilesGarage</b> to get pinned up here.</p></div>
+    </div>
+    <div class="board">
+      <div class="board-receipt" data-rise>
+        <span class="tack" aria-hidden="true"></span>
+        <div class="receipt" aria-label="Scoring receipt">
+          <div class="hd">Autophiles parts counter<br/>Scoring ticket</div>
+          <div class="r"><span>Track Day · GT Q1</span><span>100</span></div>
+          <div class="r"><span>Track Day · GT Q2</span><span>250</span></div>
+          <div class="r"><span>Track Day · GT Q3</span><span>500</span></div>
+          <div class="r"><span>Track Day · buy from Lot</span><span>500</span></div>
+          <div class="r t"><span>Track Day · win</span><span>1,500 or 5 cars</span></div>
+          <div class="r"><span>Sunday Drive · Q1</span><span>100</span></div>
+          <div class="r"><span>Sunday Drive · Q2</span><span>150</span></div>
+          <div class="r"><span>Sunday Drive · Q3</span><span>250</span></div>
+          <div class="r"><span>Sunday Drive · buy from Lot</span><span>250</span></div>
+          <div class="r t"><span>Sunday Drive · win</span><span>1,000 or 3 to 4 cars</span></div>
+          <div class="r"><span>Garage Talk</span><span>No score</span></div>
+          <span class="hand">Josh 350 · Trev 600 · Ben 100</span>
+        </div>
+      </div>
+      <div class="board-wall">
+        {WINS.map((w, i) => <Polaroid k={w.k} cap={w.cap} tag={w.tag} tilt={[-3, 2, -1.5, 3, -2, 1.5][i]} pin={i % 2 ? 'tacked' : 'taped'} empty="Your win here" />)}
+      </div>
+    </div>
+    <p class="board-note">Stand in photos until real posts come in. Credit always, permission first.</p>
+  </div></section>
+
 </Base>
 
-<script>
-  // Setup: each step lights the matching group on the table plan
-  const svg = document.querySelector('[data-table]');
-  if (svg) {
-    const items = Array.from(document.querySelectorAll('[data-setup] li'));
-    const show = n => { items.forEach(li => li.classList.toggle('on', +li.dataset.step === n)); svg.setAttribute('data-state', String(n)); };
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(+e.target.dataset.step); }), { rootMargin: '-40% 0px -45% 0px' });
-    items.forEach(li => io.observe(li)); show(1);
-  }
-</script>
-
 <style>
-  .phero2 { padding-top: clamp(48px, 7vw, 96px); padding-bottom: clamp(40px, 5vw, 64px); }
-  .vocab-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px clamp(32px, 5vw, 72px); align-items: start; }
-  .vocab-pics { display: grid; gap: 28px; position: sticky; top: 120px; padding: 10px 24px; }
-  .score-side { position: relative; }
-  .score-side .polaroid { position: absolute; right: -10px; top: -40px; width: 230px; z-index: 2; }
-  .score-side .receipt { margin-top: 90px; }
-  @media (max-width: 1023px) { .vocab-grid { grid-template-columns: 1fr; } .vocab-pics { position: static; grid-template-columns: 1fr 1fr; } .score-side .polaroid { position: static; width: 240px; margin-bottom: 16px; } .score-side .receipt { margin-top: 0; } }
-  .phero2 .lead { margin-top: 22px; }
-  .anat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-  .anat-in { display: grid; grid-template-columns: minmax(0, 220px) 1fr; gap: 20px; align-items: center; }
-  .anat-card :global(.flip) { width: 100%; }
-  .leaders { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-  .leaders li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: center; font: 500 .75rem/1.3 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: #fff; position: relative; }
-  .leaders li::before { content: ""; position: absolute; left: -20px; top: 50%; width: 20px; border-top: 1px dashed rgba(255,255,255,.7); }
-  .leaders i { width: 24px; height: 24px; border: 1px solid #fff; border-radius: 50%; display: grid; place-items: center; font: 700 .75rem var(--f-head); font-style: normal; }
-  .counts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 36px; }
-  .counts > div { display: grid; gap: 8px; justify-items: start; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.4); }
-  .counts .label { color: rgba(255,255,255,.8); }
-  .vocab { width: 100%; border-collapse: collapse; max-width: 880px; }
-  .vocab th { text-align: left; font: 500 .6875rem var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding: 0 12px 10px 0; border-bottom: 1.5px solid var(--ink); }
-  .vocab td { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
-  .vocab td:first-child { font: 500 .75rem var(--f-mono); color: var(--ink-3); width: 40px; }
-  .vocab b { font: 600 1.0625rem/1.2 var(--f-head); text-transform: uppercase; letter-spacing: .03em; }
-  .setup { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px clamp(32px, 5vw, 72px); align-items: start; }
-  .setup-art { position: sticky; top: 120px; }
-  .setup-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-  .setup-steps li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 22px 0; border-top: 1px solid var(--rule-2); opacity: .45; transition: opacity .4s; }
-  .setup-steps li.on { opacity: 1; }
-  .setup-steps .n { font: 700 1.5rem/1 var(--f-head); }
-  .setup-steps b { display: block; font: 600 1.25rem/1.1 var(--f-head); text-transform: uppercase; margin-bottom: 6px; }
-  .setup-steps p { margin: 0; color: var(--ink-2); }
-  [data-table] .st { opacity: .18; transition: opacity .5s; }
-  [data-table][data-state="1"] .st1, [data-table][data-state="2"] .st1, [data-table][data-state="2"] .st2, [data-table][data-state="3"] .st1, [data-table][data-state="3"] .st2, [data-table][data-state="3"] .st3, [data-table][data-state="4"] .st1, [data-table][data-state="4"] .st2, [data-table][data-state="4"] .st3, [data-table][data-state="4"] .st4, [data-table][data-state="5"] .st { opacity: 1; }
-  .rmodes .mode.feature { background: #222; border-color: #3A3733; color: var(--ivory); gap: 16px; }
-  .rmodes .mode .h2 { color: var(--ivory); }
-  .rmodes .mode p, .rmodes .mode .muted { color: #D6CEBF; }
-  .rmodes .mode .label { color: #C9C1B2; }
-  .mstats { display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: flex-end; margin-top: 22px; }
-  .roll { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 26px; }
-  .mbody { display: grid; gap: 16px; align-content: start; }
-  :global(.modes.stack .mode .mbody) { grid-row: 1 / 3; }
-  .mstats > div { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .mstats i { font: 500 .75rem var(--f-mono); color: #C9C1B2; font-style: normal; }
-  .mstats .label { flex-basis: 100%; }
-  .mstats .flipnum { font-size: 2.25rem; }
-  .lanes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .lanes li { display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: baseline; border-top: 1px solid rgba(242,235,221,.18); padding-top: 8px; }
-  .lanes b { font: 700 1.1rem/1 var(--f-head); }
-  @media (max-width: 1023px) { .anat, .setup { grid-template-columns: 1fr; } .setup-art { position: static; } .counts { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 640px) { .anat-in { grid-template-columns: 1fr; } .leaders li::before { display: none; } .vocab th:first-child, .vocab td:first-child { display: none; } }
+  .board { display: grid; gap: 40px; align-items: start; }
+  .board-receipt { position: relative; justify-self: center; transform: rotate(-2deg); filter: drop-shadow(6px 8px 0 rgba(26,26,26,.35)); }
+  .board-receipt .receipt { max-width: 380px; }
+  .board-receipt .tack { position: absolute; left: 50%; top: -8px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #E25B4E, #8E1D15); box-shadow: 0 3px 4px rgba(0,0,0,.4); z-index: 2; }
+  .board-wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
+  .board-wall > *:nth-child(3n+2) { margin-top: 28px; }
+  .board-note { margin: 32px 0 0; font: 500 .75rem/1.4 var(--f-mono); letter-spacing: .06em; color: var(--ink-3); }
+  @media (min-width: 1024px) { .board { grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: clamp(40px, 5vw, 80px); } .board-receipt { align-self: center; } }
+  @media (max-width: 640px) { .board-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; } .board-wall > *:nth-child(n) { margin-top: 0; } }
+  .gm { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+  .gm-card { position: relative; display: flex; flex-direction: column; padding: 54px 24px 56px; background: var(--card); color: var(--ink); border: var(--line); border-radius: 18px; box-shadow: 6px 6px 0 var(--red); transition: transform .45s cubic-bezier(.34,1.56,.64,1); }
+  .gm-card:nth-child(2) { margin-top: 36px; } .gm-card:nth-child(3) { margin-top: 72px; }
+  .gm-card:hover { transform: translateY(-8px) rotate(-.8deg); }
+  .gm-ph { display: block; aspect-ratio: 16 / 10; border: var(--line); border-radius: 10px; overflow: hidden; }
+  .gm-ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+  .gm-card:hover .gm-ph img { transform: scale(1.05); }
+  .gm-tag { margin: 22px 0 0; font: 600 .6875rem/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--red); }
+  .gm-card h3 { margin: 8px 0 0; font: 700 clamp(2.25rem, 1.4rem + 1.8vw, 3rem)/.92 var(--f-head); text-transform: uppercase; letter-spacing: -.01em; }
+  .gm-stats { margin: 20px 0 0; display: grid; }
+  .gm-stats div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--hair); font: 500 .6875rem/1.2 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; }
+  .gm-stats div:last-child { border-bottom: 1px solid var(--hair); }
+  .gm-stats dt { color: var(--ink-3); } .gm-stats dd { margin: 0; text-align: right; }
+  .gm-rules { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; counter-reset: r; }
+  .gm-rules li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; font-size: .9375rem; line-height: 1.45; color: var(--ink-2); counter-increment: r; }
+  .gm-rules li::before { content: counter(r); font: 700 .9375rem/1.45 var(--f-head); color: var(--red); }
+  .gm-rules :global(b) { font: 600 .9375rem/1 var(--f-head); text-transform: uppercase; letter-spacing: .04em; color: var(--ink); margin-right: 4px; }
+  @media (max-width: 1023px) { .gm-card:nth-child(n) { margin-top: 0; } }
+  .htp-video { position: relative; margin-top: 8px; aspect-ratio: 16 / 9; border: 1.5px solid var(--ivory); border-radius: 16px; overflow: hidden; box-shadow: 6px 6px 0 var(--red); }
+  .htp-video img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.6); transition: filter .5s, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .htp-video:hover img { filter: brightness(.75); transform: scale(1.03); }
+  .htp-play { position: absolute; inset: 0; margin: auto; width: 104px; height: 104px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--red); color: #fff; display: grid; place-items: center; box-shadow: 5px 5px 0 var(--ink); cursor: pointer; transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+  .htp-play:hover { transform: scale(1.08); } .htp-play:active { transform: scale(.96); }
+  .htp-vlabel { position: absolute; left: 18px; bottom: 16px; padding: 7px 10px; background: var(--ink); color: var(--ivory); border-radius: 4px; font: 600 .6875rem/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; }
+  .htp-chapters { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 28px; font: 500 .8125rem var(--f-mono); color: #D6CEBF; }
+  .htp-chapters li { display: inline-flex; align-items: center; gap: 8px; }
+  .htp-hero { padding-top: clamp(56px, 8vw, 120px); padding-bottom: clamp(40px, 5vw, 72px); }
+  .htp-hero .lead { margin-top: 26px; max-width: 58ch; }
 </style>

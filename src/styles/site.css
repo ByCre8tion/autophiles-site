@@ -1,7 +1,7 @@
 /* AUTOPHILES site tokens and components. Source of truth: DESIGN.md.
    A parts counter and a service manual. Light mode only. One accent: Service Red. 2px corners. */
 :root {
-  --ivory: #F2EBDD; --ivory-2: #EAE1CF; --kraft: #E9E0CE; --paper-3: #DDD2BC;
+  --ivory: #F2EBDD; --ivory-2: #EAE1CF; --kraft: #E9E0CE; --paper-3: #E9E0CC;
   --ink: #1A1A1A; --ink-2: #3A3733; --ink-3: #5E5951;
   --red: #B3261E; --red-2: #9A1F18;
   --charcoal: #2B2B2B; --gray: #9A968C;

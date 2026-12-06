@@ -1,24 +1,116 @@
 ---
+// About: who made it, why, the two things we're picky about, and the crew. Deck style, matches home and How to Play.
 import Base from '../layouts/Base.astro';
 import Title from '../components/Title.astro';
 import Photo from '../components/Photo.astro';
+const ARROW = '<svg class="ico" style="width:18px;height:18px" aria-hidden="true"><use href="#i-arrow"/></svg>';
+const FACTS = [['200', 'Cards in the deck'], ['3', 'Questions per card'], ['1908–2024', 'Model T to Cybertruck']];
+const CREW = [
+  { ix: 'JM', name: 'Josh Martin', role: 'Founder' },
+  { ix: 'TM', name: 'Trevor Martin', role: 'COO' },
+];
 ---
 <Base title="About | AUTOPHILES™" description="Built by car people. Checked like it matters." nav="about">
-  <section class="phero"><div class="wrap"><p class="label red">About</p><h1 class="h1">Built by car people. Checked like it matters.</h1><p class="lead">AUTOPHILES started with the same thing every car argument starts with: somebody at the table insisting they were right. [FOUNDER TO CONFIRM origin story details]</p></div></section>
-  <section class="sec"><div class="wrap aik">
-    <Photo k="dad-son-garage" alt="Stand in photo: a father and son working on an old pickup" label="Photo slot: founder story" />
-    <div><p class="label">The game</p><Title lines={['So we built a game', 'that settles it.']} /><p class="lead" style="margin-top:16px">Three questions per card. A General Trivia deck about the whole car world. A Vehicle Trivia deck where the car is right there on the back, so you learn to recognize it. Coverage runs from prewar to modern EVs, and from America to Europe and Japan.</p></div>
-  </div></section>
-  <section class="sec kraft"><div class="wrap aik">
-    <div><p class="label">Two things we’re picky about</p><Title lines={['Accuracy.', 'And the feel.']} /><p class="lead" style="margin-top:16px">First, accuracy: every card is audited before it’s printed. Second, the feel: Analog is King. Our boxes look like the fuel pumps and parts boxes we grew up around, because a car game should feel like it came from a garage.</p><p style="margin-top:20px"><a class="link" href="/card-correction">Found a wrong answer?</a></p></div>
-    <div style="display:grid;place-items:center;min-height:240px"><div class="stamp lg"><small>AUTOPHILES</small><b>INSPECTED 07</b><small>ANALOG IS KING</small></div></div>
-  </div></section>
-  <section class="sec"><div class="wrap">
-    <div class="sec-head"><div><p class="label">Team</p><Title lines={['The crew']} /></div><p class="muted">[Headshots and titles to confirm]</p></div>
-    <div class="team" data-deal>
-      <div><Photo k="" alt="" label="Headshot slot: Josh Martin" /><p><strong>Josh Martin</strong><br /><span class="label">Founder</span></p></div>
-      <div><Photo k="" alt="" label="Headshot slot: Trevor Martin" /><p><strong>Trevor Martin</strong><br /><span class="label">COO</span></p></div>
+
+  <!-- Hero -->
+  <section class="dk-sec dk-paper sub-hero ab-hero"><div class="wrap">
+    <div class="dhead">
+      <div><p class="dl"><b>01</b> About AUTOPHILES</p><Title tag="h1" lines={['Built by car people.', 'Checked like it matters.']} /></div>
+      <div class="dhead-r"><p class="lead">AUTOPHILES started the way every car argument starts: somebody at the table insisting they were right. [FOUNDER TO CONFIRM origin story details]</p></div>
     </div>
   </div></section>
-  <section class="sec dark final"><div class="wrap"><Title lines={['Pull up a chair.']} /><a class="btn btn-primary" href="/products/general-starter-deck">Pre-order the Starter Deck</a></div></section>
+
+  <!-- The game: photo and story as one card -->
+  <section class="dk-sec dk-paper" style="padding-top:0"><div class="wrap">
+    <div class="ab-story" data-rise>
+      <div class="ab-story-ph"><Photo k="r-garage-table" alt="A round of AUTOPHILES in the garage" label="Photo slot: founder story" /></div>
+      <div class="ab-story-b">
+        <p class="dl"><b>02</b> The game</p>
+        <h2 class="ab-h">So we built a game that settles it.</h2>
+        <p>A General Trivia deck about the whole car world. A Vehicle Trivia deck with the car right there on the back, so you learn to recognize it. Prewar to modern EVs, America to Europe and Japan.</p>
+        <dl class="ab-facts">{FACTS.map(([n, t]) => <div><dt>{n}</dt><dd>{t}</dd></div>)}</dl>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- Accuracy and the feel -->
+  <section class="dk-sec dk-cream2" style="position:relative;overflow:hidden">
+    <p class="dk-ghost" data-ghost aria-hidden="true">Checked</p>
+    <div class="wrap dk-acc">
+      <div>
+        <p class="dl"><b>03</b> Two things we’re picky about</p>
+        <Title lines={['Accuracy.', 'And the feel.']} />
+        <p class="lead">A car game that gets the car wrong is just a game. Ours is checked like a spec sheet, and built to feel like it came off a garage shelf.</p>
+        <ol class="dk-checks">
+          <li><b>Audited</b><span>Every card is checked before it is printed.</span></li>
+          <li><b>Correctable</b><span>Found a wrong answer? Tell us and we fix it in the next run.</span></li>
+          <li><b>Analog is King</b><span>Boxes printed like the fuel pumps and parts boxes we grew up around.</span></li>
+        </ol>
+        <p style="margin-top:26px"><a class="btn btn-line" href="/card-correction">Report a wrong answer <Fragment set:html={ARROW} /></a></p>
+      </div>
+      <div class="dk-inspect" data-rise>
+        <Photo k="r-box-draft" alt="The Starter Deck box on a drafting table with blueprint cards" label="Photo slot: the box" />
+        <span class="stamp inspect-stamp"><small>AUTOPHILES</small><b>INSPECTED 07</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- The crew -->
+  <section class="dk-sec dk-ink"><div class="wrap">
+    <div class="dhead">
+      <div><p class="dl"><b>04</b> The crew</p><Title lines={['The people', 'behind the deck.']} /></div>
+      <div class="dhead-r"><p class="lead">[Headshots and titles to confirm]</p></div>
+    </div>
+    <div class="ab-crew">
+      {CREW.map((c, i) => (
+        <article class="pc ab-card" data-rise>
+          <span class="pc-ix tl" aria-hidden="true"><b>{c.ix}</b><i>{String(i + 1).padStart(2, '0')}</i></span>
+          <div class="ab-mono" aria-hidden="true"><img src="/media/brand/ap-badge.png" alt="" width="200" height="157" loading="lazy" decoding="async" /><b>{c.ix}</b></div>
+          <p class="ab-role">{c.role}</p>
+          <h3>{c.name}</h3>
+          <span class="pc-ix br" aria-hidden="true"><b>{c.ix}</b><i>{String(i + 1).padStart(2, '0')}</i></span>
+        </article>
+      ))}
+    </div>
+  </div></section>
+
+  <!-- Final -->
+  <section class="dk-sec dk-paper ab-final"><div class="wrap">
+    <Title lines={['Pull up a chair.']} />
+    <div class="ab-final-cta"><a class="btn btn-primary" href="/products/general-starter-deck">Pre-order the Starter Deck · $29.99 <Fragment set:html={ARROW} /></a><a class="btn btn-line" href="/how-to-play">How to play</a></div>
+  </div></section>
 </Base>
+
+<style>
+  .ab-story { display: grid; background: var(--card); border: var(--line); border-radius: 18px; box-shadow: var(--hard); overflow: hidden; }
+  .ab-story-ph { position: relative; min-height: 320px; border-bottom: var(--line); }
+  .ab-story-ph :global(.slot) { position: absolute; inset: 0; padding: 0; margin: 0; width: 100%; height: 100%; border: 0; border-radius: 0; box-shadow: none; aspect-ratio: auto; }
+  .ab-story-ph :global(.slot img) { width: 100%; height: 100%; object-fit: cover; }
+  .ab-story-b { padding: clamp(28px, 4vw, 56px); display: flex; flex-direction: column; }
+  .ab-h { margin: 14px 0 0; font: 700 clamp(2.25rem, 1.2rem + 2.6vw, 3.75rem)/.92 var(--f-head); text-transform: uppercase; letter-spacing: -.01em; text-wrap: balance; }
+  .ab-story-b > p:not(.dl) { margin: 20px 0 0; max-width: 46ch; font-size: 1.0625rem; line-height: 1.55; color: var(--ink-2); }
+  .ab-facts { margin: auto 0 0; padding-top: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .ab-facts div { padding-top: 12px; border-top: var(--line); }
+  .ab-facts dt { font: 700 clamp(1.75rem, 1.2rem + 1.2vw, 2.5rem)/1 var(--f-head); color: var(--red); }
+  .ab-facts dd { margin: 6px 0 0; font: 500 .6875rem/1.3 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  .dk-inspect :global(.slot) { aspect-ratio: 4 / 5; }
+  .inspect-stamp { display: inline-grid; gap: 2px; text-align: center; }
+  .ab-crew { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 340px)); }
+  .ab-card { aspect-ratio: auto; overflow: visible; display: flex; flex-direction: column; padding: 54px 22px 54px; background: var(--card); color: var(--ink); border: var(--line); border-radius: 18px; box-shadow: 6px 6px 0 var(--red); transition: transform .45s cubic-bezier(.34,1.56,.64,1); }
+  .ab-card:nth-child(2) { transform: translateY(28px) rotate(1.2deg); }
+  .ab-card:hover { transform: translateY(-6px) rotate(-1deg); }
+  .ab-mono { aspect-ratio: 4 / 5; border: var(--line); border-radius: 10px; background: radial-gradient(120% 90% at 50% 35%, #2a2a2a, #141414); display: grid; place-items: center; align-content: center; gap: 18px; }
+  .ab-mono img { width: 58%; height: auto; }
+  .ab-mono b { font: 700 clamp(3rem, 2rem + 3vw, 4.5rem)/1 var(--f-head); color: var(--paper, #F3EBDD); letter-spacing: .02em; }
+  .ab-card-ph :global(.slot) { aspect-ratio: 4 / 5; border: var(--line); border-radius: 10px; box-shadow: none; overflow: hidden; }
+  .ab-role { margin: 18px 0 0; font: 600 .6875rem/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--red); }
+  .ab-card h3 { margin: 8px 0 0; font: 700 2rem/1 var(--f-head); text-transform: uppercase; }
+  .ab-final { text-align: center; }
+  .ab-final :global(.h2) { margin: 0 auto; }
+  .ab-final-cta { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  @media (min-width: 1024px) {
+    .ab-story { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+    .ab-story-ph { border-bottom: 0; border-right: var(--line); min-height: 520px; }
+  }
+  @media (max-width: 640px) { .ab-card:nth-child(2) { transform: none; } .ab-facts { grid-template-columns: 1fr; } }
+</style>

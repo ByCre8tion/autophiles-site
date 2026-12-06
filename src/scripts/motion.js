@@ -62,7 +62,7 @@ if (!reduce) {
         hero.addEventListener('pointerleave', () => { rx(0); ry(0); });
       }
     }
-  } else root.classList.remove('pre');
+  } else if (!document.querySelector('.dk-hero')) root.classList.remove('pre');
 
   // Marquee leans with scroll speed
   const skew = document.querySelector('.marquee .skew');
@@ -72,10 +72,7 @@ if (!reduce) {
     ScrollTrigger.addEventListener('scrollEnd', () => set(0));
   }
 
-  // Section titles rise out of a mask
-  gsap.utils.toArray('.mask > span').filter(el => !el.closest('.hero')).forEach(el => {
-    gsap.fromTo(el, { yPercent: 105 }, { yPercent: 0, duration: .95, ease, onComplete: () => done(el), scrollTrigger: { trigger: el.closest('.mask'), start: 'top 90%', once: true } });
-  });
+  // Section titles: handled in deck.js (smoother line-by-line rise)
 
   // Generic rise
   gsap.utils.toArray('[data-rise]').forEach(el => {

@@ -2,4 +2,7 @@ node_modules
 dist
 .astro
 .DS_Store
-public/media/gen
+# Higgsfield stand-ins are fetched in CI (scripts/fetch-media.mjs). Real client assets and packshots (r-*) ship with the repo.
+public/media/gen/*
+!public/media/gen/r-*.jpg
+public/media/gen/r-mock-*.jpg

@@ -4,7 +4,7 @@ import { SHIP } from '../data/products.js';
 const { p } = Astro.props;
 ---
 <article class="pcard" data-rise>
-  <a href={`/products/${p.handle}`} aria-label={p.name}><Photo k={p.shots[0][0]} alt={`${p.title}, concept art`} cap={p.badge} /></a>
+  <a href={`/products/${p.handle}`} aria-label={p.name}><Photo k={p.img} alt={p.name} label={`Product image: ${p.name}`} cap={p.badge} /></a>
   <div class="bd">
     <h3 class="h3"><a href={`/products/${p.handle}`} style="text-decoration:none">{p.name}</a></h3>
     <p>{p.short}</p>

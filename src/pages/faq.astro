@@ -9,22 +9,23 @@ import Polaroid from '../components/Polaroid.astro';
 import { faq } from '../data/faq.js';
 const groups = [['all', 'All'], ['game', 'The game'], ['preorders', 'Pre-orders and shipping'], ['else', 'Everything else']];
 ---
-<Base title="FAQ | AUTOPHILES™" description="Answers about the game, pre-orders, shipping and the Squarebody expansion." nav="">
-  <section class="sec s-paper" data-rhero><div class="wrap faq-hero">
+<Base title="FAQ | AUTOPHILES™" description="Answers about the game, pre-orders, shipping and the Squarebody expansion." nav="faq">
+  <section class="dk-sec dk-paper sub-hero" data-rhero><div class="wrap faq-hero">
     <div>
-    <p class="label" data-r>Service desk</p>
-    <h1 class="display" style="margin-top:12px" data-r>Questions<span class="red">.</span></h1>
+    <p class="dl" data-r><b>01</b> Service desk</p>
+    <h1 class="h2" data-r>Questions.</h1>
     <p class="lead" data-r>Answers from the people who wrote the rules. Pull a ticket, or look one up.</p>
     <label class="lookup" data-r><Icon name="search" /><input type="search" placeholder="Ticket no. or keyword" aria-label="Search the questions" data-ticket-search /></label>
     </div>
-    <div class="faq-pics" data-r><Polaroid k="whats-in-box" cap="Everything in the box" tag="Shop" tilt={-3} /><Polaroid k="setup-overhead" cap="Set up in thirty seconds" tag="Setup" tilt={2} pin="tacked" /></div>
+    <div class="faq-pics" data-r><Polaroid k="r-box-open" cap="Everything in the box" tag="Shop" tilt={-3} /><Polaroid k="r-table-top" cap="Set up in thirty seconds" tag="Setup" tilt={2} pin="tacked" /></div>
   </div></section>
-  <section class="sec s-kraft" style="padding-top:40px"><div class="wrap">
+  <section class="dk-sec dk-cream2"><div class="wrap">
+    <div class="sub-row"><p class="dl"><b>02</b> Pull a ticket</p><h2>Every question, filed</h2></div>
     <div class="ftabs" data-ftabs role="group" aria-label="Filter">{groups.map(([g, t]) => <button type="button" data-g={g} aria-pressed={g === 'all' ? 'true' : 'false'}>{t}</button>)}</div>
     <div class="tickets">{faq.map((f, i) => <Ticket n={i + 1} q={f.q} a={f.a} g={f.g} id={`t${String(i + 1).padStart(3, '0')}`} />)}</div>
     <div class="slip3"><span class="hand">Still stuck?</span><a class="btn btn-line" href="/contact">Write the shop</a><a class="btn btn-line" href="/card-correction">Report a card correction</a></div>
   </div></section>
-  <section class="sec s-paper"><div class="wrap"><Warranty title="Register your deck" id="faq" /></div></section>
+  <section class="dk-sec dk-paper sub-reg"><div class="wrap"><Warranty title="Register your deck" id="faq" /></div></section>
 </Base>
 <style>
   .faq-hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px clamp(32px, 5vw, 72px); align-items: center; }
@@ -34,7 +35,7 @@ const groups = [['all', 'All'], ['game', 'The game'], ['preorders', 'Pre-orders 
   .lookup { display: flex; align-items: center; gap: 12px; max-width: 520px; margin-top: 28px; border: 1.5px solid var(--ink); border-radius: 2px; padding: 0 14px; background: #FBF7EE; }
   .lookup input { flex: 1; border: 0; background: transparent; min-height: 54px; font: 500 1rem var(--f-mono); color: var(--ink); }
   .lookup input:focus { outline: none; }
-  .tickets { max-width: 900px; }
+  .tickets { max-width: none; }
   .slip3 { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 40px; }
   .slip3 .hand { font-size: 1.75rem; color: var(--ink-2); transform: rotate(-2deg); }
 </style>

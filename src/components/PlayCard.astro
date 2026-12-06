@@ -1,0 +1,20 @@
+---
+// A printed AUTOPHILES card. Faces carry a corner index (top left, and upside down bottom right).
+// back="vt" is the blueprint Vehicle Trivia back, back="gt" the black General Trivia back.
+import { USE_STANDINS, GEN } from '../data/media.js';
+const { idx = '', mark = 'A', title = '', line = '', k = '', img = '', big = '', sub = '', back = '', name = '1908 Ford Model T', tone = '', cls = '', alt = '' } = Astro.props;
+const src = img || (USE_STANDINS && k && GEN[k] ? `/media/gen/${k}.jpg` : '');
+---
+<div class:list={['pc', cls, tone && `pc-${tone}`, back && `pc-back pc-${back}`]} {...(back ? { 'aria-hidden': 'true' } : {})}>
+  {back === 'vt' && <span class="pc-in"><span class="pc-br">AUTOPHILES</span><span class="pc-art"><img src="/media/model-t-lineart.png" alt="" loading="lazy" /></span><span class="pc-nm">{name}</span></span>}
+  {back === 'gt' && <span class="pc-in"><b>AUTOPHILES</b></span>}
+  {!back && <>
+    <span class="pc-ix tl" aria-hidden="true"><b>{idx}</b><i>{mark}</i></span>
+    {src && <span class="pc-ph"><img src={src} alt={alt} loading="lazy" decoding="async" /></span>}
+    {big && <span class="pc-big">{big}</span>}
+    {title && <span class="pc-t">{title}</span>}
+    {sub && <span class="pc-s">{sub}</span>}
+    {line && <span class="pc-l">{line}</span>}
+    <span class="pc-ix br" aria-hidden="true"><b>{idx}</b><i>{mark}</i></span>
+  </>}
+</div>

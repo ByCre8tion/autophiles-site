@@ -1,8 +1,18 @@
 ---
 // [GATE] Built now, not linked anywhere, published only when the tiers are approved.
 import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
 ---
 <Base title="Rarity & Odds | AUTOPHILES™ (gated)">
-  <section class="phero"><div class="wrap"><p class="label red">[GATE] Not published · Rarity tiers pending approval</p><h1 class="h1">What’s in the pack.</h1><p class="lead">Every AUTOPHILES card carries the same three checked questions. Rarity is about the card itself: the finish, the art, and how few exist. Here’s exactly what you can pull and how often.</p></div></section>
-  <section class="sec"><div class="wrap" style="max-width:900px"><table class="table"><thead><tr><th>Tier</th><th>Treatment</th><th>Pull rate</th></tr></thead><tbody><tr><td>[Tier]</td><td>[Treatment]</td><td>[Approved odds]</td></tr></tbody></table><p class="muted" style="margin-top:18px">Packs are sealed and weight-matched at the factory. We never promise what a card is worth.</p></div></section>
+  <section class="dk-sec dk-paper sub-hero"><div class="wrap">
+    <div class="dhead">
+      <div><p class="dl"><b>01</b> [GATE] Not published · Rarity tiers pending approval</p><Title tag="h1" lines={['What’s in', 'the pack.']} /></div>
+      <div class="dhead-r"><p class="lead">Every AUTOPHILES card carries the same three checked questions. Rarity is about the card itself: the finish, the art, and how few exist. Here’s exactly what you can pull and how often.</p></div>
+    </div>
+  </div></section>
+  <section class="dk-sec dk-cream2"><div class="wrap" style="max-width:1080px">
+    <div class="sub-row"><p class="dl"><b>02</b> Pull rates</p><h2>The odds, card by card</h2></div>
+    <div class="sub-table dk-card"><table class="table"><thead><tr><th>Tier</th><th>Treatment</th><th>Pull rate</th></tr></thead><tbody><tr><td>[Tier]</td><td>[Treatment]</td><td>[Approved odds]</td></tr></tbody></table></div>
+    <p class="sub-note">Packs are sealed and weight-matched at the factory. We never promise what a card is worth.</p>
+  </div></section>
 </Base>

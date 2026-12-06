@@ -1,19 +1,34 @@
 ---
 import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
 ---
 <Base title="Put Your Car on a Card | AUTOPHILES™" description="Nominate a vehicle for a future AUTOPHILES deck.">
-  <section class="phero grid-paper"><div class="wrap"><p class="label red">Put Your Car on a Card</p><h1 class="h1">Think your car deserves a card?</h1><p class="lead">We’re picking the trucks, cars and builds for future decks, and we want to hear from the people who actually drive them. Nominate a vehicle, vote on what comes next, or tell us about your own build. No promises, but we read every one.</p></div></section>
-  <section class="sec"><div class="wrap" style="max-width:760px">
-    <form class="form" data-form="nominate" novalidate>
-      <div class="two"><label class="f">Name<input name="name" required autocomplete="name" /></label><label class="f">Email<input name="email" type="email" required autocomplete="email" /></label></div>
-      <div class="two"><label class="f">Year<input name="year" required inputmode="numeric" pattern="[0-9]{4}" placeholder="1979" /></label><label class="f">Make<input name="make" required /></label></div>
-      <label class="f">Model<input name="model" required /></label>
-      <label class="f">Factory stock or your build?<select name="type" required><option value="">Choose one</option><option>Factory stock</option><option>My build</option></select></label>
+  <section class="dk-sec dk-paper sub-hero"><div class="wrap">
+    <div class="dhead">
+      <div><p class="dl"><b>01</b> Put your car on a card</p><Title tag="h1" lines={['Think your car', 'deserves a card?']} /></div>
+      <div class="dhead-r"><p class="lead">We’re picking the trucks, cars and builds for future decks, and we want to hear from the people who actually drive them. No promises, but we read every one.</p></div>
+    </div>
+  </div></section>
+  <section class="dk-sec dk-cream2"><div class="wrap sub-split">
+    <aside class="sub-aside">
+      <p class="dl"><b>02</b> Three ways in</p>
+      <h2 class="sub-h">Open the vehicle file.</h2>
+      <ul class="sub-list">
+        <li><i>01</i><b>Nominate a vehicle</b><span>Factory stock. The car you think every player should know.</span></li>
+        <li><i>02</i><b>Tell us about your build</b><span>Your own truck or car, with a photo if you have one.</span></li>
+        <li><i>03</i><b>Vote on what comes next</b><span>Tell us which make, era or kind of build the next deck should cover.</span></li>
+      </ul>
+    </aside>
+    <form class="form dk-form dk-card" data-form="nominate" novalidate>
+      <div class="fh"><b>Vehicle file</b><small>Form no. AP 2004</small></div>
+      <div class="two"><label class="f">Name<input name="name" required autocomplete="name" /></label><label class="f">Email<input name="email" type="email" required autocomplete="email" placeholder="you@garage.com" /></label></div>
+      <div class="two"><label class="f">Year<input name="year" required inputmode="numeric" pattern="[0-9]{4}" placeholder="1979" /></label><label class="f">Make<input name="make" required placeholder="Chevrolet" /></label></div>
+      <div class="two"><label class="f">Model<input name="model" required placeholder="K10" /></label><label class="f">Factory stock or your build?<select name="type" required><option value="">Choose one</option><option>Factory stock</option><option>My build</option></select></label></div>
       <label class="f">Why it belongs in the game (200 characters)<textarea name="why" maxlength="200" required></textarea></label>
       <label class="f">Photo (optional)<input name="photo" type="file" accept="image/*" /></label>
       <label class="check"><input type="checkbox" name="consent" required /><span>Email me about my nomination and AUTOPHILES news.</span></label>
       <p class="ok" hidden tabindex="-1">Got it. If your ride makes the cut, you’ll hear from us first. (Demo)</p>
-      <button class="btn btn-primary" type="submit" style="justify-self:start">Submit my ride</button>
+      <div class="ff"><small>Demo: nothing is sent</small><button class="btn btn-primary" type="submit">Submit my ride <svg class="ico" style="width:18px;height:18px" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
     </form>
   </div></section>
 </Base>

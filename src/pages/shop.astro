@@ -1,12 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
+import Title from '../components/Title.astro';
 import { products } from '../data/products.js';
 ---
 <Base title="Shop | AUTOPHILES™" description="Pre-order the AUTOPHILES Starter Deck, Squarebody Syndicate Expansion and Booster." nav="shop">
-  <section class="phero"><div class="wrap"><p class="label red">Shop · All pre-order · Est. ship spring 2027</p><h1 class="h1">The parts counter</h1><p class="lead">Every Starter Deck pre-order comes with a free Squarebody Syndicate Expansion ($12.99 value), added automatically to your cart.</p></div></section>
-  <section class="sec"><div class="wrap"><div class="pgrid">{products.filter(p => !p.gate).map(p => <ProductCard p={p} />)}</div>
-    <h2 class="label" style="margin:56px 0 16px">Coming later</h2>
+  <section class="dk-sec dk-paper sub-hero"><div class="wrap">
+    <div class="dhead">
+      <div><p class="dl"><b>01</b> Shop · Ships spring 2027</p><Title tag="h1" lines={['The parts', 'counter.']} /></div>
+      <div class="dhead-r"><p class="lead">Every Starter Deck pre-order comes with a free Squarebody Syndicate Expansion ($12.99 value), added automatically to your cart.</p></div>
+    </div>
+  </div></section>
+  <section class="dk-sec dk-cream2"><div class="wrap">
+    <div class="sub-row"><p class="dl"><b>02</b> On the counter</p><h2>Pre-order now</h2></div>
+    <div class="pgrid">{products.filter(p => !p.gate).map(p => <ProductCard p={p} />)}</div>
+    <div class="sub-row"><p class="dl"><b>03</b> In the back</p><h2>Coming later</h2></div>
     <div class="pgrid">{products.filter(p => p.gate).map(p => <ProductCard p={p} />)}</div>
   </div></section>
 </Base>

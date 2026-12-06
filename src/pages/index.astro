@@ -1,202 +1,132 @@
 ---
-// Home. Nine sections in the redesign plan order. Copy from the Agency Handoff and the Playbook; nothing invented.
+// Home, reworked in the deck language: printed cards, hard shadows, numbered sections, cards that deal, shuffle and stack.
+// Copy from the Agency Handoff and the Playbook; nothing invented.
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
-import Pump from '../components/Pump.astro';
 import Title from '../components/Title.astro';
-import Icon from '../components/Icon.astro';
-import PartsTag from '../components/PartsTag.astro';
-import Blueprint from '../components/Blueprint.astro';
-import Awning from '../components/Awning.astro';
-import Ticket from '../components/Ticket.astro';
 import Warranty from '../components/Warranty.astro';
-import Polaroid from '../components/Polaroid.astro';
-import VtCard from '../components/VtCard.astro';
+import PlayCard from '../components/PlayCard.astro';
 import VehicleFile from '../components/react/VehicleFile.tsx';
-import { homeFaq } from '../data/faq.js';
+import { products } from '../data/products.js';
+const NOTE = { starter: ['Free', 'Squarebody Syndicate Expansion added to every Starter Deck pre-order.'], expansion: ['Free', 'Comes free with every Starter Deck pre-order, or add one on its own.'] };
+const LINEUP = products.map(p => ({
+  id: p.id, name: p.name, price: p.price, buy: p.buy, href: `/products/${p.handle}`, img: p.img ? `/media/gen/${p.img}.jpg` : '', fit: 'cover', alt: p.name,
+  sku: (p.specs.find(x => x[0] === 'SKU')?.[1] || 'TBC').replace(/-/g, ' '),
+  rows: [...(p.inside.length ? p.inside.map(([v, l]) => [l, v]) : p.specs.filter(x => x[0] !== 'SKU')), ...(p.buy ? [['Ships', 'Spring 2027']] : [])],
+  cta: p.buy ? (p.id === 'starter' ? 'Pre-order the deck' : 'Pre-order') : 'Notify me',
+  note: NOTE[p.id] || [p.buy ? 'New' : 'Soon', p.short],
+}));
+const F = LINEUP[0];
 const ARROW = '<svg class="ico" style="width:18px;height:18px" aria-hidden="true"><use href="#i-arrow"/></svg>';
-const modelT = [['Q1 True or false', 'The Ford Model T was built on a moving assembly line from its very first day of production in 1908.'], ['Q2 Multiple choice', 'Which transmission type did the Model T primarily use?'], ['Q3 Direct answer', 'What was the affectionate nickname the American public gave the Model T?']];
-const MARQ = ['Know your cars', 'Prove it', '200 cards', 'Three ways to play', '1908 Model T to 2024 Cybertruck', 'Analog is King'];
+const STATS = [['200', 'Cards in the deck'], ['3', 'Ways to play'], ['1', 'Die'], ['116', 'Years of cars, 1908 to 2024']];
 ---
-<Base over>
-  <!-- 1 Hero -->
-  <section class="hero hero-photo" id="top" data-sweep>
-    <picture class="hero-bg" aria-hidden="true">
-      <source media="(max-width: 767px)" srcset="/media/hero-cards-m.jpg" />
-      <img src="/media/hero-cards.jpg" alt="" width="2400" height="1355" loading="eager" fetchpriority="high" decoding="async" data-hero-img />
-    </picture>
-    <div class="hero-shade" aria-hidden="true"></div>
-    <div class="wrap hero-in">
-      <div class="hero-copy">
-        <p class="label hero-kicker" data-hero><span class="dot"></span>Automotive trivia card game · Pre-orders open</p>
-        <h1 class="display stencil-halo"><span class="mask"><span>Know your cars?</span></span><span class="mask"><span class="red stencil">Prove it.</span></span></h1>
+<Base>
+  <!-- 01 Hero: a hand of cards -->
+  <section class="dk-hero" id="top">
+    <div class="wrap dk-hero-in">
+      <div class="dk-hero-copy">
+        <p class="dl" data-hero><b>01</b> Automotive trivia card game · Pre-orders open</p>
+        <h1 class="dk-display"><span class="mask"><span>Know your</span></span><span class="mask"><span>cars?</span></span><span class="mask"><span class="red">Prove it.</span></span></h1>
         <p class="lead" data-hero>AUTOPHILES is the automotive trivia game for car people and everyone who’s had to listen to them. 200 cards, from a 1908 Model T to a 2024 Cybertruck. Three ways to play. One table full of arguments.</p>
-        <div class="hero-ctas" data-hero>
-          <a class="btn btn-primary" href="/products/general-starter-deck">Pre-order the Starter Deck · $29.99 <Fragment set:html={ARROW} /></a>
-          <a class="btn btn-line" href="#how">See how it plays</a>
+        <div class="dk-ctas" data-hero>
+          <a class="btn btn-primary" href="/products/general-starter-deck">Pre-order · $29.99 <Fragment set:html={ARROW} /></a>
+          <a class="btn btn-line" href="/how-to-play">See how it plays</a>
         </div>
-        <p class="perk" data-hero><b>Free</b><span>Squarebody Syndicate Expansion with every Starter Deck pre-order ($12.99 value)</span></p>
+        <p class="dk-perk" data-hero><b>Free</b>Squarebody Syndicate Expansion with every Starter Deck pre-order. $12.99 value.</p>
       </div>
-      <div class="hero-foot" data-hero>
-        <span>Est. ship spring 2027</span><i></i><span>200 cards</span><i></i><span>Three ways to play</span><i></i><span class="cap-note">Concept photo. Final cards may vary.</span>
+      <div class="dk-hand" aria-hidden="true">
+        <div class="dk-hand-cards" data-hand>
+          <PlayCard back="gt" cls="h1c" />
+          <PlayCard back="vt" cls="h2c" />
+          <PlayCard img="/media/gen/r-bp-1977.jpg" cls="h3c pc-art-full" />
+        </div>
       </div>
     </div>
+    <div class="wrap dk-hero-foot" data-hero>
+      <span>Est. ship spring 2027</span><span>200 cards</span><span>Three ways to play</span><span>No app, no screen</span>
+    </div>
   </section>
-  <Awning items={MARQ} skew />
 
-  <!-- 2 The product -->
-  <section class="sec s-paper" id="box">
-    <div class="wrap counter">
-      <div class="counter-art" data-rise data-tilt3>
-        <Photo cls="scale-in" k="product-workbench" alt="The Starter Deck fuel pump box on a garage workbench, concept art" cap="Concept art. Final packaging may vary." eager />
-        <div class="counter-stamp stamp rstamp"><small>Autophiles</small>Inspected 07</div>
+  <!-- Statement with inline card chips -->
+  <section class="dk-sec dk-state">
+    <div class="wrap">
+      <p class="dk-statement" data-words>
+        200 cards <span class="dk-chip"><img src="/media/gen/car-modelt.jpg" alt="" loading="lazy" /></span> from a 1908 Model T to a 2024 Cybertruck <span class="dk-chip r"><img src="/media/gen/car-supra.jpg" alt="" loading="lazy" /></span> three ways to play, and one table <span class="dk-chip"><img src="/media/gen/r-group-table.jpg" alt="" loading="lazy" /></span> full of arguments.
+      </p>
+    </div>
+  </section>
+
+  <!-- 02 The deck -->
+  <section class="dk-sec dk-paper" id="box">
+    <div class="wrap">
+      <div class="dhead">
+        <div><p class="dl"><b>02</b> The lineup</p><Title lines={['Every deck', 'on the table.']} /></div>
+        <div class="dhead-r"><p class="lead">Start with the General Starter Deck: the full game in one fuel pump box. Then shuffle in expansions and boosters.</p><a class="btn btn-line" href="/shop">See the shop <Fragment set:html={ARROW} /></a></div>
       </div>
-      <div class="counter-copy">
-        <div class="rhead"><p class="label">At the counter</p><Title lines={['The General', 'Starter Deck']} /><p class="lead">The full game in one fuel pump box. 200 cards, one die, three ways to play, and every era of car worth arguing about.</p></div>
-        <div class="counter-row">
-          <PartsTag title="General Starter Deck" rows={[['Part no.', 'AP G3 STR GEN'], ['Qty', '200 cards'], ['Die', '1'], ['Rules sheet', '1'], ['Lot', 'Spring 2027']]} code="AP G3 STR GEN" rot={-2} />
-          <div class="counter-buy">
-            <Pump value="$29.99" label="This sale" />
-            <a class="btn btn-primary" href="/products/general-starter-deck" data-add="starter">Pre-order · $29.99 <Fragment set:html={ARROW} /></a>
-            <div class="gift"><span class="rstamp sm">Free</span><span>Squarebody Syndicate Expansion added with every Starter Deck pre-order. $12.99 value.</span></div>
+      <div class="dk-buy" data-lineup>
+        <div class="dk-buy-art" data-rise><div class="slot film" data-f="ph">{F.img ? <img src={F.img} alt={F.alt} data-fit={F.fit} loading="lazy" decoding="async" /> : <div class="ph">Product image<br/>{F.name}</div>}</div></div>
+        <div class="dk-spec" data-rise>
+          <span class="pc-ix tl" aria-hidden="true"><b>$</b><i data-f="ix">{Math.floor(F.price)}</i></span>
+          <p class="dl">Part no. <span data-f="sku">{F.sku}</span></p>
+          <p class="dk-fname" data-f="name">{F.name}</p>
+          <p class="dk-price" data-f="price">${F.price.toFixed(2)}</p>
+          <dl class="dk-rows" data-f="rows">{F.rows.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+          <a class="btn btn-primary" data-f="cta" href={F.href} data-add="starter"><span data-f="ctat">{F.cta}</span> <Fragment set:html={ARROW} /></a>
+          <p class="dk-gift" data-f="note"><b>{F.note[0]}</b> {F.note[1]}</p>
+        </div>
+      </div>
+      <div class="dk-line" aria-label="Products">
+        {LINEUP.map((p, i) => (
+          <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} class:list={['dk-prod', { gate: !p.buy }]} data-pick={p.id} data-rise>
+            <span class="dk-prod-ph">{p.img ? <img src={p.img} alt="" data-fit={p.fit} loading="lazy" decoding="async" /> : <span class="ph">Product image</span>}<span class="dk-prod-badge">{products[i].badge}</span></span>
+            <span class="dk-prod-b">
+              <span class="dk-prod-ix">{String(i + 1).padStart(2, '0')}</span>
+              <span class="dk-prod-t">{p.name}</span>
+              <span class="dk-prod-f"><b>${p.price.toFixed(2)}</b><span>{i === 0 ? 'Showing' : 'View'}</span></span>
+            </span>
+          </button>
+        ))}
+      </div>
+      <script type="application/json" id="lineup-data" set:html={JSON.stringify(LINEUP)} />
+    </div>
+  </section>
+
+  <!-- 07 Put your car on a card: the vehicle file -->
+  <section class="dk-sec dk-ink file-sec" id="file">
+    <div class="wrap">
+      <div class="dhead">
+        <div><p class="dl"><b>03</b> Put your car on a card</p><Title lines={['Think your car', 'deserves a card?']} /></div>
+        <div class="dhead-r"><p class="lead">We’re picking the trucks, cars and builds for future decks, and we want to hear from the people who actually drive them. Open the file to see who’s in it so far.</p><a class="btn btn-ivory" href="/nominate-your-ride">Nominate your ride <Fragment set:html={ARROW} /></a></div>
+      </div>
+    </div>
+    <div class="dk-file"><VehicleFile client:visible background="#1A1A1A" subtitle="Nominations for future decks" line="Lot 2027 · Vehicle Trivia" /></div>
+  </section>
+
+  <!-- 04 Deal yourself in: the shuffled deck lands as stat cards, next to the register form -->
+  <section class="dk-cut dk-deal" id="list" data-shuffle>
+    <div class="wrap">
+      <div class="dk-cut-head">
+        <p class="dl"><b>04</b> Shuffle and cut</p>
+        <h2 class="dk-h2">Deal yourself in.</h2>
+        <p class="lead dk-deal-lead">Every card is a car, a question set and an argument waiting to happen.</p>
+      </div>
+      <div class="dk-cut-in">
+        <div class="dk-deal-l">
+          <div class="dk-table">
+            <div class="dk-pile" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map(() => <PlayCard back="gt" />)}</div>
+            <div class="dk-stats">
+              {STATS.map(([v, l], i) => (
+                <div class="pc pc-stat" style={`--i:${i}`}>
+                  <span class="pc-ix tl" aria-hidden="true"><b>{v}</b><i>◆</i></span>
+                  <span class="pc-big">{v}</span><span class="pc-s">{l}</span>
+                  <span class="pc-ix br" aria-hidden="true"><b>{v}</b><i>◆</i></span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
+        <div class="dk-cut-copy"><Warranty title="Register your deck" id="home" /></div>
       </div>
     </div>
-  </section>
-
-  <!-- 3 How to play, one blueprint sheet -->
-  <section class="sec s-blue" id="how">
-    <div class="wrap">
-      <div class="rhead"><p class="label">Sheet 1 of 3 · How to play</p><Title lines={['Deal. Roll.', 'Answer out loud.']} /><p class="lead">One player drives and answers. The player next to them rides shotgun and reads. Every card has three questions that get harder as you go. You’re rolling in about 30 seconds.</p></div>
-      <div class="bp-grid">
-        <Blueprint sheet="1 of 3" scale="1:1" drawn="AP" date="2027">
-          <svg viewBox="0 0 360 240" data-draw aria-label="Deal five cards to each player">
-            <rect x="130" y="60" width="100" height="140" rx="6"/><rect x="138" y="52" width="100" height="140" rx="6"/>
-            <path d="M40 220h280" /><path d="M60 200l30-40M300 200l-30-40"/>
-            <path d="M48 150l44-12 6 20-44 12zM262 150l44-12 6 20-44 12z"/>
-            <text x="22" y="30">01 Deal</text><text x="150" y="232">5 cards each</text>
-          </svg>
-          <p class="bp-cap"><b>Deal</b> Shuffle GT and VT together. Five cards each, questions facing you, backs facing out.</p>
-        </Blueprint>
-        <Blueprint sheet="2 of 3" scale="1:1" drawn="AP" date="2027">
-          <svg viewBox="0 0 360 240" data-draw aria-label="Roll the die to pick the lane">
-            <rect x="140" y="80" width="80" height="80" rx="12" transform="rotate(-12 180 120)"/><circle cx="165" cy="105" r="4"/><circle cx="195" cy="135" r="4"/><circle cx="195" cy="105" r="4"/><circle cx="165" cy="135" r="4"/><circle cx="180" cy="120" r="4"/>
-            <path d="M60 200c40-60 80-60 120-80"/><path d="M40 220h280"/>
-            <text x="22" y="30">02 Roll</text><text x="226" y="70">1 Pick</text><text x="226" y="88">2, 4 Trivia</text><text x="226" y="106">3, 5 Vehicle</text><text x="226" y="124">6 Hijack</text>
-          </svg>
-          <p class="bp-cap"><b>Roll</b> In Track Day the die picks the lane. Sunday Drive skips the die: the Driver points at a card back.</p>
-        </Blueprint>
-        <Blueprint sheet="3 of 3" scale="1:1" drawn="AP" date="2027">
-          <svg viewBox="0 0 360 240" data-draw aria-label="Answer three questions that get harder">
-            <rect x="60" y="40" width="110" height="160" rx="6"/><path d="M78 70h74M78 92h74M78 114h50"/><path d="M78 150h74M78 172h40"/>
-            <path d="M200 70h40l16 16M200 120h60l16 16M200 170h80l16 16"/><text x="206" y="60">Q1 T or F · 100</text><text x="206" y="110">Q2 A to D · 250</text><text x="206" y="160">Q3 Direct · 500</text>
-            <text x="22" y="30">03 Answer</text><path d="M40 220h280"/>
-          </svg>
-          <p class="bp-cap"><b>Answer</b> Q1 is easy. Q3 is for the real ones. Stop and bank, or push on and risk the card.</p>
-        </Blueprint>
-      </div>
-      <div class="deal-row" data-deal aria-hidden="true">{[1,2,3,4,5].map(() => <div class="vt-back mini"><div class="in"><div class="br">AUTOPHILES</div><div class="art"><img src="/media/model-t-lineart.png" alt="" loading="lazy" /></div><div class="nm">1908 Ford Model T</div></div></div>)}</div>
-      <div class="strip3 wall" style="margin-top:40px">
-        <Polaroid k="htp-roles" cap="The Passenger reads. The Driver answers." tag="Roles" tilt={-2} />
-        <Polaroid k="htp-die" cap="Track Day: the die picks the lane" tag="Roll" tilt={1.5} pin="tacked" />
-        <Polaroid k="htp-win" cap="Fifth car in the Garage. Game over." tag="Win" tilt={-1} />
-      </div>
-      <p style="margin-top:28px"><a class="btn btn-line" href="/how-to-play">Read the full rules <Fragment set:html={ARROW} /></a></p>
-    </div>
-  </section>
-
-  <!-- 3b Photo band -->
-  <section class="band" aria-label="A full round at the garage table">
-    <img src="/media/gen/round-wide.jpg" data-gen="round-wide" alt="Six friends around a steel garage table mid round, concept photo" loading="lazy" decoding="async" width="2752" height="1536" />
-    <div class="wrap"><span class="cap-hand">Six friends, one deck, no screen.</span><span class="dymo">Concept photo</span></div>
-  </section>
-
-  <!-- 4 Accuracy and defects -->
-  <section class="sec s-paper" id="accuracy">
-    <div class="wrap aik" style="align-items:start">
-      <div>
-        <div class="rhead"><p class="label">Accuracy promise</p><Title lines={['Every fact checked.', 'Every misprint owned.']} /><p class="lead" data-scrub>Car people know when you’re wrong. Every AUTOPHILES card goes through a written audit for accuracy, wording and difficulty before it’s printed. We treat a wrong answer as a defect, not a typo. Think we missed one? Tell us and we’ll check it.</p></div>
-        <ul class="checklist">
-          <li><svg data-draw viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 12.5l3.5 3.5L17 9"/></svg><div><b>Accuracy</b><span>Every answer traced to a source before print.</span></div></li>
-          <li><svg data-draw viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 12.5l3.5 3.5L17 9"/></svg><div><b>Wording</b><span>Read aloud at a table. If it stumbles, it is rewritten.</span></div></li>
-          <li><svg data-draw viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 12.5l3.5 3.5L17 9"/></svg><div><b>Difficulty</b><span>Q1 to Q3 climbs the same way on every card.</span></div></li>
-        </ul>
-        <div class="slip2 hand"><span>Found a mistake?</span><a class="link" href="/card-correction">Report a card correction</a></div>
-      </div>
-      <div class="inspect" data-rise data-tilt3>
-        <Photo cls="scale-in" k="card-front-bench" alt="The 1957 Bel Air trivia card on an oil stained workbench, concept photo" cap="Concept photo" />
-        <div class="stamp rstamp inspect-stamp"><small>Written card audit</small>Inspected 07</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5 Put your car on a card -->
-  <section class="sec s-kraft file-sec" id="file">
-    <div class="wrap">
-      <div class="rhead"><p class="label">Put your car on a card</p><Title lines={['Think your car', 'deserves a card?']} /><p class="lead">We’re picking the trucks, cars and builds for future decks, and we want to hear from the people who actually drive them.</p></div>
-      <div class="file-stage"><VehicleFile client:visible /></div>
-      <p style="margin-top:24px"><a class="btn btn-ink" href="/nominate-your-ride">Nominate your ride <Fragment set:html={ARROW} /></a></p>
-    </div>
-  </section>
-
-  <!-- 6 Squarebody Syndicate band -->
-  <section class="sec split sb-split" style="--cut:58%">
-    <div class="paint" aria-hidden="true"></div><div class="pin" aria-hidden="true"></div>
-    <div class="wrap sb-in2">
-      <div class="sb-top"><p class="label" style="color:#fff">Collab</p><p class="sb-lock">Squarebody Syndicate</p><p class="label" style="color:rgba(255,255,255,.75)">Syndicated since 1973</p></div>
-      <div class="sb-photo" data-rise><Photo cls="scale-in" k="cobrand-tailgate" alt="The Squarebody Syndicate expansion and the Starter Deck on a C10 tailgate, concept photo" cap="Concept photo" /></div>
-      <div class="sb-bot"><p class="sb-lock ink">× AUTOPHILES</p><p class="lead" style="margin:10px 0 0;max-width:40ch">Built for the 1973–87 GM truck faithful. Every Starter Deck pre-order comes with a free Squarebody Syndicate Expansion.</p><p style="margin-top:22px"><a class="btn btn-ink" href="/squarebody">See the collab <Fragment set:html={ARROW} /></a></p></div>
-    </div>
-  </section>
-
-  <!-- 7 FAQ taste -->
-  <section class="sec s-paper" id="faq">
-    <div class="wrap">
-      <div class="rhead"><p class="label">Service desk</p><Title lines={['Before you pre-order']} /></div>
-      <div class="tickets">{homeFaq.map((f, i) => <Ticket n={i + 1} q={f.q} a={f.a} g="home" />)}
-        <a class="ticket all" href="/faq"><span class="stub">Ticket<b>All</b></span><span class="q">Every question, answered by the people who wrote the rules</span><span class="pl" aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8 Email and SMS -->
-  <section class="sec s-kraft" id="list">
-    <div class="wrap"><Warranty title="Register your deck" id="home" /></div>
   </section>
 </Base>
-
-<style>
-  .counter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px clamp(32px, 5vw, 72px); align-items: center; }
-  .counter-art { position: relative; }
-  .counter-art :global(.slot) { aspect-ratio: 4 / 5; }
-  .counter-stamp { position: absolute; right: -8px; bottom: 28px; }
-  .counter-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 8px; }
-  .counter-buy { display: grid; gap: 18px; justify-items: start; }
-  .gift { display: flex; align-items: center; gap: 12px; font-size: .9rem; color: var(--ink-2); max-width: 36ch; }
-  .bp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-  .bp-cap { margin: 14px 0 0; font-size: .9375rem; color: rgba(255,255,255,.85); max-width: 34ch; }
-  .bp-cap b { display: block; font: 700 1.1rem/1.1 var(--f-head); text-transform: uppercase; color: #fff; margin-bottom: 4px; }
-  .deal-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 28px; max-width: 760px; }
-  .deal-row :global(.vt-back.mini) { aspect-ratio: 2.5 / 3.5; transform: rotate(calc(var(--i, 0) * 1deg)); }
-  .checklist { margin-top: 10px; }
-  .slip2 { margin-top: 28px; display: flex; gap: 12px; align-items: baseline; font-size: 1.5rem; color: var(--ink-2); transform: rotate(-1.5deg); }
-  .inspect { position: relative; max-width: 360px; justify-self: center; width: 100%; }
-  .inspect-stamp { position: absolute; left: -16px; bottom: 12%; font-size: 2rem; padding: 12px 18px; }
-  :global(.flats.one) { display: block; }
-  .sb-split { padding: 0; overflow: hidden; }
-  .sb-in2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "top photo" "bot photo"; gap: 24px clamp(32px, 5vw, 72px); padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 96px); align-items: end; }
-  .sb-top { grid-area: top; } .sb-bot { grid-area: bot; } .sb-photo { grid-area: photo; }
-  .sb-photo :global(.slot) { aspect-ratio: 16 / 10; transform: rotate(1.5deg); }
-  .strip3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 900px; }
-  .inspect :global(.slot) { aspect-ratio: 4 / 5; }
-  .sb-lock { margin: 6px 0; font: 700 clamp(2.5rem, 1rem + 5.4vw, 5.75rem)/.9 var(--f-head); text-transform: uppercase; color: #fff; }
-  .sb-lock.ink { color: var(--ink); }
-  .sb-bot { padding-top: 24px; }
-  .tickets { max-width: 880px; }
-  .ticket.all { display: grid; grid-template-columns: 84px 1fr auto; align-items: center; gap: 16px; padding-right: 18px; min-height: 72px; text-decoration: none; margin-top: 12px; }
-  .ticket.all .pl { font-family: var(--f-mono); }
-  @media (max-width: 1023px) { .counter, .counter-row { grid-template-columns: 1fr; } .bp-grid { grid-template-columns: 1fr; } .sb-in2 { grid-template-columns: 1fr; grid-template-areas: "top" "photo" "bot"; } }
-  @media (max-width: 640px) { .strip3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .strip3 :global(figcaption) { display: none; } .strip3 :global(.polaroid) { padding-bottom: 6%; } }
-  @media (max-width: 640px) { .deal-row { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .ticket.all { grid-template-columns: 64px 1fr auto; } .inspect-stamp { left: 0; font-size: 1.4rem; } }
-</style>

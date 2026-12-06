@@ -1,16 +1,32 @@
 ---
 import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
 ---
 <Base title="Card Correction | AUTOPHILES™" description="Found a wrong answer? Tell us.">
-  <section class="phero grid-paper"><div class="wrap"><p class="label red">Card Correction</p><h1 class="h1">Found a wrong answer?</h1><p class="lead">Good. We want to know. Give us the card and what you think is wrong, with a source if you’ve got one. A real person checks every report.</p></div></section>
-  <section class="sec"><div class="wrap" style="max-width:760px">
-    <form class="form" data-form="correction" novalidate>
-      <div class="two"><label class="f">Name<input name="name" required autocomplete="name" /></label><label class="f">Email<input name="email" type="email" required autocomplete="email" /></label></div>
-      <div class="two"><label class="f">Card ID (printed on the card) or vehicle name<input name="card" required placeholder="DB-0011" autocapitalize="characters" autocorrect="off" /></label><label class="f">Question<select name="q" required><option value="">Choose one</option><option>Q1</option><option>Q2</option><option>Q3</option></select></label></div>
+  <section class="dk-sec dk-paper sub-hero"><div class="wrap">
+    <div class="dhead">
+      <div><p class="dl"><b>01</b> Card correction</p><Title tag="h1" lines={['Found a wrong', 'answer?']} /></div>
+      <div class="dhead-r"><p class="lead">Good. We want to know. Give us the card and what you think is wrong, with a source if you’ve got one. A real person checks every report.</p></div>
+    </div>
+  </div></section>
+  <section class="dk-sec dk-cream2"><div class="wrap sub-split">
+    <aside class="sub-aside">
+      <p class="dl"><b>02</b> What helps</p>
+      <h2 class="sub-h">Bring the card. Bring a source.</h2>
+      <ul class="sub-list">
+        <li><i>01</i><b>The card ID</b><span>It’s printed on the card, like DB-0011. The vehicle name works too.</span></li>
+        <li><i>02</i><b>The question</b><span>Q1, Q2 or Q3, and what you think the answer should be.</span></li>
+        <li><i>03</i><b>A source</b><span>A link to a brochure, a spec sheet or a build record helps us check it faster.</span></li>
+      </ul>
+    </aside>
+    <form class="form dk-form dk-card" data-form="correction" novalidate>
+      <div class="fh"><b>Correction slip</b><small>Form no. AP 2003</small></div>
+      <div class="two"><label class="f">Name<input name="name" required autocomplete="name" /></label><label class="f">Email<input name="email" type="email" required autocomplete="email" placeholder="you@garage.com" /></label></div>
+      <div class="two"><label class="f">Card ID or vehicle name<input name="card" required placeholder="DB-0011" autocapitalize="characters" autocorrect="off" /></label><label class="f">Question<select name="q" required><option value="">Choose one</option><option>Q1</option><option>Q2</option><option>Q3</option></select></label></div>
       <label class="f">What’s wrong<textarea name="what" required></textarea></label>
       <label class="f">Source link<input name="src" type="url" placeholder="https://" /></label>
       <p class="ok" hidden tabindex="-1">Thanks for keeping us honest. We’ll follow up once we’ve checked it. (Demo)</p>
-      <button class="btn btn-primary" type="submit" style="justify-self:start">Submit correction</button>
+      <div class="ff"><small>Demo: nothing is sent</small><button class="btn btn-primary" type="submit">Submit correction <svg class="ico" style="width:18px;height:18px" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
     </form>
   </div></section>
 </Base>

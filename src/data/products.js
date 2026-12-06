@@ -4,7 +4,7 @@ export const products = [
   {
     id: 'starter', handle: 'general-starter-deck', name: 'General Starter Deck', title: 'AUTOPHILES General Starter Deck', price: 29.99, accent: 'starter',
     badge: 'Pre-order', short: 'The full game in one fuel pump box. 200 cards, one die, three ways to play, and every era of car worth arguing about.',
-    shots: [['product-workbench', 'On the bench'], ['product-stack', 'With the expansion'], ['product-sun', 'Open box'], ['cards-worn', 'The cards']],
+    img: 'r-pk-starter', shots: [['r-pk-starter', 'The fuel pump box'], ['r-pk-starter-front', 'Front'], ['r-pk-starter-cards', 'With the cards'], ['r-box-open', 'Open box'], ['r-flatlay', 'The cards']],
     long: [
       'AUTOPHILES is the trivia game for people who can name a car by its taillights, and for everyone at the table who can’t yet.',
       'The General Starter Deck mixes two decks in one. General Trivia covers the whole car world: history, motorsport, shop talk and culture. Vehicle Trivia puts one exact car on the back of every card and asks you about it: platform, engine, nickname, the stuff that separates a Fox Body from a fox in the henhouse. The lineup runs from prewar to modern EVs, and from American muscle and trucks to Euro luxury and JDM legends.',
@@ -19,7 +19,7 @@ export const products = [
   {
     id: 'expansion', handle: 'squarebody-syndicate-expansion', name: 'Squarebody Syndicate Expansion', title: 'Squarebody Syndicate Expansion', price: 12.99, accent: 'sb',
     badge: 'Free with Starter Deck', short: '52 new cards. One deep subject. Shuffle it in.',
-    shots: [['product-stack', 'Box'], ['car-squarebody', 'The trucks'], ['pol-squarebody', 'Snapshot']],
+    img: 'r-pk-expansion', shots: [['r-pk-expansion', 'Box'], ['r-pk-duo', 'With the Starter Deck'], ['r-pk-exp-card', 'A Vehicle Trivia card'], ['r-sb-box', 'Box, open']],
     long: ['Expansions go all in on one corner of car culture: 25 Vehicle Trivia cards and 25 General Trivia cards in a factory parts box. Built to shuffle into any Starter Deck.', 'Free with every Starter Deck pre-order, or add one on its own.'],
     bullets: ['25 Vehicle Trivia cards (Squarebody trucks)', '25 General Trivia cards', '1 QR card and 1 decal card', 'Paper banded, in a factory parts style box'],
     inside: [['52', 'Cards'], ['25', 'Vehicle Trivia'], ['25', 'General Trivia'], ['2', 'QR and decal cards']],
@@ -29,7 +29,7 @@ export const products = [
   {
     id: 'booster', handle: 'squarebody-syndicate-booster', name: 'Squarebody Syndicate Booster', title: 'Squarebody Syndicate Booster Pack', price: 4.99, accent: 'sb',
     badge: 'Pre-order', short: 'Ten cards built for the 1973–87 GM truck faithful.',
-    shots: [['booster-blister', 'Booster pack'], ['cards-worn', 'The cards']],
+    img: 'r-pk-sbpack', shots: [['r-pk-sbpack', 'Booster pack'], ['r-pk-sbpack-front', 'Front'], ['r-pk-fan', 'Squarebody cards'], ['r-pk-card1974', 'A Squarebody card']],
     long: ['AUTOPHILES teamed up with Squarebody Syndicate to put the Rounded Line era on the table. This booster shuffles straight into your Starter Deck with four Squarebody trucks to win in Vehicle Trivia, four General Trivia cards, plus a QR card and a decal card.', 'Think you know the difference between a Scottsdale and a Silverado? Or what GMC called the bed Chevy called Fleetside? Prove it.'],
     bullets: ['4 Vehicle Trivia cards (1973–87 GM trucks) [PLACEHOLDER: final 4 trucks]', '4 General Trivia cards', '1 QR card and 1 decal card', 'Sealed in a parts counter wrap'],
     inside: [['10', 'Cards'], ['4', 'Vehicle Trivia'], ['4', 'General Trivia'], ['2', 'QR and decal cards']],
@@ -39,7 +39,7 @@ export const products = [
   {
     id: 'booster2', handle: 'supra-mk4-booster', name: 'Booster #2', title: 'Booster #2 (draft: Supra MK4 Booster Pack)', price: 4.99, accent: 'supra', gate: true,
     badge: 'Notify me', short: 'One legend, ten cards. Subject and contents still being locked.',
-    shots: [['cards-worn', 'Still in the shop']],
+    img: 'r-pk-pack', shots: [['r-pk-pack', 'Booster pack'], ['r-pk-pack-front', 'Front']],
     long: ['This pack is being built and checked. Drop your email and you’ll be first to know when it’s ready.'],
     bullets: ['10 cards: 4 VT, 4 GT, 1 QR card, 1 decal card', 'Comes in a parts counter wrap'], inside: [], specs: [['Status', 'Still in the shop']],
     buy: false,
@@ -47,7 +47,7 @@ export const products = [
   {
     id: 'box', handle: 'squarebody-syndicate-booster-box', name: 'Booster Display Box (24)', title: 'Squarebody Syndicate Booster Display Box (24 packs)', price: 119.76, accent: 'sb', gate: true,
     badge: 'Notify me', short: 'Twenty four sealed packs. Open them on camera.',
-    shots: [['booster-blister', 'Booster pack']],
+    img: 'r-pk-display', shots: [['r-pk-display', 'Booster display box'], ['r-pk-fan', 'Squarebody cards']],
     long: ['The whole drop in one box: 24 sealed Squarebody Syndicate Booster packs, each with 10 cards. Goes live once production is confirmed.'],
     bullets: ['24 sealed Squarebody Syndicate Booster packs'], inside: [], specs: [['Status', 'Notify me']],
     gm: true, buy: false,

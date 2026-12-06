@@ -1,0 +1,203 @@
+/* AUTOPHILES refine pass (Dec 6, 2026).
+   Loads last. Goal: premium through restraint. Fewer props, wider and balanced layouts,
+   quieter shadows, one clean paper surface, no seams. Colors and faces unchanged. */
+
+:root {
+  --max: 1360px;
+  --gutter: clamp(20px, 4.4vw, 64px);
+  --sec: clamp(88px, 10vw, 152px);
+  --sh-obj: 0 1px 2px rgba(26,26,26,.08), 0 18px 40px -28px rgba(26,26,26,.45);
+  --sh-photo: 0 1px 2px rgba(26,26,26,.1), 0 30px 60px -40px rgba(26,26,26,.55);
+  --hair: rgba(26,26,26,.14);
+}
+
+/* ---------- Type ---------- */
+body { font-size: 17px; line-height: 1.6; }
+.display, .h1, .h2 { letter-spacing: -.012em; }
+.h2 { font-size: clamp(2.25rem, 1rem + 4.2vw, 5rem); line-height: .92; }
+.lead { color: var(--ink-2); line-height: 1.6; text-wrap: pretty; }
+p { text-wrap: pretty; }
+.label { font: 500 .75rem/1.3 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.rhead .label::before { width: 28px; height: 1px; }
+/* No embossed or glowing headline shadows: ink sits on the paper. */
+.s-paper .display, .s-paper .h1, .s-paper .h2, .s-kraft .display, .s-kraft .h1, .s-kraft .h2,
+.s-stencil .display, .s-stencil .h1, .s-stencil .h2 { text-shadow: none; }
+
+/* ---------- Surfaces: one paper, no seams ---------- */
+.s-paper, .s-kraft { box-shadow: none; background-image: var(--fiber); background-size: 520px; }
+.s-kraft { background-color: #ECE4D4; }
+.s-paper::after, .s-kraft::after { opacity: .28; }
+.sec + .sec { border-top: 0; }
+.sec.s-paper + .sec.s-kraft, .sec.s-kraft + .sec.s-paper { border-top: 1px solid var(--hair); }
+.s-stencil { box-shadow: none; }
+/* Blueprint: quieter grid, deeper blue, no vignette */
+.s-blue { --bp-grid: rgba(255,255,255,.06); --bp-grid-2: rgba(255,255,255,.11); background-color: #2A5582; box-shadow: none; }
+.s-blue::before { opacity: .08; }
+
+/* ---------- Section heads: balanced two columns on desktop ---------- */
+@media (min-width: 1024px) {
+  .wrap > .rhead:not([style*="center"]):has(> .lead) { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); column-gap: clamp(40px, 6vw, 112px); align-items: end; }
+  .wrap > .rhead:not([style*="center"]):has(> .lead) > .label { grid-column: 1 / -1; }
+  .wrap > .rhead:not([style*="center"]):has(> .lead) > .h2, .wrap > .rhead:not([style*="center"]):has(> .lead) > .h1, .wrap > .rhead:not([style*="center"]):has(> .lead) > h2, .wrap > .rhead:not([style*="center"]):has(> .lead) > h1 { grid-column: 1; }
+  .wrap > .rhead:not([style*="center"]):has(> .lead) > .lead { grid-column: 2; margin: 0; padding-bottom: .4em; max-width: 46ch; }
+}
+.rhead { margin-bottom: clamp(40px, 5.5vw, 80px); }
+
+/* ---------- Buttons: flat, crisp ---------- */
+.btn, .btn-primary { box-shadow: none; letter-spacing: .08em; min-height: 52px; padding: 0 26px; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: none; box-shadow: none; }
+  .btn:hover svg { transform: translateX(3px); }
+}
+.btn:active { transform: translateY(1px); box-shadow: none; }
+
+/* ---------- Header ---------- */
+.hdr.over.solid { box-shadow: 0 1px 0 var(--hair); }
+.nav a { font-size: .875rem; letter-spacing: .09em; padding: 10px 16px; }
+
+/* ---------- Hero ---------- */
+.hero-kicker { border: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0; font: 500 .75rem/1.3 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #D9D1C0; }
+.hero-kicker .dot { box-shadow: none; width: 6px; height: 6px; }
+.hero-photo .display { font-size: clamp(2.5rem, 10.4vw, 7.5rem); line-height: .86; text-shadow: none; }
+.hero-photo .display .stencil { -webkit-mask-image: none; mask-image: none; filter: none; }
+.hero-photo .display .red, .hero-photo .display .red .stencil { color: #D33A2F; }
+.stencil-halo { text-shadow: none; }
+.hero-shade { background: linear-gradient(90deg, rgba(14,14,14,.92) 0%, rgba(14,14,14,.72) 30%, rgba(14,14,14,.2) 58%, rgba(14,14,14,0) 78%), linear-gradient(180deg, rgba(14,14,14,.55) 0%, rgba(14,14,14,0) 24%, rgba(14,14,14,0) 62%, rgba(14,14,14,.85) 100%); }
+.hero-photo .perk b { background: transparent; border: 1px solid #D33A2F; color: #F2EBDD; }
+.hero-foot { letter-spacing: .12em; text-transform: uppercase; font-size: .6875rem; }
+.hero-foot .cap-note { letter-spacing: .02em; }
+
+/* ---------- Marquee: a quiet ink rule, not a candy stripe ---------- */
+.awning, .awning.blue { border: 0; border-image: none; background: var(--ink); border-top: 1px solid rgba(242,235,221,.08); }
+.awning span { font: 600 clamp(1rem, .9rem + .5vw, 1.25rem)/1 var(--f-head); letter-spacing: .12em; padding: 20px 0; color: #E9E1D1; }
+.awning em { color: #D33A2F; font-size: .5rem; }
+
+/* ---------- Photos ---------- */
+.slot { border-radius: 2px; }
+.slot::before { box-shadow: inset 0 0 0 1px rgba(26,26,26,.1); }
+.slot .cap { background: rgba(26,26,26,.72); color: #EDE6D8; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); letter-spacing: .06em; }
+.polaroid { box-shadow: var(--sh-obj); border-color: rgba(26,26,26,.06); }
+.polaroid .ph { box-shadow: inset 0 0 0 1px rgba(26,26,26,.12); }
+.band::before { background: linear-gradient(180deg, rgba(14,14,14,.2), rgba(14,14,14,0) 45%, rgba(14,14,14,.7)); }
+
+/* ---------- Stamps: used once, and lighter ---------- */
+.rstamp { opacity: .82; }
+
+/* ---------- Parts tag becomes a clean spec card ---------- */
+.ptag { clip-path: none; transform: none; border: 0; border-top: 2px solid var(--ink); border-radius: 0; background: transparent; padding: 18px 0 0; max-width: none; box-shadow: none; }
+.ptag::before, .ptag .string, .ptag .barcode, .ptag .barcode + small { display: none; }
+.ptag .title { font: 600 1rem/1.2 var(--f-head); letter-spacing: .1em; margin: 0 0 6px; }
+.ptag dt { font-size: .6875rem; letter-spacing: .12em; border-color: var(--hair); line-height: 2.7; }
+.ptag dd { font: 500 .9375rem/2.7 var(--f-body); border-color: var(--hair); }
+@media (hover: hover) and (pointer: fine) { .ptag:hover { transform: none; } }
+
+/* ---------- Pump meter: refined instrument ---------- */
+.pump { border: 1px solid var(--ink); background: #F7F2E7; box-shadow: none; padding: 12px 14px 10px; }
+.pump .lb { font: 500 .625rem/1 var(--f-mono); letter-spacing: .2em; color: var(--ink-3); }
+.pump .sub { color: var(--ink-3); }
+
+/* ---------- Flip numbers: numerals on paper, no black tiles ---------- */
+.flipnum { gap: 0; }
+.flipnum .d, .flipnum.red .d, .flipnum.lt .d { background: transparent; color: inherit; box-shadow: none; width: .56em; border-radius: 0; }
+.flipnum .d::after { display: none; }
+
+/* ---------- Blueprint plates: drawing, not costume ---------- */
+.bp { border: 1px solid rgba(255,255,255,.22); background-color: #2A5582; background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 24px 24px; box-shadow: none; border-radius: 2px; }
+.bp::before, .bp::after { display: none; }
+.bp-tb { display: none; }
+.bp .bp-cap { max-width: 40ch !important; }
+.bp svg text { fill: rgba(255,255,255,.8); }
+.bp-cap { color: rgba(255,255,255,.78); line-height: 1.55; }
+
+/* ---------- Service tickets become a clean ruled list ---------- */
+.ticket, .ticket[open] { background: none; border: 0; border-top: 1px solid var(--hair); border-radius: 0; box-shadow: none; transform: none; }
+.ticket:last-of-type { border-bottom: 1px solid var(--hair); }
+.ticket + .ticket { margin-top: 0; }
+.ticket summary { grid-template-columns: 64px 1fr auto; min-height: 84px; padding: 0; gap: 20px; }
+.ticket .stub { border: 0; background: none; place-items: start; align-self: center; padding: 0; font: 500 .75rem/1 var(--f-mono); letter-spacing: .12em; color: var(--ink-3); text-align: left; }
+.ticket .stub b { display: inline; font: 500 .75rem/1 var(--f-mono); color: var(--ink-3); margin: 0 0 0 0; }
+.ticket .stub { font-size: 0; }
+.ticket .stub b { font-size: .75rem; }
+.ticket .q { font: 500 clamp(1.125rem, 1rem + .5vw, 1.5rem)/1.25 var(--f-head); letter-spacing: .01em; padding: 22px 0; }
+.ticket .pl { width: 36px; height: 36px; border: 1px solid var(--hair); font-size: 1rem; transition: transform .45s var(--ease), background-color .25s, border-color .25s, color .25s; }
+.ticket[open] .pl { background: var(--ink); border-color: var(--ink); }
+.ticket .a p { padding: 0 56px 28px 84px; color: var(--ink-2); font-size: 1.0625rem; max-width: 72ch; }
+.ticket .a p::before, .ticket .a p::after { display: none; }
+.ticket:focus-within { outline: none; }
+.ticket summary:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) { .ticket summary:hover .pl { border-color: var(--ink); } .ticket summary:hover .q { color: var(--ink); } }
+@media (max-width: 640px) { .ticket summary { grid-template-columns: 44px 1fr auto; gap: 12px; } .ticket .a p { padding: 0 0 24px 56px; } }
+.tickets { max-width: none; }
+.ticket.all { background: none; border: 0; border-bottom: 1px solid var(--hair); border-radius: 0; box-shadow: none; margin-top: 0; min-height: 84px; grid-template-columns: 64px 1fr auto; gap: 20px; padding: 0; }
+.ticket.all .stub { font-size: 0; }
+.ticket.all .q { color: var(--ink-3); }
+@media (hover: hover) and (pointer: fine) { .ticket.all:hover .q { color: var(--ink); } }
+
+/* Folder tabs become underline tabs */
+.ftabs { gap: 28px; border-bottom: 1px solid var(--hair); margin-bottom: 8px; }
+.ftabs button { border: 0; background: none; border-radius: 0; padding: 14px 0 13px; font: 500 .8125rem/1 var(--f-mono); letter-spacing: .12em; color: var(--ink-3); margin-bottom: -1px; border-bottom: 2px solid transparent; }
+.ftabs button[aria-pressed="true"] { background: none; transform: none; color: var(--ink); border-bottom-color: var(--ink); padding-bottom: 13px; }
+
+/* ---------- Registration form: wide two column card ---------- */
+.warranty { max-width: none; border: 1px solid var(--hair); border-radius: 2px; background: #F7F2E7; box-shadow: none; padding: clamp(28px, 4.5vw, 64px); }
+.warranty::before { display: none; }
+.warranty .box { display: none; }
+.warranty .wh .h2 { font-size: clamp(2.25rem, 1rem + 3.4vw, 4.25rem); }
+.warranty .ln { grid-template-columns: 1fr; gap: 6px; }
+.warranty .ln label { padding: 0; letter-spacing: .14em; }
+.warranty .ln input { font: 400 1.125rem/1.3 var(--f-body); border-bottom: 1px solid rgba(26,26,26,.4); padding: 10px 0 12px; }
+.warranty .ln input::placeholder { color: #A39E93; }
+.warranty .wf { border-top: 1px solid var(--hair); }
+.warranty .ok { font: 500 1rem/1.5 var(--f-body); }
+@media (min-width: 1024px) {
+  .warranty { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(48px, 7vw, 120px); align-items: start; }
+  .warranty .wh { grid-column: 1; grid-row: 1 / span 4; margin: 0; }
+  .warranty .lines, .warranty .consent, .warranty .wf, .warranty .ok { grid-column: 2; }
+  .warranty .lines { gap: 26px; }
+  .warranty .consent { margin-top: 22px; }
+  .warranty .wf { margin-top: 28px; }
+}
+
+/* ---------- Checklist ---------- */
+.checklist { gap: 0; border-top: 1px solid var(--hair); margin-top: 32px; }
+.checklist li { padding: 18px 0; border-bottom: 1px solid var(--hair); grid-template-columns: 24px 1fr; gap: 16px; }
+.checklist li svg { width: 22px; height: 22px; stroke-width: 1.5; margin-top: 1px; }
+.checklist b { font: 600 1rem/1.2 var(--f-head); letter-spacing: .08em; margin-bottom: 4px; }
+
+/* ---------- Mode cards ---------- */
+.mode { border-width: 1px; }
+
+/* ---------- Footer ---------- */
+.ftr { background: #1C1C1C; padding-top: clamp(72px, 8vw, 112px); }
+.ftr h3 { letter-spacing: .14em; text-transform: uppercase; font-size: .6875rem; }
+.ftr ul { gap: 12px; }
+.ftr a { color: #E9E1D1; transition: color .2s; }
+@media (hover: hover) and (pointer: fine) { .ftr a:hover { color: #fff; } }
+.ftr .king, .ftr .cut-mark { letter-spacing: -.015em; }
+
+/* ---------- Vehicle file island sits on the page, not in a black box ---------- */
+.file-sec.s-stencil { background: #2B2B2B; color: var(--ivory); }
+.file-sec.s-stencil .h2 { color: var(--ivory); }
+.file-stage { border-radius: 0; margin-top: 0; }
+
+/* Photo strip on the blueprint: three even frames across the full width */
+.strip3.wall { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
+.s-blue .bp { background-color: rgba(255,255,255,.03); background-image: none; }
+
+/* Stencil bridges read as a rendering glitch at this size: solid ink instead */
+.stencil { -webkit-mask-image: none; mask-image: none; filter: none; }
+/* Reduced motion rests the receipt in its printed state */
+@media (prefers-reduced-motion: reduce) { .print-in > * { opacity: 1; transform: none; } }
+
+/* Product page: the free expansion as a quiet note, not a coupon */
+.free { border: 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); border-radius: 0; padding: 18px 0; grid-template-columns: 28px minmax(0, 1fr); }
+.free .ic { width: 28px; height: 28px; font-size: 1rem; background: transparent; color: var(--red); border: 1px solid var(--red); }
+.free b { font-size: 1rem; letter-spacing: .06em; }
+.bullets li::before { background: var(--ink) !important; width: 5px !important; height: 5px !important; border-radius: 50% !important; }
+
+@media (min-width: 768px) { .hero-photo .display { font-size: clamp(3.25rem, 7vw, 7.5rem); } }
+@media (max-width: 640px) {
+  .hero-kicker { letter-spacing: .08em; font-size: .6875rem; }
+  .ticket.all { grid-template-columns: 44px 1fr auto; gap: 12px; }
+  .slip2 { flex-wrap: wrap; gap: 4px 10px; }
+}

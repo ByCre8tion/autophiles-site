@@ -5,13 +5,13 @@ import Icon from '../components/Icon.astro';
 import Polaroid from '../components/Polaroid.astro';
 ---
 <Base title="Cart | AUTOPHILES™" mbar={false}>
-  <section class="sec s-kraft" style="padding-top:48px"><div class="wrap">
+  <section class="dk-sec dk-cream2" style="border-top:0"><div class="wrap">
     <div class="invoice">
       <header class="inv-head">
         <div><p class="label">Autophiles parts counter</p><h1 class="h1" style="margin-top:6px">Invoice</h1></div>
         <div class="inv-meta"><span class="rstamp sm ink" data-today>Dec 2027</span><span class="label">Order no. <b data-orderno>AP 0000</b></span></div>
       </header>
-      <div id="cart-empty" hidden class="inv-empty"><div><p class="hand">Nothing on the ticket yet.</p><a class="btn btn-primary" href="/products/general-starter-deck">Pre-order the Starter Deck</a></div><Polaroid k="deck-hero" cap="The General Starter Deck, $29.99" tag="Start here" tilt={3} pin="tacked" /></div>
+      <div id="cart-empty" hidden class="inv-empty"><div><p class="hand">Nothing on the ticket yet.</p><a class="btn btn-primary" href="/products/general-starter-deck">Pre-order the Starter Deck</a></div><Polaroid k="r-overhead" cap="The General Starter Deck, $29.99" tag="Start here" tilt={3} pin="tacked" /></div>
       <div class="cart-grid inv-grid" id="cart-full" hidden>
         <ul class="lines print-in" id="cart-lines"></ul>
         <aside class="summary stub2" aria-label="Order summary">
@@ -33,7 +33,7 @@ import Polaroid from '../components/Polaroid.astro';
   const o = document.querySelector('[data-orderno]'); if (o) { let n = localStorage.getItem('ap_orderno'); if (!n) { n = 'AP ' + String(1000 + Math.floor(Math.random() * 8999)); localStorage.setItem('ap_orderno', n); } o.textContent = n; }
 </script>
 <style>
-  .invoice { position: relative; max-width: 1040px; margin: 0 auto; background: #FBF8F0 var(--fiber); background-size: 420px; border: 1px solid rgba(26,26,26,.4); padding: clamp(22px, 4vw, 48px); box-shadow: 0 1px 0 rgba(26,26,26,.3), 0 20px 40px -30px rgba(26,26,26,.7); }
+  .invoice { position: relative; max-width: 1040px; margin: 0 auto; background: #FBF8F0 var(--fiber); background-size: 420px; border: 1px solid rgba(26,26,26,.4); padding: clamp(22px, 4vw, 48px); box-shadow: 6px 6px 0 var(--ink); border: 1.5px solid var(--ink); border-radius: 14px; overflow: hidden; }
   .invoice::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: repeating-linear-gradient(90deg, var(--red) 0 28px, transparent 28px 40px); opacity: .85; }
   .inv-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; padding-bottom: 20px; border-bottom: 2px solid var(--ink); margin-bottom: 8px; }
   .inv-meta { display: grid; gap: 10px; justify-items: end; }

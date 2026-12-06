@@ -1,17 +1,34 @@
 ---
 import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
 ---
 <Base title="Shops & Garages | AUTOPHILES™" description="Wholesale interest for shops, parts stores and game stores.">
-  <section class="phero"><div class="wrap"><p class="label red">Shops & Garages</p><h1 class="h1">Put AUTOPHILES on your counter.</h1><p class="lead">Auto shops, parts stores, private garages and game stores: if your customers argue about cars while they wait, we should talk. Wholesale opens after launch. Get on the early list.</p></div></section>
-  <section class="sec"><div class="wrap" style="max-width:760px">
-    <form class="form" data-form="shops" novalidate>
+  <section class="dk-sec dk-paper sub-hero"><div class="wrap">
+    <div class="dhead">
+      <div><p class="dl"><b>01</b> Shops & garages</p><Title tag="h1" lines={['Put AUTOPHILES', 'on your counter.']} /></div>
+      <div class="dhead-r"><p class="lead">If your customers argue about cars while they wait, we should talk. Wholesale opens after launch. Get on the early list.</p></div>
+    </div>
+  </div></section>
+  <section class="dk-sec dk-cream2"><div class="wrap sub-split">
+    <aside class="sub-aside">
+      <p class="dl"><b>02</b> Who it’s for</p>
+      <h2 class="sub-h">Anywhere people wait around cars.</h2>
+      <ul class="sub-list">
+        <li><i>01</i><b>Auto shops</b><span>Something for the waiting room that isn’t a phone.</span></li>
+        <li><i>02</i><b>Parts stores</b><span>A car game to sell at the counter.</span></li>
+        <li><i>03</i><b>Private garages</b><span>Clubs, collections and car barns.</span></li>
+        <li><i>04</i><b>Game stores</b><span>A trivia game for the car people who walk in.</span></li>
+      </ul>
+    </aside>
+    <form class="form dk-form dk-card" data-form="shops" novalidate>
+      <div class="fh"><b>Wholesale interest</b><small>Form no. AP 2002</small></div>
       <div class="two"><label class="f">Business name<input name="biz" required autocomplete="organization" /></label><label class="f">Contact name<input name="name" required autocomplete="name" /></label></div>
-      <div class="two"><label class="f">Email<input name="email" type="email" required autocomplete="email" /></label><label class="f">Phone<input name="phone" type="tel" autocomplete="tel" /></label></div>
+      <div class="two"><label class="f">Email<input name="email" type="email" required autocomplete="email" placeholder="you@garage.com" /></label><label class="f">Phone<input name="phone" type="tel" autocomplete="tel" placeholder="(555) 555 0199" /></label></div>
       <div class="two"><label class="f">City/State<input name="city" required /></label><label class="f">Business type<select name="type" required><option value="">Choose one</option><option>Auto shop</option><option>Parts store</option><option>Garage</option><option>Game store</option><option>Other</option></select></label></div>
       <label class="f">Estimated monthly units<input name="units" inputmode="numeric" /></label>
       <label class="f">Notes<textarea name="notes"></textarea></label>
       <p class="ok" hidden tabindex="-1">Thanks. You’re on the early wholesale list. (Demo)</p>
-      <button class="btn btn-primary" type="submit" style="justify-self:start">Request wholesale info</button>
+      <div class="ff"><small>Demo: nothing is sent</small><button class="btn btn-primary" type="submit">Request wholesale info <svg class="ico" style="width:18px;height:18px" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
     </form>
   </div></section>
 </Base>

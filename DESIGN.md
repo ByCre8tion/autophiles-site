@@ -33,3 +33,17 @@ Follows Section 04 of the Website Build Guide. Change this file before changing 
 - Win the car. Fill your Garage. (after Pick your pace): React island `src/components/react/CarDropMenu.tsx`, adapted from Car Drop Menu by Aakash Mehra. Toy cars in brand colors; three.js loads only when the section scrolls into view.
 - Think your car deserves a card? (after Analog is King): React island `src/components/react/VehicleFile.tsx`, adapted from the Frosted Folder Lookbook (kedhar components) into a manila vehicle file of the Polaroid stand ins.
 - New copy to approve: "Win the car. Fill your Garage." and its line, the zoom captions, the folder cover text. Rules wording is taken from the Playbook.
+
+## Refine pass (Dec 6, 2026)
+- Premium through restraint. All overrides live in `src/styles/refine.css` (loads last); home markup edits in `src/pages/index.astro`.
+- Wider container (1360) and balanced layouts: full width section heads split into title left, lead right on desktop; home FAQ is title left (sticky), list right; registration card is two columns.
+- Props cut back: no candy stripe awning (quiet ink band), no stencil bridges, no parts tag clip/string/barcode (clean spec table), no ticket stubs or kraft boxes (ruled list), no flip digit tiles on stats, no blueprint title blocks, no folder tabs (underline tabs), no coupon style promo box. One stamp per page.
+- Quieter material: no embossed headline shadows, no section vignettes or seams, lighter object shadows, flat buttons.
+- Home: removed the hero box stamp and the row of five identical card backs; Squarebody band is a clean blue two column; vehicle file sits on a dark section instead of a black box on kraft.
+
+## Deck rework (Dec 6, 2026)
+Reference: aceofdiamonds.framer.website/studio. Language: printed playing cards, 1.5px ink rules, hard offset shadows, numbered mono labels ("01 The deck"), full-bleed ivory / ink / red / blue bands, B&W photos that colour on hover.
+- `src/styles/deck.css` loads last (after refine.css); `src/scripts/deck.js` runs after motion.js.
+- `PlayCard.astro`: card face with corner index, or back="vt" / back="gt".
+- Home sections: hand-of-cards hero with giant red A, word-lit statement with photo chips, deck + spec card, mode cards dealt into a fan, pinned "Shuffle the deck" stat cards (desktop), sticky stacked round steps, ghost word, Cut the deck CTA.
+- Card strip marquee + "Analog IS King" wordmark on every page (Base.astro).

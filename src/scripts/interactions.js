@@ -14,9 +14,9 @@ let tt; const say = m => { toast.textContent = m; toast.classList.add('show'); c
 
 // ---------- Cart (this browser only; Shopify replaces it) ----------
 const CAT = {
-  starter: { name: 'General Starter Deck', price: 29.99, img: 'product-workbench', url: '/products/general-starter-deck' },
-  expansion: { name: 'Squarebody Syndicate Expansion', price: 12.99, img: 'product-stack', url: '/products/squarebody-syndicate-expansion' },
-  booster: { name: 'Squarebody Syndicate Booster', price: 4.99, img: 'booster-blister', url: '/products/squarebody-syndicate-booster' },
+  starter: { name: 'General Starter Deck', price: 29.99, img: 'r-pk-starter', url: '/products/general-starter-deck' },
+  expansion: { name: 'Squarebody Syndicate Expansion', price: 12.99, img: 'r-pk-expansion', url: '/products/squarebody-syndicate-expansion' },
+  booster: { name: 'Squarebody Syndicate Booster', price: 4.99, img: 'r-pk-sbpack', url: '/products/squarebody-syndicate-booster' },
 };
 const read = () => { try { return JSON.parse(localStorage.getItem('ap_cart')) || {}; } catch { return {}; } };
 const write = c => { try { localStorage.setItem('ap_cart', JSON.stringify(c)); } catch {} render(); };
@@ -33,7 +33,7 @@ function render() {
   ids.forEach(id => {
     const p = CAT[id], q = c[id]; sub += p.price * q;
     lines.insertAdjacentHTML('beforeend', `<li class="line">${slot(p.img)}<div><a class="nm" href="${p.url}">${p.name}</a><span class="meta">Pre-order · Est. ship spring 2027</span><div class="qty"><button type="button" data-set="${id}" data-d="-1" aria-label="Remove one ${p.name}">−</button><output>${q}</output><button type="button" data-set="${id}" data-d="1" aria-label="Add one ${p.name}">+</button></div></div><div class="pr">${money(p.price * q)}<button type="button" class="rm" data-rm="${id}">Remove</button></div></li>`);
-    if (id === 'starter') { save += 12.99 * q; lines.insertAdjacentHTML('beforeend', `<li class="line gift">${slot('product-stack')}<div><span class="nm">Squarebody Syndicate Expansion</span><span class="meta" style="color:var(--red)">Free gift · ${q} with ${q} Starter Deck${q > 1 ? 's' : ''} · added automatically</span></div><div class="pr"><s class="muted" style="font-size:.9em">${money(12.99 * q)}</s>$0.00</div></li>`); }
+    if (id === 'starter') { save += 12.99 * q; lines.insertAdjacentHTML('beforeend', `<li class="line gift">${slot('r-pk-expansion')}<div><span class="nm">Squarebody Syndicate Expansion</span><span class="meta" style="color:var(--red)">Free gift · ${q} with ${q} Starter Deck${q > 1 ? 's' : ''} · added automatically</span></div><div class="pr"><s class="muted" style="font-size:.9em">${money(12.99 * q)}</s>$0.00</div></li>`); }
   });
   wireImgs(lines);
   $('#c-sub').textContent = money(sub); $('#c-save').textContent = money(save); $('#c-total').textContent = money(sub);
