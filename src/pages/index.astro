@@ -6,7 +6,7 @@ import Photo from '../components/Photo.astro';
 import Title from '../components/Title.astro';
 import Warranty from '../components/Warranty.astro';
 import PlayCard from '../components/PlayCard.astro';
-import VehicleFile from '../components/react/VehicleFile.tsx';
+import Polaroid from '../components/Polaroid.astro';
 import { products } from '../data/products.js';
 const NOTE = { starter: ['Free', 'Squarebody Syndicate Expansion added to every Starter Deck pre-order.'], expansion: ['Free', 'Comes free with every Starter Deck pre-order, or add one on its own.'] };
 const LINEUP = products.map(p => ({
@@ -16,6 +16,14 @@ const LINEUP = products.map(p => ({
   cta: p.buy ? (p.id === 'starter' ? 'Pre-order the deck' : 'Pre-order') : 'Notify me',
   note: NOTE[p.id] || [p.buy ? 'New' : 'Soon', p.short],
 }));
+const POLS_A = [
+  ['r-red-truck', 'Shop night'], ['r-sb-rally', 'Dust and lights'], ['r-tailgate-blue', 'Tailgate round'], ['r-sb-shop', 'Syndicate shop'],
+  ['r-hood-food', 'Lunch break'], ['r-sb-twotone', 'Two tone, after hours'], ['r-group-night', 'The bay, late'],
+];
+const POLS_B = [
+  ['r-sb-hood', 'Headlights on'], ['r-tailgate-farm', 'Farm road'], ['r-sb-toolbox', 'Up on the lift'], ['r-garage-table', 'Six players'],
+  ['r-diner', 'Diner counter'], ['r-card-c10-photo', 'On the bench'], ['r-two-play', 'Two up'],
+];
 const F = LINEUP[0];
 const ARROW = '<svg class="ico" style="width:18px;height:18px" aria-hidden="true"><use href="#i-arrow"/></svg>';
 const STATS = [['200', 'Cards in the deck'], ['3', 'Ways to play'], ['1', 'Die'], ['116', 'Years of cars, 1908 to 2024']];
@@ -102,7 +110,10 @@ const STATS = [['200', 'Cards in the deck'], ['3', 'Ways to play'], ['1', 'Die']
         <div class="dhead-r"><p class="lead">We’re picking the trucks, cars and builds for future decks, and we want to hear from the people who actually drive them. Open the file to see who’s in it so far.</p><a class="btn btn-ivory" href="/nominate-your-ride">Nominate your ride <Fragment set:html={ARROW} /></a></div>
       </div>
     </div>
-    <div class="dk-file"><VehicleFile client:visible background="#1A1A1A" subtitle="Nominations for future decks" line="Lot 2027 · Vehicle Trivia" /></div>
+    <div class="pmq" aria-label="Cars and trucks from the shoot, on Polaroids">
+      <div class="pmq-row"><div class="pmq-track">{[...POLS_A, ...POLS_A].map(([k, cap], i) => <Polaroid k={k} cap={cap} tilt={[-3, 2, -1.5, 3, -2, 1.5, -2.5][i % 7]} pin={i % 3 === 1 ? 'tacked' : 'taped'} />)}</div></div>
+      <div class="pmq-row pmq-rev"><div class="pmq-track">{[...POLS_B, ...POLS_B].map(([k, cap], i) => <Polaroid k={k} cap={cap} tilt={[2.5, -2, 1.5, -3, 2, -1.5, 3][i % 7]} pin={i % 3 === 2 ? 'tacked' : 'taped'} />)}</div></div>
+    </div>
   </section>
 
   <!-- 04 Deal yourself in: the shuffled deck lands as stat cards, next to the register form -->
