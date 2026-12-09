@@ -33,3 +33,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (min-width: 1024px) and (max-width: 1299px) {
   .dk-hand-cards { width: 178px; margin-right: 40px; }
 }
+
+/* Deal yourself in, phones and tablets: the deck sits mid-table above the stat grid until the scroll throws it */
+@media (max-width: 1023px) {
+  .motion .dk-deal .dk-pile { display: block; position: absolute; left: 50%; top: 50%; z-index: 0; aspect-ratio: 5 / 7; translate: -50% -50%; pointer-events: none; }
+  .dk-deal .dk-pile .pc { position: absolute; inset: 0; }
+  .dk-deal .dk-stats { position: relative; z-index: 1; }
+}

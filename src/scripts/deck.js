@@ -25,7 +25,7 @@ if (!reduce) {
     if (cards.length) tl.from(cards, { y: light ? 70 : 260, x: 0, rotation: 0, opacity: 0, duration: light ? .9 : 1.2, ease: 'back.out(1.3)', stagger: .12,
       onComplete: () => { cards.forEach(c => gsap.set(c, { clearProps: 'all' })); hand.classList.add('ready'); } }, .35);
     document.documentElement.classList.remove('pre');
-    if (!light) gsap.to('.dk-hand', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '.dk-hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.dk-hand', { yPercent: light ? -14 : -10, ease: 'none', scrollTrigger: { trigger: '.dk-hero', start: 'top top', end: 'bottom top', scrub: light ? .3 : true } });
   }
 
 
@@ -87,8 +87,24 @@ if (!reduce) {
       tl.to(pile, { x: i => (i % 2 ? 1 : -1) * (380 + i * 70), y: i => (i % 3 - 1) * 260, rotation: i => (i % 2 ? 1 : -1) * (30 + i * 12), opacity: 0, duration: 1, ease: 'power2.in', stagger: .06 }, 0)
         .to(stats, { opacity: 1, duration: .15, stagger: .18 }, .35)
         .to(stats, { xPercent: i => END[i][0] - 50, yPercent: i => END[i][1] - 50, rotation: i => END[i][2], duration: .8, ease: 'back.out(1.3)', stagger: .18 }, .35);
-    } else {
-      gsap.from(stats, { y: 50, rotation: i => (i % 2 ? 6 : -6), opacity: 0, duration: .9, ease: spring, stagger: .1, clearProps: 'all', scrollTrigger: { trigger: sh, start: 'top 75%', once: true } });
+    } else if (pile.length) {
+      // Phones and tablets: the same throw, sized for the 2x2 grid. The pile sits mid-table, flies off both sides as you
+      // scroll, and each stat card is dealt from the deck into its own grid spot (offsets measured from layout, not transforms)
+      const table = sh.querySelector('.dk-table'), wrap = sh.querySelector('.dk-pile');
+      const fromX = el => table.offsetWidth / 2 - (el.offsetLeft + el.offsetWidth / 2);
+      const fromY = el => table.offsetHeight / 2 - (el.offsetTop + el.offsetHeight / 2);
+      const TILT = [-3, 2, 2.5, -2];
+      gsap.set(wrap, { width: () => stats[0].offsetWidth * .9 });
+      gsap.set(pile, { rotation: i => (i - 2.5) * 2.2, x: i => i * 1.2, y: i => i * -1.2 });
+      // Played once on its own clock, not scrubbed: touch scrolling sends uneven updates, so a scrubbed throw stutters on phones
+      gsap.set([...pile, ...stats], { force3D: true, willChange: 'transform, opacity' });
+      gsap.set(stats, { x: fromX, y: fromY, rotation: i => (i - 1.5) * 4, scale: .92, opacity: 0 });
+      const tl = gsap.timeline({ paused: true, defaults: { force3D: true },
+        onComplete: () => gsap.set([...pile, ...stats], { willChange: 'auto' }) });
+      tl.to(pile, { x: i => (i % 2 ? 1 : -1) * (innerWidth * .7 + i * 24), y: i => (i % 3 - 1) * 110, rotation: i => (i % 2 ? 1 : -1) * (24 + i * 8), opacity: 0, duration: .75, ease: 'power3.in', stagger: .05 }, .15)
+        .to(stats, { opacity: 1, duration: .2, ease: 'power1.out', stagger: .12 }, .3)
+        .to(stats, { x: 0, y: 0, rotation: i => TILT[i], scale: 1, duration: .95, ease: 'expo.out', stagger: .12 }, .3);
+      ScrollTrigger.create({ trigger: table, start: 'top 72%', once: true, onEnter: () => tl.play() });
     }
   }
 
@@ -107,7 +123,9 @@ if (!reduce) {
         });
       });
     } else {
-      steps.forEach(s => gsap.from(s, { y: 50, opacity: 0, duration: .9, ease: 'expo.out', clearProps: 'all', scrollTrigger: { trigger: s, start: 'top 88%', once: true } }));
+      // Phones and tablets: the step cards are dealt across the swipe rail, one after another, each tilting flat as it lands
+      gsap.from(steps, { x: 90, y: 30, rotation: i => (i % 2 ? -5 : 5), opacity: 0, duration: .9, ease: 'back.out(1.3)', stagger: .12, clearProps: 'all',
+        scrollTrigger: { trigger: steps[0].parentElement, start: 'top 85%', once: true } });
     }
   }
 
