@@ -13,7 +13,7 @@ export const products = [
     ],
     bullets: ['200 poker size cards (2.5 × 3.5 in): 100 General Trivia and 100 Vehicle Trivia', '3 questions per card: True/False, multiple choice A–D, direct answer', '3 ways to play: Track Day (2–6 players), Sunday Drive (2–8), Garage Talk (any number)', 'Play time: about 6–20 min (Sunday Drive) to 25–70 min (Track Day)', 'Regions: American, Euro/UK, JDM/Asian', 'Ages: [PENDING age grade decision]'],
     inside: [['200', 'Cards'], ['1', 'Six sided die'], ['1', 'Divider'], ['1', 'Folded quick rules sheet']],
-    specs: [['Card size', '2.5 × 3.5 in'], ['Players', '2–8'], ['Play time', '6–70 min'], ['Box', 'About 8.25 × 2.75 × 2 in [VERIFY]'], ['SKU', 'AP-G3-STR-GEN']],
+    specs: [['Card size', '2.5 × 3.5 in'], ['Players', '2–8'], ['Play time', '6–70 min'], ['SKU', 'AP-G3-STR-GEN']],
     free: true, buy: true,
   },
   {
@@ -31,7 +31,7 @@ export const products = [
     badge: 'Pre-order', short: 'Ten cards built for the 1973–87 GM truck faithful.',
     img: 'r-pk-sbpack', shots: [['r-pk-sbpack', 'Booster pack'], ['r-pk-sbpack-front', 'Front'], ['r-pk-fan', 'Squarebody cards'], ['r-pk-card1974', 'A Squarebody card']],
     long: ['AUTOPHILES teamed up with Squarebody Syndicate to put the Rounded Line era on the table. This booster shuffles straight into your Starter Deck with four Squarebody trucks to win in Vehicle Trivia, four General Trivia cards, plus a QR card and a decal card.', 'Think you know the difference between a Scottsdale and a Silverado? Or what GMC called the bed Chevy called Fleetside? Prove it.'],
-    bullets: ['4 Vehicle Trivia cards (1973–87 GM trucks) [PLACEHOLDER: final 4 trucks]', '4 General Trivia cards', '1 QR card and 1 decal card', 'Sealed in a parts counter wrap'],
+    bullets: ['4 Vehicle Trivia cards (1973–87 GM trucks)', '4 General Trivia cards', '1 QR card and 1 decal card', 'Sealed in a parts counter wrap'],
     inside: [['10', 'Cards'], ['4', 'Vehicle Trivia'], ['4', 'General Trivia'], ['2', 'QR and decal cards']],
     specs: [['Cards', '10'], ['Wrap', '3.625 × 2.625 × 0.375 in'], ['SKU', 'AP-G3-BST-SB01']],
     gm: true, buy: true,

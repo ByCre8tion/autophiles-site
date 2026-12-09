@@ -22,7 +22,7 @@ if (!reduce) {
     const tl = gsap.timeline({ delay: .25 });
     tl.fromTo(lines, { y: 0, yPercent: 110, rotation: 2.5, opacity: 0, transformOrigin: '0% 100%' }, { y: 0, yPercent: 0, rotation: 0, opacity: 1, duration: 1.5, ease: 'expo.out', stagger: .14, onComplete: () => lines.forEach(l => { gsap.set(l, { clearProps: 'all' }); l.closest('.mask')?.classList.add('done'); }) }, 0)
       .from(bits, { y: 22, opacity: 0, duration: 1.3, ease: 'power3.out', stagger: .1, clearProps: 'all' }, .7);
-    if (cards.length) tl.from(cards, { y: 260, x: 0, rotation: 0, opacity: 0, duration: 1.2, ease: 'back.out(1.3)', stagger: .12,
+    if (cards.length) tl.from(cards, { y: light ? 70 : 260, x: 0, rotation: 0, opacity: 0, duration: light ? .9 : 1.2, ease: 'back.out(1.3)', stagger: .12,
       onComplete: () => { cards.forEach(c => gsap.set(c, { clearProps: 'all' })); hand.classList.add('ready'); } }, .35);
     document.documentElement.classList.remove('pre');
     if (!light) gsap.to('.dk-hand', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '.dk-hero', start: 'top top', end: 'bottom top', scrub: true } });
@@ -37,7 +37,7 @@ if (!reduce) {
     const group = h.closest('.dhead, .rhead, .faq-head, .dk-acc > div, .dk-press-l, .phero, .phero2, .faq-hero') || h.parentElement;
     const extras = group ? [...group.querySelectorAll('.dl, .label, .dhead-r, :scope > .lead, .faq-note')].filter(x => !x.closest('.mask')) : [];
     const tl = gsap.timeline({ scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
-    tl.fromTo(lines, { y: 0, yPercent: 110, rotation: 2.5, opacity: 0, transformOrigin: '0% 100%' }, { y: 0, yPercent: 0, rotation: 0, opacity: 1, duration: 1.3, ease: 'expo.out', stagger: .12,
+    tl.fromTo(lines, { y: 0, yPercent: 110, rotation: 2.5, opacity: 0, transformOrigin: '0% 100%' }, { y: 0, yPercent: 0, rotation: 0, opacity: 1, duration: light ? .9 : 1.3, ease: 'expo.out', stagger: light ? .08 : .12,
       onComplete: () => lines.forEach(l => { gsap.set(l, { clearProps: 'all' }); l.closest('.mask')?.classList.add('done'); }) }, 0);
     if (extras.length) tl.fromTo(extras, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'power3.out', stagger: .08, clearProps: 'all', onComplete: () => extras.forEach(x => x.classList.add('in')) }, .25);
     extras.forEach(x => x.classList.add('pending'));
@@ -171,6 +171,6 @@ if (lu && luData) {
       .to(parts, { y: 16, opacity: 0, duration: .22, ease: 'power2.in', stagger: .04 })
       .add(() => fill(p))
       .to(parts, { y: 0, opacity: 1, duration: .6, ease: 'power3.out', stagger: .06, clearProps: 'transform,opacity' });
-    if (lu.getBoundingClientRect().top < 0) lu.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (lu.getBoundingClientRect().top < 0) { if (window.lenis) window.lenis.scrollTo(lu, { offset: -96, duration: 1 }); else lu.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   }));
 }

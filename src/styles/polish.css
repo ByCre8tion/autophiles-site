@@ -1,0 +1,35 @@
+/* AUTOPHILES polish pass (Dec 9, 2026). Loads last.
+   Small global finishes: crisp type, calm wrapping, Lenis plumbing, no grey tap flash, and cheaper
+   surfaces on touch screens so scrolling stays at full frame rate. */
+
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--red); color: #fff; }
+h1, h2, h3, .dk-h2 { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+img { -webkit-user-drag: none; }
+
+/* Lenis smooth scroll: the plumbing its docs ask for */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* Hover lifts share one curve and only animate what moves */
+.pcard, .dk-prod, .gm-card, .sb-build, .btn { transition-timing-function: cubic-bezier(.2, 0, 0, 1); }
+
+/* Touch screens: frosted glass costs a full repaint on every scrolled frame, so the bars go solid */
+@media (hover: none), (max-width: 760px) {
+  .hdr, .hdr.over.solid { background: rgba(255,255,255,.96); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .dk-perk { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(255,255,255,.92) !important; }
+  .slot .cap { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(26,26,26,.82); }
+}
+
+/* iOS Safari: keep text size steady when the phone turns sideways, and keep every field at 16px so focusing one never zooms the page */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (hover: none) { input, select, textarea { font-size: max(16px, 1em); } }
+
+/* Small laptops and iPads held sideways (1024 to 1299px): the two-column hero is narrow, so the hand of
+   cards gets smaller and sits a touch left, clear of the headline and of the screen edge */
+@media (min-width: 1024px) and (max-width: 1299px) {
+  .dk-hand-cards { width: 178px; margin-right: 40px; }
+}

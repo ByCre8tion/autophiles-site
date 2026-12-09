@@ -19,10 +19,12 @@ document.querySelectorAll('[data-scrubzoom]').forEach(scrubZoom);
 if (reduce) root.classList.remove('pre');
 if (!reduce) {
   gsap.registerPlugin(ScrollTrigger);
+  // Phones: the address bar showing and hiding resizes the viewport; do not re-measure every trigger for it (that is the jump)
+  ScrollTrigger.config({ ignoreMobileResize: true });
   root.classList.add('motion');
 
   if (!light) {
-    const lenis = new Lenis({ lerp: 0.12, smoothWheel: true });
+    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 1 }); window.lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
     document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); lenis.scrollTo(t, { duration: 1.2, offset: -88 }); } }));
@@ -76,7 +78,7 @@ if (!reduce) {
 
   // Generic rise
   gsap.utils.toArray('[data-rise]').forEach(el => {
-    gsap.fromTo(el, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 1, ease, onComplete: () => done(el), scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+    gsap.fromTo(el, { opacity: 0, y: light ? 18 : 32 }, { opacity: 1, y: 0, duration: light ? .75 : 1, ease, onComplete: () => done(el), scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
   });
 
   // Cards dealt onto the table (mode cards too on small screens)

@@ -50,7 +50,7 @@ render();
 
 // ---------- Menu ----------
 const mb = $('.menu-btn'), sheet = $('#sheet');
-const menu = open => { sheet.classList.toggle('open', open); mb.setAttribute('aria-expanded', String(open)); document.body.style.overflow = open ? 'hidden' : ''; };
+const menu = open => { sheet.classList.toggle('open', open); mb.setAttribute('aria-expanded', String(open)); document.body.style.overflow = open ? 'hidden' : ''; if (window.lenis) open ? window.lenis.stop() : window.lenis.start(); };
 mb?.addEventListener('click', () => menu(!sheet.classList.contains('open')));
 $$('a', sheet || document.createElement('div')).forEach(a => a.addEventListener('click', () => menu(false)));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet?.classList.contains('open')) { menu(false); mb.focus(); } });

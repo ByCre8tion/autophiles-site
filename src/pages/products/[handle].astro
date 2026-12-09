@@ -56,7 +56,7 @@ const acc = [
   <section class="dk-sec dk-cream2 pdp-sec">
     <div class="wrap aik" style="align-items:start">
       <div><p class="dl"><b>01</b> About this {p.id === 'starter' ? 'deck' : 'pack'}</p><Title lines={[p.id === 'starter' ? 'The full game in one fuel pump box.' : p.short]} />{p.long.map(t => <p class="lead" style="margin-top:16px">{t}</p>)}</div>
-      {p.inside.length > 0 && <div class="dk-card pdp-in"><p class="dl"><b>02</b> What’s inside</p><ul class="callouts">{p.inside.map(([n, t], i) => <li><span class="num">{String(i + 1).padStart(2, '0')}</span><span><b>{t}</b></span><span class="q">Qty {n}</span></li>)}</ul>{p.id === 'starter' && <p class="label" style="margin-top:14px">[VERIFY: score pad and 2 pencils under review, OI-22]</p>}</div>}
+      {p.inside.length > 0 && <div class="dk-card pdp-in"><p class="dl"><b>02</b> What’s inside</p><ul class="callouts">{p.inside.map(([n, t], i) => <li><span class="num">{String(i + 1).padStart(2, '0')}</span><span><b>{t}</b></span><span class="q">Qty {n}</span></li>)}</ul></div>}
     </div>
   </section>
 
