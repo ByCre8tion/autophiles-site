@@ -40,3 +40,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .dk-deal .dk-pile .pc { position: absolute; inset: 0; }
   .dk-deal .dk-stats { position: relative; z-index: 1; }
 }
+
+/* Deal yourself in, phones: smaller stat cards, a tight 2x2 hand in the middle instead of full-width slabs */
+@media (max-width: 760px) {
+  .dk-deal .dk-stats { max-width: 268px; margin: 0 auto; gap: 12px; }
+  .dk-deal .pc-stat { padding: 16px 8px 18px; box-shadow: 3px 3px 0 var(--ink); border-radius: 8px; }
+  .dk-deal .pc-stat .pc-big { font-size: 2.35rem; }
+  .dk-deal .pc-stat .pc-s { font-size: .5625rem; margin-top: 6px; }
+  .dk-deal .pc-stat .pc-ix b { font-size: .8125rem; }
+  .dk-deal .pc-stat .pc-ix i { font-size: .5625rem; }
+}
