@@ -1,0 +1,27 @@
+<section class="dk-sec dk-paper sub-hero"><div class="wrap">
+  <div class="dhead">
+    <div><p class="dl"><b>01</b> {{ section.settings.kicker }}</p><h1 class="h1 title">{{ section.settings.heading }}</h1></div>
+    <div class="dhead-r"><p class="lead">{{ section.settings.lead }}</p></div>
+  </div>
+</div></section>
+<section class="dk-sec dk-cream2"><div class="wrap">
+  {%- assign now_list = '' -%}
+  <div class="sub-row"><p class="dl"><b>02</b> {{ section.settings.now_kicker }}</p><h2>{{ section.settings.now_heading }}</h2></div>
+  <div class="pgrid">{% for product in collection.products %}{% unless product.tags contains settings.gate_tag %}{% render 'product-card', product: product %}{% endunless %}{% endfor %}</div>
+  {%- assign later = collection.products | where: 'tags', settings.gate_tag -%}
+  {% if later.size > 0 %}
+  <div class="sub-row"><p class="dl"><b>03</b> {{ section.settings.later_kicker }}</p><h2>{{ section.settings.later_heading }}</h2></div>
+  <div class="pgrid">{% for product in later %}{% render 'product-card', product: product %}{% endfor %}</div>
+  {% endif %}
+</div></section>
+{% schema %}
+{ "name": "Collection", "settings": [
+  { "type": "text", "id": "kicker", "label": "Kicker", "default": "Shop · Ships spring 2027" },
+  { "type": "text", "id": "heading", "label": "Heading", "default": "The parts counter." },
+  { "type": "textarea", "id": "lead", "label": "Lead", "default": "Every Starter Deck pre-order comes with a free Squarebody Syndicate Expansion ($12.99 value), added automatically to your cart." },
+  { "type": "text", "id": "now_kicker", "label": "Available kicker", "default": "On the counter" },
+  { "type": "text", "id": "now_heading", "label": "Available heading", "default": "Pre-order now" },
+  { "type": "text", "id": "later_kicker", "label": "Coming later kicker", "default": "In the back" },
+  { "type": "text", "id": "later_heading", "label": "Coming later heading", "default": "Coming later" }
+] }
+{% endschema %}

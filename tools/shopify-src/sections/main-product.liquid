@@ -1,0 +1,83 @@
+{%- assign gate = false -%}{%- if product.tags contains settings.gate_tag or product.available == false -%}{%- assign gate = true -%}{%- endif -%}
+{%- assign v = product.selected_or_first_available_variant -%}
+{%- assign accent = product.metafields.custom.accent | default: 'starter' -%}
+{%- assign badge = settings.preorder_badge -%}{%- if gate -%}{%- assign badge = settings.gate_badge -%}{%- elsif product.metafields.custom.badge != blank -%}{%- assign badge = product.metafields.custom.badge -%}{%- endif -%}
+<div class="accent-{{ accent }}"><div class="acc-bar" aria-hidden="true"></div></div>
+<div class="wrap">
+  <p class="crumbs"><a href="{{ routes.root_url }}">Home</a> / <a href="{{ routes.all_products_collection_url }}">Shop</a> / {{ product.title }}</p>
+  <div class="pdp">
+    <div class="gal">
+      <div class="main">{% for m in product.media %}<div class="slot film{% if forloop.first %} on{% endif %}" data-slot="m{{ m.id }}">{{ m | image_url: width: 1600 | image_tag: loading: forloop.first | default: 'lazy', alt: m.alt | default: product.title }}{% if section.settings.cap != blank %}<span class="cap">{{ section.settings.cap }}</span>{% endif %}</div>{% else %}<div class="slot film on"><div class="ph">Product image</div></div>{% endfor %}</div>
+      {% if product.media.size > 1 %}<div class="thumbs" role="tablist" aria-label="Product photos">{% for m in product.media %}<button role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" data-shot="m{{ m.id }}" aria-label="{{ m.alt | default: product.title | escape }}">{{ m | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}</button>{% endfor %}</div>{% endif %}
+    </div>
+    <div class="buy">
+      <div class="tag" style="align-self:flex-start"><span>{{ badge }}</span><span>{% if gate %}Coming later{% else %}{{ settings.ship_line }}{% endif %}</span></div>
+      <h1 class="h1">{{ product.title }}</h1>
+      {%- assign price_str = v.price | money_without_currency | prepend: '$' -%}
+      <div class="pump lg" data-pump role="img" aria-label="This sale {{ price_str }}"><div class="lb">THIS SALE</div><div class="win" aria-hidden="true">{% assign chars = price_str | split: '' %}{% for c in chars %}{% assign digit = c | plus: 0 %}{% if c == '0' or digit > 0 %}<div class="wheel"><div class="strip" data-d="{{ c }}">{% for i in (0..29) %}<span>{{ i | modulo: 10 }}</span>{% endfor %}</div></div>{% else %}<div class="wheel sep">{{ c }}</div>{% endif %}{% endfor %}</div><div class="sub" aria-hidden="true"><span>DOLLARS</span><span>CENTS</span></div></div>
+      <p class="lead" style="margin:0">{{ product.metafields.custom.short | default: product.description | strip_html | truncate: 160 }}</p>
+      {% if product.metafields.custom.free_gift %}<div class="free"><span class="ic" aria-hidden="true">+</span><div><b>Free Squarebody Syndicate Expansion</b><small>{{ settings.gift_line }}</small></div></div>{% endif %}
+      {% if gate %}
+        <div class="form notify" id="notify">
+          <p class="h3" style="margin:0">{{ section.settings.gate_title }}</p>
+          <p style="margin:0">{{ section.settings.gate_text }}</p>
+          {% form 'contact', id: 'notify-form' %}<input type="hidden" name="contact[product]" value="{{ product.title | escape }}"><div class="inline"><label class="sr" for="ne">Email</label><input id="ne" class="inp" type="email" name="contact[email]" required placeholder="Email" autocomplete="email"><button class="btn btn-ink" type="submit">Notify me</button></div>{% if form.posted_successfully? %}<p class="ok">You’re on the list for this one.</p>{% endif %}{{ form.errors | default_errors }}{% endform %}
+        </div>
+      {% else %}
+        {% form 'product', product, id: 'buy-form' %}
+          <input type="hidden" name="id" value="{{ v.id }}">
+          {% if product.variants.size > 1 %}<label class="label" for="vsel">Option</label><select id="vsel" class="inp" name="id" data-variants>{% for variant in product.variants %}<option value="{{ variant.id }}"{% if variant == v %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>{{ variant.title }} · {{ variant.price | money }}</option>{% endfor %}</select>{% endif %}
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+            <div class="qty"><button type="button" data-qty="-1" aria-label="Decrease quantity">−</button><output id="qty" aria-live="polite">1</output><button type="button" data-qty="1" aria-label="Increase quantity">+</button><input type="hidden" name="quantity" value="1" data-qty-input></div>
+            <button class="btn btn-primary" type="submit" data-add="{{ v.id }}" data-use-qty data-name="{{ product.title | escape }}" style="flex:1 1 220px">{{ section.settings.buy_label }} · {{ v.price | money }} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        {% endform %}
+        <p class="label" style="margin:0">{{ settings.ship_line }} · {{ section.settings.pay_line }}</p>
+      {% endif %}
+      {% if product.metafields.custom.bullets != blank %}<ul class="bullets">{% for b in product.metafields.custom.bullets.value %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+      <dl class="specs">{% if v.sku != blank %}<div><dt>SKU</dt><dd>{{ v.sku }}</dd></div>{% endif %}{% for s in product.metafields.custom.specs.value %}{% assign kv = s | split: ':' %}<div><dt>{{ kv[0] | strip }}</dt><dd>{{ kv[1] | strip }}</dd></div>{% endfor %}</dl>
+    </div>
+  </div>
+</div>
+
+<section class="dk-sec dk-cream2 pdp-sec">
+  <div class="wrap aik" style="align-items:start">
+    <div><p class="dl"><b>01</b> {{ section.settings.about_kicker }}</p><div class="lead rte" style="margin-top:16px">{{ product.description }}</div></div>
+    {% if product.metafields.custom.inside != blank %}<div class="dk-card pdp-in"><p class="dl"><b>02</b> What’s inside</p><ul class="callouts">{% for it in product.metafields.custom.inside.value %}{% assign kv = it | split: ':' %}<li><span class="num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><span><b>{{ kv[1] | strip }}</b></span><span class="q">{{ kv[0] | strip }}</span></li>{% endfor %}</ul></div>{% endif %}
+  </div>
+</section>
+
+<section class="dk-sec dk-paper">
+  <div class="wrap">
+    <div class="dhead"><div><p class="dl"><b>03</b> {{ section.settings.fine_kicker }}</p><h2 class="h2 title">{{ section.settings.fine_heading }}</h2></div><div class="dhead-r"><p class="lead">{{ section.settings.fine_lead }}</p></div></div>
+    <div class="dk-card pdp-acc"><div class="acc">
+      {% for block in section.blocks %}<div class="acc-item" {{ block.shopify_attributes }}><h3 style="margin:0"><button class="acc-btn" aria-expanded="false" aria-controls="pa{{ forloop.index }}"><span>{{ block.settings.q }}</span><span class="pl" aria-hidden="true">+</span></button></h3><div class="acc-panel" id="pa{{ forloop.index }}" hidden><div class="rte">{{ block.settings.a }}</div></div></div>{% endfor %}
+    </div></div>
+    <p class="disclaimer" style="margin-top:28px">{{ section.settings.disclaimer }}</p>
+  </div>
+</section>
+
+<section class="dk-sec dk-cream2 pdp-cross">
+  <div class="wrap">
+    <div class="dhead"><div><p class="dl"><b>04</b> {{ section.settings.cross_kicker }}</p><h2 class="h2 title">{{ section.settings.cross_heading }}</h2></div><div class="dhead-r"><a class="btn btn-line" href="{{ routes.all_products_collection_url }}">See the shop <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+    <div class="pgrid">{% assign n = 0 %}{% for p in collections.all.products %}{% if p.id != product.id and n < 3 %}{% render 'product-card', product: p %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}</div>
+  </div>
+</section>
+{% schema %}
+{ "name": "Product page", "settings": [
+  { "type": "text", "id": "buy_label", "label": "Buy button label", "default": "Pre-order" },
+  { "type": "text", "id": "pay_line", "label": "Line under the button", "default": "Charged at checkout · Shop Pay at checkout" },
+  { "type": "text", "id": "cap", "label": "Photo caption", "default": "Concept art. Final packaging may vary." },
+  { "type": "text", "id": "gate_title", "label": "Coming later title", "default": "Still in the shop." },
+  { "type": "textarea", "id": "gate_text", "label": "Coming later text", "default": "This pack is being built and checked. Drop your email and you’ll be first to know when it’s ready." },
+  { "type": "text", "id": "about_kicker", "label": "About kicker", "default": "About this deck" },
+  { "type": "text", "id": "fine_kicker", "label": "Fine print kicker", "default": "Good to know" },
+  { "type": "text", "id": "fine_heading", "label": "Fine print heading", "default": "The fine print." },
+  { "type": "textarea", "id": "fine_lead", "label": "Fine print lead", "default": "Pre-order terms, shipping, players and what’s in the box." },
+  { "type": "textarea", "id": "disclaimer", "label": "Disclaimer", "default": "Vehicle names and model designations are trademarks of their respective owners and are used for identification only. Not affiliated with or endorsed by any vehicle manufacturer." },
+  { "type": "text", "id": "cross_kicker", "label": "Cross sell kicker", "default": "Add to your garage" },
+  { "type": "text", "id": "cross_heading", "label": "Cross sell heading", "default": "Add to your garage." }
+],
+"blocks": [ { "type": "faq", "name": "Fine print item", "settings": [ { "type": "text", "id": "q", "label": "Question", "default": "Pre-order terms" }, { "type": "richtext", "id": "a", "label": "Answer", "default": "<p>You’re charged in full at checkout. Cancel anytime before shipping for a full refund. If the date moves, we’ll email you.</p>" } ] } ]
+}
+{% endschema %}

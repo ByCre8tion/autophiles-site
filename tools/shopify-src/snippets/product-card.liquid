@@ -1,0 +1,15 @@
+{%- comment -%} Product card, the parts counter look. Pass product. {%- endcomment -%}
+{%- assign gate = false -%}{%- if product.tags contains settings.gate_tag or product.available == false -%}{%- assign gate = true -%}{%- endif -%}
+{%- assign badge = settings.preorder_badge -%}{%- if gate -%}{%- assign badge = settings.gate_badge -%}{%- elsif product.metafields.custom.badge != blank -%}{%- assign badge = product.metafields.custom.badge -%}{%- endif -%}
+<article class="pcard" data-rise>
+  <a href="{{ product.url }}" aria-label="{{ product.title | escape }}"><div class="slot film">{% if product.featured_image %}{{ product.featured_image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: product.title }}{% else %}<div class="ph" role="img" aria-label="{{ product.title | escape }}">Product image</div>{% endif %}<span class="cap">{{ badge }}</span></div></a>
+  <div class="bd">
+    <h3 class="h3"><a href="{{ product.url }}" style="text-decoration:none">{{ product.title }}</a></h3>
+    <p>{{ product.metafields.custom.short | default: product.description | strip_html | truncate: 120 }}</p>
+    <span class="ship">{% if gate %}Coming later{% else %}{{ settings.ship_line }}{% endif %}</span>
+    <div class="row">
+      <span class="price">{{ product.price | money }}</span>
+      {% if gate %}<a class="btn btn-line btn-sm" href="{{ product.url }}#notify">{{ settings.gate_badge }}</a>{% else %}<button class="btn btn-ink btn-sm" type="button" data-add="{{ product.selected_or_first_available_variant.id }}" data-name="{{ product.title | escape }}">Add to cart</button>{% endif %}
+    </div>
+  </div>
+</article>

@@ -1,0 +1,45 @@
+<section class="dk-sec dk-cream2" style="border-top:0"><div class="wrap">
+  <div class="invoice">
+    <header class="inv-head">
+      <div><p class="label">{{ section.settings.kicker }}</p><h1 class="h1" style="margin-top:6px">{{ section.settings.heading }}</h1></div>
+      <div class="inv-meta"><span class="rstamp sm ink">{{ 'now' | date: "%b %d, %Y" }}</span><span class="label">Items <b>{{ cart.item_count }}</b></span></div>
+    </header>
+    {% if cart.item_count == 0 %}
+    <div id="cart-empty" class="inv-empty"><div><p class="hand">{{ section.settings.empty }}</p><a class="btn btn-primary" href="{{ settings.cta_url }}">{{ settings.cta_label_long }}</a></div></div>
+    {% else %}
+    <form action="{{ routes.cart_url }}" method="post" class="cart-grid inv-grid" id="cart-full">
+      <ul class="lines print-in" id="cart-lines">
+        {% for item in cart.items %}
+        <li class="line">
+          <div class="slot">{% if item.image %}{{ item.image | image_url: width: 300 | image_tag: loading: 'lazy', alt: '' }}{% endif %}</div>
+          <div><a class="nm" href="{{ item.url }}">{{ item.product.title }}</a>{% if item.variant.title != 'Default Title' %}<span class="meta">{{ item.variant.title }}</span>{% endif %}<span class="meta">{{ settings.ship_line }}</span>
+            <div class="qty"><a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | minus: 1 }}" aria-label="Decrease">−</a><output>{{ item.quantity }}</output><a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | plus: 1 }}" aria-label="Increase">+</a><a class="link" href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0">Remove</a></div>
+          </div>
+          <span class="pr">{{ item.final_line_price | money }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      <aside class="summary stub2" aria-label="Order summary">
+        <p class="label">Tear here</p>
+        <div class="ln"><span>Subtotal</span><span class="tnum">{{ cart.items_subtotal_price | money }}</span></div>
+        {% if cart.total_discount > 0 %}<div class="ln"><span>Discounts</span><span class="tnum">−{{ cart.total_discount | money }}</span></div>{% endif %}
+        <div class="ln"><span>Shipping</span><span>At checkout</span></div>
+        <div class="tot"><span>Total</span><span class="tnum">{{ cart.total_price | money }}</span></div>
+        <button class="btn btn-primary" type="submit" name="checkout">Check out <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="hand" style="margin:0;font-size:1.2rem;color:#3A3733">{{ section.settings.note }}</p>
+        <p class="label" style="margin:0"><a class="link" href="{{ section.settings.terms_url }}">{{ section.settings.terms_label }}</a></p>
+      </aside>
+    </form>
+    {% endif %}
+  </div>
+</div></section>
+{% schema %}
+{ "name": "Cart", "settings": [
+  { "type": "text", "id": "kicker", "label": "Kicker", "default": "Autophiles parts counter" },
+  { "type": "text", "id": "heading", "label": "Heading", "default": "Invoice" },
+  { "type": "text", "id": "empty", "label": "Empty cart line", "default": "Nothing on the ticket yet." },
+  { "type": "textarea", "id": "note", "label": "Note under checkout", "default": "Charged in full at checkout. Ships spring 2027. Cancel any time before shipping for a full refund." },
+  { "type": "text", "id": "terms_label", "label": "Terms link label", "default": "Pre-order and shipping terms" },
+  { "type": "url", "id": "terms_url", "label": "Terms link", "default": "/pages/pre-order-shipping" }
+] }
+{% endschema %}

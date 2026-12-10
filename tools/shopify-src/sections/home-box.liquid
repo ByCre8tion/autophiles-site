@@ -1,0 +1,51 @@
+{%- comment -%} The lineup: picking a product swaps the feature above it. Products come from the chosen collection. {%- endcomment -%}
+{%- assign col = collections[section.settings.collection] | default: collections.all -%}
+{%- assign prods = col.products -%}
+{%- assign F = prods.first -%}
+{%- assign fv = F.selected_or_first_available_variant -%}
+<section class="dk-sec dk-paper" id="box">
+  <div class="wrap">
+    <div class="dhead">
+      <div><p class="dl"><b>{{ section.settings.num }}</b> {{ section.settings.kicker }}</p><h2 class="h2">{{ section.settings.heading }}</h2></div>
+      <div class="dhead-r"><p class="lead">{{ section.settings.lead }}</p><a class="btn btn-line" href="{{ col.url | default: routes.all_products_collection_url }}">{{ section.settings.shop_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></a></div>
+    </div>
+    {% if F %}
+    <div class="dk-buy" data-lineup>
+      <div class="dk-buy-art" data-rise><div class="slot film" data-f="ph">{% if F.featured_image %}{{ F.featured_image | image_url: width: 1400 | image_tag: loading: 'lazy', alt: F.title, 'data-fit': 'cover' }}{% else %}<div class="ph">Product image<br/>{{ F.title }}</div>{% endif %}</div></div>
+      <div class="dk-spec" data-rise>
+        <span class="pc-ix tl" aria-hidden="true"><b>$</b><i data-f="ix">{{ fv.price | divided_by: 100 }}</i></span>
+        <p class="dl">Part no. <span data-f="sku">{{ fv.sku | default: F.handle | upcase }}</span></p>
+        <p class="dk-fname" data-f="name">{{ F.title }}</p>
+        <p class="dk-price" data-f="price">{{ fv.price | money }}</p>
+        <dl class="dk-rows" data-f="rows">{% for r in F.metafields.custom.rows.value %}{% assign kv = r | split: ':' %}<div><dt>{{ kv[0] | strip }}</dt><dd>{{ kv[1] | strip }}</dd></div>{% else %}<div><dt>Ships</dt><dd>{{ settings.ship_line | remove: 'Est. ship ' }}</dd></div>{% endfor %}</dl>
+        <a class="btn btn-primary" data-f="cta" href="{{ F.url }}"{% if F.available %} data-add="{{ fv.id }}" data-name="{{ F.title | escape }}"{% endif %}><span data-f="ctat">{% if F.available %}{{ section.settings.cta }}{% else %}{{ settings.gate_badge }}{% endif %}</span> <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></a>
+        <p class="dk-gift" data-f="note"><b>{{ F.metafields.custom.note_label | default: 'Free' }}</b> {{ F.metafields.custom.note | default: settings.gift_line }}</p>
+      </div>
+    </div>
+    <div class="dk-line" aria-label="Products">
+      {% for p in prods %}{% assign v = p.selected_or_first_available_variant %}{% assign gate = false %}{% if p.tags contains settings.gate_tag or p.available == false %}{% assign gate = true %}{% endif %}
+      <button type="button" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" class="dk-prod{% if gate %} gate{% endif %}" data-pick="{{ v.id }}" data-rise>
+        <span class="dk-prod-ph">{% if p.featured_image %}{{ p.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: '', 'data-fit': 'cover' }}{% else %}<span class="ph">Product image</span>{% endif %}<span class="dk-prod-badge">{% if gate %}{{ settings.gate_badge }}{% else %}{{ p.metafields.custom.badge | default: settings.preorder_badge }}{% endif %}</span></span>
+        <span class="dk-prod-b">
+          <span class="dk-prod-ix">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+          <span class="dk-prod-t">{{ p.title }}</span>
+          <span class="dk-prod-f"><b>{{ v.price | money }}</b><span>{% if forloop.first %}Showing{% else %}View{% endif %}</span></span>
+        </span>
+      </button>
+      {% endfor %}
+    </div>
+    <script type="application/json" id="lineup-data">[{% for p in prods %}{% assign v = p.selected_or_first_available_variant %}{% assign gate = false %}{% if p.tags contains settings.gate_tag or p.available == false %}{% assign gate = true %}{% endif %}{"id":{{ v.id | json }},"name":{{ p.title | json }},"price":{{ v.price | divided_by: 100.0 }},"buy":{% if gate %}false{% else %}true{% endif %},"href":{{ p.url | json }},"img":{% if p.featured_image %}{{ p.featured_image | image_url: width: 1400 | json }}{% else %}""{% endif %},"fit":"cover","alt":{{ p.title | json }},"sku":{{ v.sku | default: p.handle | upcase | json }},"rows":[{% for r in p.metafields.custom.rows.value %}{% assign kv = r | split: ':' %}[{{ kv[0] | strip | json }},{{ kv[1] | strip | json }}]{% unless forloop.last %},{% endunless %}{% else %}["Ships",{{ settings.ship_line | remove: 'Est. ship ' | json }}]{% endfor %}],"cta":{% if gate %}{{ settings.gate_badge | json }}{% else %}{{ section.settings.cta | json }}{% endif %},"note":[{{ p.metafields.custom.note_label | default: 'Free' | json }},{{ p.metafields.custom.note | default: settings.gift_line | json }}]}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+    {% else %}<p class="lead">Add products to the collection chosen for this section.</p>{% endif %}
+  </div>
+</section>
+{% schema %}
+{ "name": "Home · The lineup", "settings": [
+  { "type": "collection", "id": "collection", "label": "Collection to show" },
+  { "type": "text", "id": "num", "label": "Number", "default": "02" },
+  { "type": "text", "id": "kicker", "label": "Kicker", "default": "The lineup" },
+  { "type": "html", "id": "heading", "label": "Heading", "default": "<span class=\"mask\"><span>Every deck</span></span><span class=\"mask\"><span>on the table.</span></span>" },
+  { "type": "textarea", "id": "lead", "label": "Lead", "default": "Start with the General Starter Deck: the full game in one fuel pump box. Then shuffle in expansions and boosters." },
+  { "type": "text", "id": "shop_label", "label": "Shop button", "default": "See the shop" },
+  { "type": "text", "id": "cta", "label": "Buy button label", "default": "Pre-order" }
+], "presets": [ { "name": "Home · The lineup" } ] }
+{% endschema %}

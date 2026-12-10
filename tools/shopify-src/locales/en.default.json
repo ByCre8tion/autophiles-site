@@ -1,0 +1,1 @@
+{ "general": { "search": "Search", "cart": "Cart", "menu": "Menu" }, "products": { "add_to_cart": "Add to cart", "sold_out": "Sold out", "notify": "Notify me" }, "cart": { "title": "Cart", "empty": "Nothing on the ticket yet.", "checkout": "Check out" } }

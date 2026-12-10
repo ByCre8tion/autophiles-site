@@ -6,3 +6,6 @@ dist
 public/media/gen/*
 !public/media/gen/r-*.jpg
 public/media/gen/r-mock-*.jpg
+
+# Generated Shopify theme (run tools/shopify-port.py then tools/shopify-js/build.sh)
+shopify/
