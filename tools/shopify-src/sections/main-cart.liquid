@@ -27,7 +27,7 @@
         <div class="tot"><span>Total</span><span class="tnum">{{ cart.total_price | money }}</span></div>
         <button class="btn btn-primary" type="submit" name="checkout">Check out <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         <p class="hand" style="margin:0;font-size:1.2rem;color:#3A3733">{{ section.settings.note }}</p>
-        <p class="label" style="margin:0"><a class="link" href="{{ section.settings.terms_url }}">{{ section.settings.terms_label }}</a></p>
+        <p class="label" style="margin:0"><a class="link" href="{{ section.settings.terms_url | default: '/pages/pre-order-shipping' }}">{{ section.settings.terms_label }}</a></p>
       </aside>
     </form>
     {% endif %}
@@ -40,6 +40,6 @@
   { "type": "text", "id": "empty", "label": "Empty cart line", "default": "Nothing on the ticket yet." },
   { "type": "textarea", "id": "note", "label": "Note under checkout", "default": "Charged in full at checkout. Ships spring 2027. Cancel any time before shipping for a full refund." },
   { "type": "text", "id": "terms_label", "label": "Terms link label", "default": "Pre-order and shipping terms" },
-  { "type": "url", "id": "terms_url", "label": "Terms link", "default": "/pages/pre-order-shipping" }
+  { "type": "url", "id": "terms_url", "label": "Terms link" }
 ] }
 {% endschema %}

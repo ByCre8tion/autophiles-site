@@ -11,7 +11,7 @@
     </div>
     {% if F %}
     <div class="dk-buy" data-lineup>
-      <div class="dk-buy-art" data-rise><div class="slot film" data-f="ph">{% if F.featured_image %}{{ F.featured_image | image_url: width: 1400 | image_tag: loading: 'lazy', alt: F.title, 'data-fit': 'cover' }}{% else %}<div class="ph">Product image<br/>{{ F.title }}</div>{% endif %}</div></div>
+      <div class="dk-buy-art" data-rise><div class="slot film" data-f="ph">{% if F.featured_image %}<img src="{{ F.featured_image | image_url: width: 1400 }}" alt="{{ F.title | escape }}" data-fit="cover" loading="lazy" decoding="async">{% else %}<div class="ph">Product image<br/>{{ F.title }}</div>{% endif %}</div></div>
       <div class="dk-spec" data-rise>
         <span class="pc-ix tl" aria-hidden="true"><b>$</b><i data-f="ix">{{ fv.price | divided_by: 100 }}</i></span>
         <p class="dl">Part no. <span data-f="sku">{{ fv.sku | default: F.handle | upcase }}</span></p>
@@ -25,7 +25,7 @@
     <div class="dk-line" aria-label="Products">
       {% for p in prods %}{% assign v = p.selected_or_first_available_variant %}{% assign gate = false %}{% if p.tags contains settings.gate_tag or p.available == false %}{% assign gate = true %}{% endif %}
       <button type="button" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" class="dk-prod{% if gate %} gate{% endif %}" data-pick="{{ v.id }}" data-rise>
-        <span class="dk-prod-ph">{% if p.featured_image %}{{ p.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: '', 'data-fit': 'cover' }}{% else %}<span class="ph">Product image</span>{% endif %}<span class="dk-prod-badge">{% if gate %}{{ settings.gate_badge }}{% else %}{{ p.metafields.custom.badge | default: settings.preorder_badge }}{% endif %}</span></span>
+        <span class="dk-prod-ph">{% if p.featured_image %}<img src="{{ p.featured_image | image_url: width: 600 }}" alt="" data-fit="cover" loading="lazy" decoding="async">{% else %}<span class="ph">Product image</span>{% endif %}<span class="dk-prod-badge">{% if gate %}{{ settings.gate_badge }}{% else %}{{ p.metafields.custom.badge | default: settings.preorder_badge }}{% endif %}</span></span>
         <span class="dk-prod-b">
           <span class="dk-prod-ix">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
           <span class="dk-prod-t">{{ p.title }}</span>

@@ -1,18 +1,17 @@
 [
-  { "name": "theme_info", "theme_name": "AUTOPHILES", "theme_version": "1.0.0", "theme_author": "Cre8tive", "theme_documentation_url": "https://bycre8tive.com", "theme_support_url": "mailto:contact@bycre8tive.com" },
+  { "name": "theme_info", "theme_name": "AUTOPHILES", "theme_version": "1.0.0", "theme_author": "Cre8tive", "theme_documentation_url": "https://bycre8tive.com", "theme_support_url": "https://bycre8tive.com" },
   { "name": "Header and announcement", "settings": [
     { "type": "text", "id": "announce", "label": "Announcement bar", "default": "Pre-orders are open. Free Squarebody Syndicate Expansion with every Starter Deck. Est. ship spring 2027." },
     { "type": "text", "id": "announce_short", "label": "Announcement bar (phone)", "default": "Pre-orders open. Free expansion with every Starter Deck." },
     { "type": "text", "id": "cta_label", "label": "Header button label", "default": "Pre-order" },
     { "type": "text", "id": "cta_label_long", "label": "Menu button label", "default": "Pre-order the Starter Deck · $29.99" },
-    { "type": "url", "id": "cta_url", "label": "Header button link", "default": "/products/general-starter-deck" },
+    { "type": "url", "id": "cta_url", "label": "Header button link" },
+    { "type": "link_list", "id": "header_menu", "label": "Header menu" },
     { "type": "image_picker", "id": "favicon", "label": "Favicon" }
   ] },
   { "name": "Footer", "settings": [
     { "type": "textarea", "id": "footer_blurb", "label": "Footer blurb", "default": "The automotive trivia card game. Printed on paper, played out loud. No app, no screen, no batteries." },
-    { "type": "link_list", "id": "footer_menu_1", "label": "Footer menu 1", "default": "footer" },
-    { "type": "link_list", "id": "footer_menu_2", "label": "Footer menu 2" },
-    { "type": "link_list", "id": "footer_menu_3", "label": "Footer menu 3" },
+    { "type": "link_list", "id": "footer_menu", "label": "Footer menu (three top level items, each with child links)" },
     { "type": "url", "id": "instagram_url", "label": "Instagram link" },
     { "type": "textarea", "id": "legal", "label": "Legal line", "default": "AUTOPHILES™ is a trademark of AUTOPHILES. Vehicle names and model designations are trademarks of their respective owners and are used for identification only. AUTOPHILES is not affiliated with or endorsed by any vehicle manufacturer." }
   ] },

@@ -28,8 +28,12 @@ ROUTES = {
     '/shop': '/collections/all', '/how-to-play': '/pages/how-to-play', '/about': '/pages/about', '/faq': '/pages/faq',
     '/squarebody': '/pages/squarebody', '/nominate-your-ride': '/pages/nominate-your-ride', '/contact': '/pages/contact',
     '/pre-order-shipping': '/pages/pre-order-shipping', '/card-correction': '/pages/card-correction', '/shops': '/pages/shops',
-    '/rarity-and-odds': '/pages/rarity-and-odds', '/watch-and-play': '/pages/how-to-play',
+    '/rarity-and-odds': '/pages/rarity-and-odds', '/watch-and-play': '/pages/how-to-play#watch',
 }
+PAGE_SECTIONS = {}
+INLINE_CSS = []
+CSS_HOLD = []
+PRODUCT_HANDLES = []
 PAGES = {  # dist file -> (section prefix, template name)
     'index': ('home', 'index'), 'how-to-play': ('play', 'page.how-to-play'), 'squarebody': ('sb', 'page.squarebody'),
     'about': ('about', 'page.about'), 'faq': ('faq', 'page.faq'), 'nominate-your-ride': ('nominate', 'page.nominate-your-ride'),
@@ -49,10 +53,14 @@ def route(href):
     return base + ('#' + frag if frag else '')
 
 
+MISSING = {'car-modelt.jpg': 'r-bp-1973.jpg', 'car-supra.jpg': 'r-hand-gt.jpg'}
+
+
 def asset_for(src):
     """Map a /media/... URL to a theme asset name."""
     if src.startswith('/media/gen/'):
-        return src.split('/')[-1]
+        n = src.split('/')[-1]
+        return MISSING.get(n, n) if os.path.exists(os.path.join(ROOT, 'public', 'media', 'gen', n)) or n in MISSING else n
     if src.startswith('/media/brand/'):
         return 'brand-' + src.split('/')[-1]
     if src.startswith('/media/'):
@@ -178,9 +186,14 @@ def liquidify(s):
 
 def port_page(name, prefix, template):
     soup = BeautifulSoup(open(os.path.join(DIST, name + '.html'), encoding='utf-8'), 'html5lib')
+    raw_html = open(os.path.join(DIST, name + '.html'), encoding='utf-8').read()
+    for css in re.findall(r'<style>(.*?)</style>', raw_html, re.S):
+        if css not in INLINE_CSS:
+            INLINE_CSS.append(css)
     main = soup.find('main')
     sections = [c for c in main.find_all(recursive=False) if not isinstance(c, (NavigableString, Comment))]
     order, entries = [], {}
+    PAGE_SECTIONS[name] = []
     for i, sec_tag in enumerate(sections, 1):
         sid = f'{prefix}-{sec_tag.get("id") or i}'.lower()
         sid = re.sub(r'[^a-z0-9-]', '-', sid)
@@ -193,6 +206,7 @@ def port_page(name, prefix, template):
         with open(os.path.join(OUT, 'sections', sid + '.liquid'), 'w', encoding='utf-8') as f:
             f.write(out)
         order.append(sid); entries[sid] = {'type': sid, 'settings': {}}
+        PAGE_SECTIONS[name].append(sid)
     tpl = {'sections': entries, 'order': order}
     with open(os.path.join(OUT, 'templates', template + '.json'), 'w', encoding='utf-8') as f:
         json.dump(tpl, f, indent=2)
@@ -205,10 +219,10 @@ HEAD_EXTRA = """
   <script>window.AP_MEDIA = {{ 'hero-cards.jpg' | asset_url | split: 'hero-cards.jpg' | first | json }}; document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('pre'); setTimeout(() => document.documentElement.classList.remove('pre'), 3500); }</script>
   {{ content_for_header }}
 """
-NAV_MAIN = '{% for link in linklists.main-menu.links %}<a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}><span>{{ link.title }}</span></a>{% endfor %}'
-NAV_SHEET = '{% for link in linklists.main-menu.links %}<a class="big" href="{{ link.url }}"><small>{{ forloop.index | prepend: "0" | slice: -2, 2 }}</small>{{ link.title }}</a>{% endfor %}'
-NAV_MORE = '{% for link in linklists.footer.links %}<a href="{{ link.url }}">{{ link.title }}</a>{% endfor %}'
-FOOT_COL = '{%% if linklists[settings.footer_menu_%d].links.size > 0 %%}<h3>{{ linklists[settings.footer_menu_%d].title }}</h3><ul>{%% for link in linklists[settings.footer_menu_%d].links %%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%% endfor %%}</ul>{%% endif %%}'
+NAV_MAIN = '<a href="{{ routes.root_url }}"{% if request.path == "/" %} aria-current="page"{% endif %}><span>Home</span></a>{% for link in linklists[hmenu].links %}<a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}><span>{{ link.title }}</span></a>{% endfor %}'
+NAV_SHEET = '<a class="big" href="{{ routes.root_url }}"><small>01</small>Home</a>{% for link in linklists[hmenu].links %}<a class="big" href="{{ link.url }}"><small>{{ forloop.index | plus: 1 | prepend: "0" | slice: -2, 2 }}</small>{{ link.title }}</a>{% endfor %}'
+NAV_MORE = '{% for col in linklists[fmenu].links %}{% for link in col.links %}<a href="{{ link.url }}">{{ link.title }}</a>{% endfor %}{% endfor %}'
+FOOT_COL = '{%% assign col = linklists[fmenu].links[%d] %%}{%% if col %%}<h3>{{ col.title }}</h3><ul>{%% for link in col.links %%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%% endfor %%}</ul>{%% endif %%}'
 POLICIES = '{% for policy in shop.policies %}{% if policy.body != blank %}<a href="{{ policy.url }}">{{ policy.title }}</a>{% endif %}{% endfor %}'
 
 
@@ -222,6 +236,7 @@ def port_layout():
     soup.find('title').string = '{{ page_title }}{% if page_title != shop.name %} | {{ shop.name }}{% endif %}'
     main = soup.find('main'); main.clear(); main.append(NavigableString('{{ content_for_layout }}'))
     body = soup.find('body'); body['class'] = ['template-{{ template.name }}']
+    body.insert(0, raw("{% assign hmenu = settings.header_menu | default: 'ap-main' %}{% assign fmenu = settings.footer_menu | default: 'ap-footer' %}"))
     for el in soup.find_all('a'):
         if el.has_attr('href'):
             el['href'] = route(el['href'])
@@ -242,13 +257,13 @@ def port_layout():
     ann.find('span', class_='s').string = '{{ settings.announce_short }}'
     for a in soup.find_all('a', class_='btn'):
         if 'Pre-order' in a.get_text():
-            a['href'] = '{{ settings.cta_url }}'
+            a['href'] = "{{ settings.cta_url | default: '/products/general-starter-deck' }}"
             a.string = '{{ settings.cta_label }}' if 'btn-sm' in a.get('class', []) else '{{ settings.cta_label_long }}'
     ftr = soup.find('footer')
     cols = ftr.find('div', class_='ftr-top').find_all('div', recursive=False)
     cols[0].find('p').string = '{{ settings.footer_blurb }}'
     for i, col in enumerate(cols[1:4]):
-        col.clear(); col.append(raw(FOOT_COL % (i + 1, i + 1, i + 1)))
+        col.clear(); col.append(raw(FOOT_COL % i))
     legal = ftr.find('div', class_='legal')
     pol = legal.find('nav'); pol.clear(); pol.append(raw(POLICIES))
     ps = legal.find_all('p'); ps[0].string = '{{ settings.legal }}'; ps[1].string = '© {{ "now" | date: "%Y" }} {{ shop.name }}'
@@ -256,8 +271,40 @@ def port_layout():
         a['href'] = '{{ settings.instagram_url }}'
     soup.find('head').append(raw(HEAD_EXTRA))
     body.append(raw('<script src="{{ \'ap.js\' | asset_url }}" defer></script>\n'))
-    out = unraw(liquidify(str(soup))).replace('&amp;', '&')
+    out = unraw(liquidify(str(soup))).replace('&amp;', '&').replace('data-zero=""', '{% if cart.item_count == 0 %}data-zero{% endif %}')
     open(os.path.join(OUT, 'layout', 'theme.liquid'), 'w', encoding='utf-8').write(out)
+
+
+def port_products():
+    """Lift each demo product page's buy column extras and content sections into snippets/pdp-<handle>.liquid,
+    so the Shopify product page matches the demo without metafields. part: 'buy' or 'body'."""
+    for f in sorted(glob.glob(os.path.join(DIST, 'products', '*.html'))):
+        handle = os.path.basename(f)[:-5]
+        soup = BeautifulSoup(open(f, encoding='utf-8').read(), 'html5lib')
+        main = soup.find('main')
+        buy = main.select_one('.buy')
+        parts = []
+        for sel in ('p.lead', 'div.free', 'ul.bullets', 'dl.specs'):
+            el = buy.select_one(sel)
+            if el is not None:
+                parts.append(el)
+        body = [sec for sec in main.find_all('section', recursive=False) if 'pdp-cross' not in (sec.get('class') or [])]
+        def fix(el):
+            for a in el.find_all('a', href=True):
+                a['href'] = route(a['href'])
+            for img in el.find_all('img', src=True):
+                n = asset_for(img['src'])
+                if n:
+                    img['src'] = raw(liquid_asset(n))
+                for k in ('data-gen', 'srcset', 'fetchpriority'):
+                    if k in img.attrs:
+                        del img[k]
+            for b in el.find_all(attrs={'data-add': True}):
+                del b['data-add']
+            return liquidify(unraw(str(el)))
+        out = "{%- if part == 'buy' -%}\n" + '\n'.join(fix(x) for x in parts) + "\n{%- elsif part == 'body' -%}\n" + '\n'.join(fix(x) for x in body) + "\n{%- endif -%}\n"
+        open(os.path.join(OUT, 'snippets', f'pdp-{handle}.liquid'), 'w', encoding='utf-8').write(out)
+        PRODUCT_HANDLES.append(handle)
 
 
 def main():
@@ -273,7 +320,7 @@ def main():
     css = re.sub(r'url\(/media/gen/([^)]+)\)', r'url(\1)', css)
     css = re.sub(r'url\(/media/brand/([^)]+)\)', r'url(brand-\1)', css)
     css = re.sub(r'url\(/media/([^)]+)\)', r'url(\1)', css)
-    open(os.path.join(OUT, 'assets', 'ap.css'), 'w', encoding='utf-8').write(css)
+    CSS_HOLD.append(css)
     for f in glob.glob(os.path.join(DIST, '_astro', '*.woff2')):
         shutil.copy(f, os.path.join(OUT, 'assets', os.path.basename(f)))
     # ---- assets: media
@@ -284,10 +331,26 @@ def main():
     for f in glob.glob(os.path.join(ROOT, 'public', 'media', '*.*')):
         shutil.copy(f, os.path.join(OUT, 'assets', os.path.basename(f)))
     port_layout()
+    port_products()
     # ---- sections + templates
     for name, (prefix, template) in PAGES.items():
         if os.path.exists(os.path.join(DIST, name + '.html')):
             port_page(name, prefix, template)
+    css_all = CSS_HOLD[0] + '\n/* page scoped styles (inlined by Astro) */\n' + '\n'.join(INLINE_CSS)
+    css_all = re.sub(r'url\(/media/gen/([^)]+)\)', r'url(\1)', css_all)
+    open(os.path.join(OUT, 'assets', 'ap.css'), 'w', encoding='utf-8').write(css_all)
+    # ---- default page template: pick the section set by page handle, so no template assignment is needed
+    cases = ''
+    for name, secs in PAGE_SECTIONS.items():
+        if name in ('index', '404'):
+            continue
+        cases += "{%% when '%s' %%}" % (name if name != 'how-to-play' else "how-to-play', 'watch-and-play") + ''.join("{%% section '%s' %%}" % x for x in secs)
+    body = ("{% case page.handle %}" + cases + "{% else %}"
+            '<section class="dk-sec dk-paper sub-hero"><div class="wrap" style="max-width:800px"><h1 class="h1">{{ page.title }}</h1><div class="lead rte" style="margin-top:24px">{{ page.content }}</div></div></section>'
+            "{% endcase %}\n{% schema %}{ \"name\": \"Page\", \"settings\": [] }{% endschema %}\n")
+    open(os.path.join(OUT, 'sections', 'main-page.liquid'), 'w', encoding='utf-8').write(body)
+    disp = "{% case product.handle %}" + ''.join("{%% when '%s' %%}{%% render 'pdp-%s', part: part %%}" % (h, h) for h in PRODUCT_HANDLES) + "{% else %}{% assign nomatch = true %}{% endcase %}"
+    open(os.path.join(OUT, 'snippets', 'pdp-content.liquid'), 'w', encoding='utf-8').write(disp + "\n")
     # ---- hand written files win
     for f in glob.glob(os.path.join(SRC, '**', '*'), recursive=True):
         if os.path.isfile(f):
