@@ -1,28 +1,37 @@
+{% style %}.invoice{position:relative;max-width:1040px;margin:0 auto;background:#fbf8f0 var(--fiber);background-size:420px;border:1px solid rgba(26,26,26,.4);padding:clamp(22px,4vw,48px);box-shadow:6px 6px 0 var(--ink);border:1.5px solid var(--ink);border-radius:14px;overflow:hidden}.invoice:before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,var(--red) 0 28px,transparent 28px 40px);opacity:.85}.inv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding-bottom:20px;border-bottom:2px solid var(--ink);margin-bottom:8px}.inv-meta{display:grid;gap:10px;justify-items:end}.inv-empty{padding:48px 0 24px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;align-items:center}.inv-empty>div{display:grid;gap:18px;justify-items:start}@media(max-width:640px){.inv-empty{grid-template-columns:1fr}}.inv-empty .hand{font-size:2rem;margin:0;color:#3a3733;transform:rotate(-2deg)}.inv-grid{align-items:start}.invoice .lines{margin:0;padding:0;list-style:none}.invoice .line{border-bottom:1px dotted rgba(26,26,26,.4)}.invoice .line .nm{font:600 1.125rem/1.2 var(--f-head);text-transform:uppercase}.invoice .line .meta{font:500 .75rem var(--f-mono)}.invoice .line.gift .meta{color:var(--red)!important}.invoice .line .pr{font:600 1.125rem var(--f-mono);font-variant-numeric:tabular-nums}.invoice .line .qty button{font-family:var(--f-mono)}.invoice .line.gift .pr:after{content:"Free";display:inline-block;margin-left:10px;padding:3px 7px;border:2px double var(--red);color:var(--red);font:700 .75rem var(--f-head);letter-spacing:.08em;text-transform:uppercase;transform:rotate(-6deg);filter:url(#inked)}.stub2{border:0;border-left:2px dashed rgba(26,26,26,.45);border-radius:0;background:transparent;padding-left:28px}.stub2 .ln,.stub2 .tot{font-family:var(--f-mono)}@media(max-width:900px){.stub2{border-left:0;border-top:2px dashed rgba(26,26,26,.45);padding:24px 0 0}.inv-head{flex-direction:column;align-items:flex-start}.inv-meta{justify-items:start}}
+{% endstyle %}
 <section class="dk-sec dk-cream2" style="border-top:0"><div class="wrap">
   <div class="invoice">
     <header class="inv-head">
       <div><p class="label">{{ section.settings.kicker }}</p><h1 class="h1" style="margin-top:6px">{{ section.settings.heading }}</h1></div>
-      <div class="inv-meta"><span class="rstamp sm ink">{{ 'now' | date: "%b %d, %Y" }}</span><span class="label">Items <b>{{ cart.item_count }}</b></span></div>
+      <div class="inv-meta"><span class="rstamp sm ink">{{ 'now' | date: "%b %Y" }}</span><span class="label">Order no. <b>AP {{ cart.item_count | prepend: '000' | slice: -4, 4 }}</b></span></div>
     </header>
     {% if cart.item_count == 0 %}
-    <div id="cart-empty" class="inv-empty"><div><p class="hand">{{ section.settings.empty }}</p><a class="btn btn-primary" href="{{ settings.cta_url }}">{{ settings.cta_label_long }}</a></div></div>
+    <div id="cart-empty" class="inv-empty">
+      <div><p class="hand">{{ section.settings.empty }}</p><a class="btn btn-primary" href="{{ settings.cta_url | default: '/products/general-starter-deck' }}">{{ settings.cta_label_long }}</a></div>
+      <figure class="polaroid tacked" style="--tilt:3deg"><span class="ph">{% if section.settings.empty_image %}<img src="{{ section.settings.empty_image | image_url: width: 900 }}" alt="" loading="lazy" decoding="async">{% else %}<img src="{{ 'r-overhead.jpg' | asset_url }}" alt="" loading="lazy" decoding="async">{% endif %}</span><figcaption><span>{{ section.settings.empty_caption }}</span><span class="dymo">{{ section.settings.empty_dymo }}</span></figcaption></figure>
+    </div>
     {% else %}
     <form action="{{ routes.cart_url }}" method="post" class="cart-grid inv-grid" id="cart-full">
       <ul class="lines print-in" id="cart-lines">
         {% for item in cart.items %}
-        <li class="line">
-          <div class="slot">{% if item.image %}{{ item.image | image_url: width: 300 | image_tag: loading: 'lazy', alt: '' }}{% endif %}</div>
-          <div><a class="nm" href="{{ item.url }}">{{ item.product.title }}</a>{% if item.variant.title != 'Default Title' %}<span class="meta">{{ item.variant.title }}</span>{% endif %}<span class="meta">{{ settings.ship_line }}</span>
-            <div class="qty"><a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | minus: 1 }}" aria-label="Decrease">−</a><output>{{ item.quantity }}</output><a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | plus: 1 }}" aria-label="Increase">+</a><a class="link" href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0">Remove</a></div>
+        {%- assign gift = false -%}{%- if item.final_line_price == 0 -%}{%- assign gift = true -%}{%- endif -%}
+        <li class="line{% if gift %} gift{% endif %}">
+          <div class="slot">{% if item.image %}<img src="{{ item.image | image_url: width: 300 }}" alt="" loading="lazy" decoding="async">{% endif %}</div>
+          <div>
+            <a class="nm" href="{{ item.url }}">{{ item.product.title }}</a>
+            {% if item.variant.title != 'Default Title' %}<span class="meta">{{ item.variant.title }}</span>{% endif %}
+            {% if gift %}<span class="meta" style="color:var(--red)">Free gift · added automatically</span>{% else %}<span class="meta">{{ settings.preorder_badge }} · {{ settings.ship_line }}</span>
+            <div class="qty"><button type="submit" formaction="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | minus: 1 }}" aria-label="Remove one {{ item.product.title | escape }}">−</button><output>{{ item.quantity }}</output><button type="submit" formaction="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | plus: 1 }}" aria-label="Add one {{ item.product.title | escape }}">+</button></div>{% endif %}
           </div>
-          <span class="pr">{{ item.final_line_price | money }}</span>
+          <div class="pr">{% if gift %}<s class="muted" style="font-size:.9em">{{ item.original_line_price | money }}</s>{% endif %}{{ item.final_line_price | money }}{% unless gift %}<button type="submit" class="rm" formaction="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0">Remove</button>{% endunless %}</div>
         </li>
         {% endfor %}
       </ul>
       <aside class="summary stub2" aria-label="Order summary">
         <p class="label">Tear here</p>
-        <div class="ln"><span>Subtotal</span><span class="tnum">{{ cart.items_subtotal_price | money }}</span></div>
-        {% if cart.total_discount > 0 %}<div class="ln"><span>Discounts</span><span class="tnum">−{{ cart.total_discount | money }}</span></div>{% endif %}
+        <div class="ln"><span>Subtotal</span><span class="tnum">{{ cart.original_total_price | money }}</span></div>
+        {% if cart.total_discount > 0 %}<div class="ln"><span>{{ section.settings.discount_label }}</span><span class="tnum">{{ cart.total_discount | money }}</span></div>{% endif %}
         <div class="ln"><span>Shipping</span><span>At checkout</span></div>
         <div class="tot"><span>Total</span><span class="tnum">{{ cart.total_price | money }}</span></div>
         <button class="btn btn-primary" type="submit" name="checkout">Check out <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -38,6 +47,10 @@
   { "type": "text", "id": "kicker", "label": "Kicker", "default": "Autophiles parts counter" },
   { "type": "text", "id": "heading", "label": "Heading", "default": "Invoice" },
   { "type": "text", "id": "empty", "label": "Empty cart line", "default": "Nothing on the ticket yet." },
+  { "type": "image_picker", "id": "empty_image", "label": "Empty cart photo" },
+  { "type": "text", "id": "empty_caption", "label": "Empty cart photo caption", "default": "The General Starter Deck, $29.99" },
+  { "type": "text", "id": "empty_dymo", "label": "Empty cart photo label", "default": "Start here" },
+  { "type": "text", "id": "discount_label", "label": "Discount row label", "default": "Free expansion value" },
   { "type": "textarea", "id": "note", "label": "Note under checkout", "default": "Charged in full at checkout. Ships spring 2027. Cancel any time before shipping for a full refund." },
   { "type": "text", "id": "terms_label", "label": "Terms link label", "default": "Pre-order and shipping terms" },
   { "type": "url", "id": "terms_url", "label": "Terms link" }

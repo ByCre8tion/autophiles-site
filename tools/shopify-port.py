@@ -188,6 +188,7 @@ def port_page(name, prefix, template):
     soup = BeautifulSoup(open(os.path.join(DIST, name + '.html'), encoding='utf-8'), 'html5lib')
     raw_html = open(os.path.join(DIST, name + '.html'), encoding='utf-8').read()
     for css in re.findall(r'<style>(.*?)</style>', raw_html, re.S):
+        css = re.sub(r'\[data-astro-cid-[a-z0-9]+\]', '', css)
         if css not in INLINE_CSS:
             INLINE_CSS.append(css)
     main = soup.find('main')
