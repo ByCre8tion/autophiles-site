@@ -69,7 +69,7 @@ def asset_for(src):
 
 
 # Images that live in Shopify Files (Content > Files) rather than theme assets, uploaded by hand from the admin.
-FILES = {'r-bp-f40.jpg', 'r-bp-ae86.jpg', 'r-bp-lincoln.jpg', 'r-gt-history.jpg'}
+FILES = {'r-bp-f40.jpg', 'r-bp-f40b.jpg', 'r-bp-ae86.jpg', 'r-bp-lincoln.jpg', 'r-gt-history.jpg'}
 
 
 def liquid_asset(name):
