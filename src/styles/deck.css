@@ -52,7 +52,7 @@
 .dk-ink { background: var(--ink); color: var(--ivory); }
 .dk-ink .lead, .dk-blue .lead { color: rgba(255,255,255,.78); }
 .dk-ink .dl, .dk-blue .dl { color: rgba(255,255,255,.6); }
-.dk-ink .dl b, .dk-blue .dl b { color: #E5483E; }
+.dk-ink .dl b, .dk-blue .dl b { color: #F04040; }
 .dk-blue { background: #2A5582; color: #fff; }
 .dk-blue .dl b { color: #FFFFFF; }
 
@@ -593,3 +593,11 @@ button.dk-prod { font: inherit; text-align: left; cursor: pointer; padding: 0; }
   .dk-deal .pc-stat .pc-ix b { font-size: 1.05rem; }
   .dk-deal .pc-stat .pc-s { font-size: .625rem; }
 }
+
+/* Deal yourself in: stat cards drawn as the white question face of a real AP card */
+.pc-stat.pc-face { padding: 10px; background: #2C5B8C; background-image: linear-gradient(rgba(255,255,255,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.10) 1px, transparent 1px); background-size: 12px 12px; border: 1.5px solid #FFFFFF; }
+.pc-stat.pc-face .pc-face-in { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; min-height: 0; background: #F7F7F7; border: 1.5px solid #2C5B8C; border-radius: 10px; padding: 34px 10px 30px; text-align: center; }
+.pc-stat.pc-face .pc-face-hd { position: absolute; left: 0; right: 0; top: 0; padding: 7px 6px 6px; border-bottom: 1.5px solid #2C5B8C; font: 700 .5rem/1 var(--f-head); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+.pc-stat.pc-face .pc-big { color: var(--ink); margin: 0; }
+.pc-stat.pc-face .pc-s { color: var(--ink); }
+.pc-stat.pc-face .pc-face-ap { position: absolute; right: 8px; bottom: 6px; font: 800 .75rem/1 var(--f-head); font-style: italic; letter-spacing: -.04em; color: #2C5B8C; }

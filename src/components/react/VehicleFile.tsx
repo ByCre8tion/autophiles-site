@@ -230,27 +230,27 @@ const NOISE =
 const CSS =
   ".ffl-root{position:relative;overflow:hidden;width:100%;background:var(--ffl-bg);color:#1A1A1A;font-family:'Work Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;isolation:isolate}" +
   ".ffl-root img{max-width:none}" +
-  ".ffl-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(42% 40% at 50% 44%,rgba(255,232,190,.16),transparent 70%),radial-gradient(70% 30% at 50% 88%,rgba(179,38,30,.10),transparent 70%)}" +
+  ".ffl-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(42% 40% at 50% 44%,rgba(255,232,190,.16),transparent 70%),radial-gradient(70% 30% at 50% 88%,rgba(198,0,0,.10),transparent 70%)}" +
   ".ffl-rig{position:absolute;inset:0;perspective:1900px}" +
   ".ffl-shell{position:absolute;left:0;top:0;perspective:2600px;cursor:pointer;-webkit-tap-highlight-color:transparent}" +
   ".ffl-back{position:absolute;inset:0;z-index:1;border-radius:2px 6px 6px 2px;background:linear-gradient(180deg,#2B2826,#211F1D 60%,#1B1918);box-shadow:inset 0 0 0 1px rgba(255,240,220,.06),0 50px 90px -30px rgba(0,0,0,.9),0 18px 30px -18px rgba(0,0,0,.8)}" +
   ".ffl-tab{position:absolute;z-index:1;left:100%;top:8%;width:4.4%;height:22%;margin-left:-1px;border-radius:0 5px 5px 0;background:linear-gradient(90deg,#2A2725,#34302D);box-shadow:inset -1px 0 0 rgba(255,240,220,.08)}" +
   ".ffl-paper{position:absolute;z-index:1;border-radius:1px;background:linear-gradient(180deg,#F4EEE2,#E9E1D0);box-shadow:0 0 0 1px rgba(60,40,10,.12),0 6px 16px -8px rgba(0,0,0,.5)}" +
-  ".ffl-ruled:after{content:'';position:absolute;inset:9% 11% 12%;background:repeating-linear-gradient(180deg,transparent 0 3.2%,rgba(179,38,30,.14) 3.2% 3.5%)}" +
+  ".ffl-ruled:after{content:'';position:absolute;inset:9% 11% 12%;background:repeating-linear-gradient(180deg,transparent 0 3.2%,rgba(198,0,0,.14) 3.2% 3.5%)}" +
   ".ffl-sheet{position:absolute;left:0;top:0;z-index:2}" +
   ".ffl-in{position:absolute;inset:0;display:flex;flex-direction:column;padding:var(--ffl-m) var(--ffl-m) 0;background:var(--ffl-paper);border-radius:1px;box-shadow:0 0 0 1px rgba(10,40,50,.16),0 10px 24px -10px rgba(0,0,0,.62);transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s}" +
   ".ffl-photo{position:relative;flex:1 1 0;min-height:0;overflow:hidden;background:#2B2B2B}.ffl-photo:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);background:linear-gradient(160deg,rgba(255,240,210,.12),transparent 40%)}" +
   ".ffl-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:none;transition:filter .5s}.ffl-open .ffl-sheet:hover .ffl-photo img{filter:none}" +
   ".ffl-cap{flex:none;display:grid;grid-template-columns:1fr auto;column-gap:8px;row-gap:3px;align-items:baseline;padding:calc(var(--ffl-m) * 1.4) 2px calc(var(--ffl-m) * 2.2);color:#1A1A1A;font-size:var(--ffl-c);line-height:1.25}" +
   ".ffl-name{font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:1.25em;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}" +
-  ".ffl-code{font-family:'IBM Plex Mono',monospace;font-size:.8em;color:#B3261E;white-space:nowrap}" +
+  ".ffl-code{font-family:'IBM Plex Mono',monospace;font-size:.8em;color:#C60000;white-space:nowrap}" +
   ".ffl-det{grid-column:1 / -1;font-size:.82em;color:#5E5951;white-space:nowrap}" +
     ".ffl-open .ffl-sheet:hover .ffl-in{transform:translateY(-8px);box-shadow:0 0 0 1px rgba(10,40,50,.14),0 26px 44px -14px rgba(0,0,0,.7)}" +
   ".ffl-cover{position:absolute;z-index:3;top:0;bottom:0;right:0;border-radius:2px 6px 6px 2px;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 8%),linear-gradient(170deg,#36322F,#272421 50%,#1F1D1B);box-shadow:inset 0 0 0 1px rgba(255,240,220,.08),inset 0 1px 0 rgba(255,240,220,.12),inset 0 0 80px rgba(0,0,0,.45)}.ffl-cover:after{content:'';position:absolute;inset:3.2% 4% 3.2% 6%;border:1px dashed rgba(255,255,255,.16);border-radius:3px;pointer-events:none}" +
   ".ffl-cover:before{content:'';position:absolute;inset:0;border-radius:inherit;background-image:" + "NOISE_URL" + ";opacity:.16;mix-blend-mode:overlay;pointer-events:none}" +
   ".ffl-sheen{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(100deg,transparent 22%,rgba(255,246,226,calc(var(--ffl-fl) * .5)) 50%,transparent 78%),radial-gradient(60% 46% at var(--ffl-lx) var(--ffl-ly),rgba(255,244,220,.10),transparent 70%)}" +
   ".ffl-face{position:absolute;inset:0}" +
-  ".ffl-head{position:absolute;left:15%;right:11%;top:13%;display:grid;row-gap:.7em;font-family:'IBM Plex Mono',monospace;font-size:var(--ffl-s);line-height:1.25;letter-spacing:.12em;text-transform:uppercase;color:#5E5951;background:#FFFFFF;padding:1.6em 1.5em 1.5em;border-radius:3px;border:1.5px solid #1A1A1A;box-shadow:0 1px 0 rgba(255,255,255,.06),0 10px 18px -10px rgba(0,0,0,.8);transform:rotate(-.6deg)}.ffl-head:before{content:'Case no. AP 2027';display:block;margin-bottom:.4em;color:#B3261E;font-weight:600}" +
+  ".ffl-head{position:absolute;left:15%;right:11%;top:13%;display:grid;row-gap:.7em;font-family:'IBM Plex Mono',monospace;font-size:var(--ffl-s);line-height:1.25;letter-spacing:.12em;text-transform:uppercase;color:#5E5951;background:#FFFFFF;padding:1.6em 1.5em 1.5em;border-radius:3px;border:1.5px solid #1A1A1A;box-shadow:0 1px 0 rgba(255,255,255,.06),0 10px 18px -10px rgba(0,0,0,.8);transform:rotate(-.6deg)}.ffl-head:before{content:'Case no. AP 2027';display:block;margin-bottom:.4em;color:#C60000;font-weight:600}" +
   ".ffl-title{margin:0 0 .15em;padding-bottom:.25em;border-bottom:1.5px solid #1A1A1A;font-family:Oswald,'Arial Narrow',sans-serif;font-size:calc(var(--ffl-t) * 2.7);font-weight:700;line-height:.9;letter-spacing:-.01em;text-transform:uppercase;color:#1A1A1A}" +
   ".ffl-head p{margin:0}" +
   ".ffl-foot{position:absolute;left:13.5%;right:8%;bottom:4.2%;display:flex;align-items:center;justify-content:space-between;gap:6%}" +
@@ -259,10 +259,10 @@ const CSS =
   ".ffl-spine{position:absolute;z-index:4;left:0;top:0;bottom:0;border-radius:2px 0 0 2px;pointer-events:none;background:linear-gradient(90deg,#191716,#2E2A27 40%,#24211F 70%,#151413);box-shadow:inset 1px 0 0 rgba(255,240,210,.1),inset -1px 0 0 rgba(0,0,0,.5)}" +
   ".ffl-pclip{position:absolute;left:5.6%;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}" +
   ".ffl-bclip{position:absolute;z-index:9;left:0;top:0;overflow:visible;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}" +
-  ".ffl-hint{position:absolute;left:0;right:0;margin:0 auto;width:max-content;display:flex;align-items:center;gap:.8em;padding:0 20px;border:1.5px solid #1A1A1A;background:#FFFFFF;cursor:pointer;color:#1A1A1A;font:600 14px/1 Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;border-radius:6px;box-shadow:3px 3px 0 #B3261E;transition:transform .18s,box-shadow .18s}" +
-  "@media (hover:hover) and (pointer:fine){.ffl-hint:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #B3261E}}" +
-  ".ffl-shell:focus-visible{outline:2px solid #E5483E;outline-offset:6px;border-radius:8px}" +
-  ".ffl-hint i{display:block;width:7px;height:7px;background:#B3261E;transform:rotate(45deg)}" +
+  ".ffl-hint{position:absolute;left:0;right:0;margin:0 auto;width:max-content;display:flex;align-items:center;gap:.8em;padding:0 20px;border:1.5px solid #1A1A1A;background:#FFFFFF;cursor:pointer;color:#1A1A1A;font:600 14px/1 Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;border-radius:6px;box-shadow:3px 3px 0 #C60000;transition:transform .18s,box-shadow .18s}" +
+  "@media (hover:hover) and (pointer:fine){.ffl-hint:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #C60000}}" +
+  ".ffl-shell:focus-visible{outline:2px solid #F04040;outline-offset:6px;border-radius:8px}" +
+  ".ffl-hint i{display:block;width:7px;height:7px;background:#C60000;transform:rotate(45deg)}" +
   "@media (prefers-reduced-motion:reduce){.ffl-in,.ffl-hint{transition:none}.ffl-open .ffl-sheet:hover .ffl-in{transform:none}}"
 
 const STYLE = CSS.replace("NOISE_URL", NOISE)
@@ -576,7 +576,7 @@ export function FrostedFolderLookbook({
                     <text
                       x="150" y="60" textAnchor="middle" textLength="270" lengthAdjust="spacingAndGlyphs"
                       fontFamily="Oswald,'Arial Narrow',sans-serif" fontWeight="700" fontSize="60"
-                      fill="#B3261E"
+                      fill="#C60000"
                     >
                       {wordmark}
                     </text>

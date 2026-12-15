@@ -46,9 +46,9 @@ const STATS = [['200', 'Cards in the deck'], ['3', 'Ways to play'], ['1', 'Die']
       </div>
       <div class="dk-hand" aria-hidden="true">
         <div class="dk-hand-cards" data-hand>
-          <PlayCard img="/media/gen/r-bp-1973.jpg" cls="h1c pc-art-full" />
-          <PlayCard img="/media/gen/r-bp-1980.jpg" cls="h2c pc-art-full" />
-          <PlayCard img="/media/gen/r-bp-1977.jpg" cls="h3c pc-art-full" />
+          <PlayCard img="/media/gen/r-bp-f40.jpg" cls="h1c pc-art-full" />
+          <PlayCard img="/media/gen/r-bp-ae86.jpg" cls="h2c pc-art-full" />
+          <PlayCard img="/media/gen/r-bp-lincoln.jpg" cls="h3c pc-art-full" />
         </div>
       </div>
     </div>
@@ -127,13 +127,15 @@ const STATS = [['200', 'Cards in the deck'], ['3', 'Ways to play'], ['1', 'Die']
       <div class="dk-cut-in">
         <div class="dk-deal-l">
           <div class="dk-table">
-            <div class="dk-pile" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map(() => <PlayCard back="gt" />)}</div>
+            <div class="dk-pile" aria-hidden="true">{['r-gt-history', 'r-bp-lincoln', 'r-gt-history', 'r-bp-ae86', 'r-gt-history', 'r-bp-f40'].map((k) => <PlayCard img={`/media/gen/${k}.jpg`} cls="pc-art-full" />)}</div>
             <div class="dk-stats">
               {STATS.map(([v, l], i) => (
-                <div class="pc pc-stat" style={`--i:${i}`}>
-                  <span class="pc-ix tl" aria-hidden="true"><b>{v}</b><i>◆</i></span>
-                  <span class="pc-big">{v}</span><span class="pc-s">{l}</span>
-                  <span class="pc-ix br" aria-hidden="true"><b>{v}</b><i>◆</i></span>
+                <div class="pc pc-stat pc-face" style={`--i:${i}`}>
+                  <span class="pc-face-in">
+                    <span class="pc-face-hd">General trivia</span>
+                    <span class="pc-big">{v}</span><span class="pc-s">{l}</span>
+                    <span class="pc-face-ap" aria-hidden="true">AP</span>
+                  </span>
                 </div>
               ))}
             </div>

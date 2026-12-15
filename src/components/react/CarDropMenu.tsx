@@ -54,7 +54,7 @@ export interface CarDropMenuProps {
 
 export const DEFAULT_CAR_ITEMS: CarItem[] = [
   { id: "pickup", name: "Pickup", subtitle: "Light rear · lively", description: "a pickup with a light, bouncy tail", body: "pickup", color: "#2F5D8C" },
-  { id: "sports", name: "Sports car", subtitle: "Track · stiff", description: "a low, wide coupe on stiff track springs", body: "sports", color: "#B3261E" },
+  { id: "sports", name: "Sports car", subtitle: "Track · stiff", description: "a low, wide coupe on stiff track springs", body: "sports", color: "#C60000" },
   { id: "boxy", name: "Boxy 4x4", subtitle: "Long travel · soft", description: "an upright off roader on soft, long travel springs", body: "boxy", color: "#5f6a4a" },
   { id: "suv", name: "Wagon", subtitle: "Comfort · medium", description: "a rounded family hauler with a comfort tune", body: "suv", color: "#C9A46A" },
 ];
