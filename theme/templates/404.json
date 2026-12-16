@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "notfound-1": {
+      "type": "notfound-1",
+      "settings": {}
+    }
+  },
+  "order": [
+    "notfound-1"
+  ]
+}

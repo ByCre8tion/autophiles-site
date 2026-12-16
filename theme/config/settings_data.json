@@ -1,0 +1,13 @@
+{
+  "current": {
+    "header_menu": "ap-main",
+    "footer_menu": "ap-footer",
+    "announce_show": true,
+    "logo_text": "AUTOPHILES",
+    "logo_tm": true,
+    "brand_color": "#C60000",
+    "announce_bg": "#C60000",
+    "announce_fg": "#FFFFFF",
+    "gate_tag": "notify-me"
+  }
+}

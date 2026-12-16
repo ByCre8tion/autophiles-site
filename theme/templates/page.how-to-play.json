@@ -1,0 +1,31 @@
+{
+  "sections": {
+    "play-1": {
+      "type": "play-1",
+      "settings": {}
+    },
+    "play-watch": {
+      "type": "play-watch",
+      "settings": {}
+    },
+    "play-setup": {
+      "type": "play-setup",
+      "settings": {}
+    },
+    "play-modes": {
+      "type": "play-modes",
+      "settings": {}
+    },
+    "play-score": {
+      "type": "play-score",
+      "settings": {}
+    }
+  },
+  "order": [
+    "play-1",
+    "play-watch",
+    "play-setup",
+    "play-modes",
+    "play-score"
+  ]
+}

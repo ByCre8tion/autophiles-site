@@ -1,0 +1,122 @@
+<section class="dk-sec dk-cream2"><div class="wrap sub-split"> <aside class="sub-aside"> <p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p> <h2 class="sub-h">{{ section.settings.heading }}</h2> <ul class="sub-list"> <li><i>{{ section.settings.item_1_number }}</i><b>{{ section.settings.item_1_title }}</b><span>{{ section.settings.item_1_text }}</span></li> <li><i>{{ section.settings.item_2_number }}</i><b>{{ section.settings.item_2_title }}</b><span>{{ section.settings.item_2_text }}</span></li> <li><i>{{ section.settings.item_3_number }}</i><b>{{ section.settings.item_3_title }}</b><span>{{ section.settings.item_3_text }}</span></li> <li><i>{{ section.settings.item_4_number }}</i><b>{{ section.settings.item_4_title }}</b><span>{{ section.settings.item_4_text }}</span></li> </ul> </aside> {% form 'contact', class: 'form dk-form dk-card', id: 'form-contact' %}<input name="contact[form]" type="hidden" value="contact"/> <div class="fh"><b>Write the shop</b><small>{{ section.settings.note }}</small></div> <div class="two"><label class="f">Name<input autocomplete="name" name="contact[name]" required=""/></label><label class="f">Email<input autocomplete="email" name="contact[email]" placeholder="you@garage.com" required="" type="email"/></label></div> <label class="f">Order number (optional)<input autocapitalize="characters" autocorrect="off" name="contact[order]" placeholder="AP 0000"/></label> <label class="f">Message<textarea name="contact[msg]" required=""></textarea></label> {% if form.posted_successfully? %}<p class="ok" tabindex="-1">Sent. We will be in touch.</p>{% endif %}{{ form.errors | default_errors }} <div class="ff"><small>{{ section.settings.note_2 }}</small><button class="btn btn-primary" type="submit"> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></button></div> {% endform %} </div></section>
+
+{% schema %}
+{
+  "name": "Contact · Form",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker_number",
+      "label": "Kicker number",
+      "default": "02"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Other ways in"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Maybe it’s already answered."
+    },
+    {
+      "type": "text",
+      "id": "item_1_number",
+      "label": "Item 1 number",
+      "default": "01"
+    },
+    {
+      "type": "text",
+      "id": "item_1_title",
+      "label": "Item 1 title",
+      "default": "Email"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "item_1_text",
+      "label": "Item 1 text",
+      "default": "<a href=\"mailto:info@autophilesgame.com\">info@autophilesgame.com</a>"
+    },
+    {
+      "type": "text",
+      "id": "item_2_number",
+      "label": "Item 2 number",
+      "default": "02"
+    },
+    {
+      "type": "text",
+      "id": "item_2_title",
+      "label": "Item 2 title",
+      "default": "Pre-orders"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "item_2_text",
+      "label": "Item 2 text",
+      "default": "Charges, ship dates and refunds. <a href=\"/pages/pre-order-shipping\">Read the terms</a>."
+    },
+    {
+      "type": "text",
+      "id": "item_3_number",
+      "label": "Item 3 number",
+      "default": "03"
+    },
+    {
+      "type": "text",
+      "id": "item_3_title",
+      "label": "Item 3 title",
+      "default": "A card is wrong"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "item_3_text",
+      "label": "Item 3 text",
+      "default": "Send it straight to the checkers. <a href=\"/pages/card-correction\">Report a correction</a>."
+    },
+    {
+      "type": "text",
+      "id": "item_4_number",
+      "label": "Item 4 number",
+      "default": "04"
+    },
+    {
+      "type": "text",
+      "id": "item_4_title",
+      "label": "Item 4 title",
+      "default": "Rules and more"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "item_4_text",
+      "label": "Item 4 text",
+      "default": "The service desk has the quick ones. <a href=\"/pages/faq\">Open the FAQ</a>."
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Small print",
+      "default": "Form no. AP 2001"
+    },
+    {
+      "type": "text",
+      "id": "note_2",
+      "label": "Small print 2",
+      "default": "Form no. AP 1982"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Send message"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact · Form"
+    }
+  ]
+}
+{% endschema %}

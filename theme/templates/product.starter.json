@@ -1,0 +1,179 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "lead": "The full game in one fuel pump box. 200 cards, one die, three ways to play, and every era of car worth arguing about.",
+        "show_gift": true,
+        "bullets": "202 poker size cards (2.5 × 3.5 in): 100 General Trivia, 100 Vehicle Trivia, a QR card and a decal card\n3 questions per card: True/False, multiple choice A–D, direct answer\n3 ways to play: Track Day (2–6 players), Sunday Drive (2–8), Garage Talk (any number)\nPlay time: about 6–20 min (Sunday Drive) to 25–70 min (Track Day)\nRegions: American, Euro/UK, JDM/Asian\nAges: 14 and up",
+        "specs": "Card size: 2.5 × 3.5 in\nPlayers: 2–8\nPlay time: 6–70 min",
+        "accent": "starter"
+      }
+    },
+    "story": {
+      "type": "product-story",
+      "settings": {
+        "kicker_number": "01",
+        "kicker": "About this deck",
+        "heading": "The full game in one fuel pump box."
+      },
+      "blocks": {
+        "b1": {
+          "type": "paragraph",
+          "settings": {
+            "text": "AUTOPHILES is the trivia game for people who can name a car by its taillights, and for everyone at the table who can’t yet."
+          }
+        },
+        "b2": {
+          "type": "paragraph",
+          "settings": {
+            "text": "The General Starter Deck mixes two decks in one. General Trivia covers the whole car world: history, motorsport, shop talk and culture. Vehicle Trivia puts one exact car on the back of every card and asks you about it: platform, engine, nickname, the stuff that separates a Fox Body from a fox in the henhouse. The lineup runs from prewar to modern EVs, and from American muscle and trucks to Euro luxury and JDM legends."
+          }
+        },
+        "b3": {
+          "type": "paragraph",
+          "settings": {
+            "text": "Every card climbs from an easy True/False to multiple choice to a direct answer only the real ones get. Play Track Day when you want stakes, Sunday Drive when the kids are in, and Garage Talk when you just want to argue."
+          }
+        },
+        "b4": {
+          "type": "paragraph",
+          "settings": {
+            "text": "It comes in a box printed as a 1970s–90s analog fuel pump, grade plate reading SUPER LEADED 110 OCTANE."
+          }
+        },
+        "b5": {
+          "type": "inside",
+          "settings": {
+            "name": "Cards",
+            "qty": "Qty 202"
+          }
+        },
+        "b6": {
+          "type": "inside",
+          "settings": {
+            "name": "Six-sided die",
+            "qty": "Qty 1"
+          }
+        },
+        "b7": {
+          "type": "inside",
+          "settings": {
+            "name": "Divider",
+            "qty": "Qty 1"
+          }
+        },
+        "b8": {
+          "type": "inside",
+          "settings": {
+            "name": "Folded quick rules sheet",
+            "qty": "Qty 1"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8"
+      ]
+    },
+    "sample": {
+      "type": "product-sample",
+      "settings": {
+        "kicker_number": "03",
+        "car": "1987 Buick GNX",
+        "card_id": "DB-0011",
+        "card_color": "starter"
+      },
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "label": "Q1 · True or false",
+            "question": "The Buick GNX was offered with a manual transmission from the factory.",
+            "answer": "False"
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "label": "Q2 · Multiple choice",
+            "question": "Which Buick model line sat underneath the GNX? A) Riviera B) Reatta C) LeSabre D) Regal",
+            "answer": "D) Regal"
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "label": "Q3 · Direct answer",
+            "question": "Which specialty company collaborated with Buick to build the GNX?",
+            "answer": "ASC/McLaren"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "fineprint": {
+      "type": "product-fineprint",
+      "settings": {
+        "kicker_number": "04"
+      },
+      "blocks": {
+        "b1": {
+          "type": "item",
+          "settings": {
+            "question": "Pre-order terms",
+            "answer": "<p>You’re charged in full at checkout. Est. ship spring 2027. Cancel anytime before shipping for a full refund. If the date moves, we’ll email you and you choose to wait or cancel.</p>"
+          }
+        },
+        "b2": {
+          "type": "item",
+          "settings": {
+            "question": "Shipping",
+            "answer": "<p>US only. Shipping is calculated at checkout.</p>"
+          }
+        },
+        "b3": {
+          "type": "item",
+          "settings": {
+            "question": "Players and age",
+            "answer": "<p>Track Day 2–6 players, Sunday Drive 2–8, Garage Talk any number. Ages 14 and up.</p>"
+          }
+        },
+        "b4": {
+          "type": "item",
+          "settings": {
+            "question": "Card counts",
+            "answer": "<p>Vehicle Trivia covers Prewar, Classics, Sports, Trucks, SUV, Luxury, Exotics and Race. General Trivia covers History, Motorsport, Shop and Culture.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "cross": {
+      "type": "product-cross",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "story",
+    "sample",
+    "fineprint",
+    "cross"
+  ]
+}

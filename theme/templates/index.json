@@ -1,0 +1,39 @@
+{
+  "sections": {
+    "home-top": {
+      "type": "home-top",
+      "settings": {
+        "button_link": "/products/general-starter-deck",
+        "button_2_link": "/pages/how-to-play"
+      }
+    },
+    "home-2": {
+      "type": "home-2",
+      "settings": {
+        "image": "shopify://shop_images/1916-Ford-Model-T-Touring-Via-Mecum-1.avif",
+        "image_2": "shopify://shop_images/2024-Tesla-Cybertruck.avif"
+      }
+    },
+    "home-box": {
+      "type": "home-box",
+      "settings": {}
+    },
+    "home-file": {
+      "type": "home-file",
+      "settings": {
+        "button_link": "/pages/nominate-your-ride"
+      }
+    },
+    "home-list": {
+      "type": "home-list",
+      "settings": {}
+    }
+  },
+  "order": [
+    "home-top",
+    "home-2",
+    "home-box",
+    "home-file",
+    "home-list"
+  ]
+}

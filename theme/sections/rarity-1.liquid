@@ -1,0 +1,49 @@
+<section class="dk-sec dk-paper sub-hero"><div class="wrap"> <div class="dhead"> <div><p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p><h1 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h1></div> <div class="dhead-r"><p class="lead">{{ section.settings.lead }}</p></div> </div> </div></section>
+
+{% schema %}
+{
+  "name": "Rarity · Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker_number",
+      "label": "Kicker number",
+      "default": "01"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "[GATE] Not published · Rarity tiers pending approval"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading line 1",
+      "default": "What’s in"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading line 2",
+      "default": "the pack."
+    },
+    {
+      "type": "text",
+      "id": "heading_line_3",
+      "label": "Heading line 3 (optional)"
+    },
+    {
+      "type": "textarea",
+      "id": "lead",
+      "label": "Lead text",
+      "default": "Every AUTOPHILES card carries the same three checked questions. Rarity is about the card itself: the finish, the art, and how few exist. Here’s exactly what you can pull and how often."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rarity · Hero"
+    }
+  ]
+}
+{% endschema %}

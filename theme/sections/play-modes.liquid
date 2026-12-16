@@ -1,0 +1,352 @@
+<section class="dk-sec dk-ink" id="modes"> <span aria-hidden="true" class="ghost">Modes</span><div class="wrap"> <div class="dhead"> <div><p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p><h2 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h2></div> <div class="dhead-r"><p class="lead">{{ section.settings.lead }}</p></div> </div> <div class="gm"> <article class="gm-card gm-td" data-rise=""> <span aria-hidden="true" class="pc-ix tl"><b>01</b><i>TD</i></span> <span class="gm-ph"><img alt="" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-party.jpg' | asset_url }}{% endif %}"/></span> <p class="gm-tag">{{ section.settings.paragraph }}</p> <h3>{{ section.settings.subheading }}</h3> <dl class="gm-stats"><div><dt>{{ section.settings.stat_1 }}</dt><dd>{{ section.settings.stat_1_label }}</dd></div><div><dt>{{ section.settings.stat_2 }}</dt><dd>{{ section.settings.stat_2_label }}</dd></div><div><dt>{{ section.settings.stat_3 }}</dt><dd>{{ section.settings.stat_3_label }}</dd></div></dl> <ol class="gm-rules"><li><span><b>{{ section.settings.item_bold }}</b> {{ section.settings.item }}</span></li><li><span><b>{{ section.settings.item_2_bold }}</b> {{ section.settings.item_2 }}</span></li><li><span><b>{{ section.settings.item_3_bold }}</b> {{ section.settings.item_3 }}</span></li><li><span><b>{{ section.settings.item_4_bold }}</b> {{ section.settings.item_4 }}</span></li></ol> <span aria-hidden="true" class="pc-ix br"><b>01</b><i>TD</i></span> </article><article class="gm-card gm-sd" data-rise=""> <span aria-hidden="true" class="pc-ix tl"><b>02</b><i>SD</i></span> <span class="gm-ph"><img alt="" loading="lazy" src="{% if section.settings.image_2 %}{{ section.settings.image_2 | image_url: width: 1800 }}{% else %}{{ 'r-cooler.jpg' | asset_url }}{% endif %}"/></span> <p class="gm-tag">{{ section.settings.paragraph_2 }}</p> <h3>{{ section.settings.subheading_2 }}</h3> <dl class="gm-stats"><div><dt>{{ section.settings.stat_4 }}</dt><dd>{{ section.settings.stat_4_label }}</dd></div><div><dt>{{ section.settings.stat_5 }}</dt><dd>{{ section.settings.stat_5_label }}</dd></div><div><dt>{{ section.settings.stat_6 }}</dt><dd>{{ section.settings.stat_6_label }}</dd></div></dl> <ol class="gm-rules"><li><span><b>{{ section.settings.item_5_bold }}</b> {{ section.settings.item_5 }}</span></li><li><span><b>{{ section.settings.item_6_bold }}</b> {{ section.settings.item_6 }}</span></li><li><span><b>{{ section.settings.item_7_bold }}</b> {{ section.settings.item_7 }}</span></li><li><span><b>{{ section.settings.item_8_bold }}</b> {{ section.settings.item_8 }}</span></li></ol> <span aria-hidden="true" class="pc-ix br"><b>02</b><i>SD</i></span> </article><article class="gm-card gm-gt" data-rise=""> <span aria-hidden="true" class="pc-ix tl"><b>03</b><i>GT</i></span> <span class="gm-ph"><img alt="" loading="lazy" src="{% if section.settings.image_3 %}{{ section.settings.image_3 | image_url: width: 1800 }}{% else %}{{ 'r-laughing.jpg' | asset_url }}{% endif %}"/></span> <p class="gm-tag">{{ section.settings.paragraph_3 }}</p> <h3>{{ section.settings.subheading_3 }}</h3> <dl class="gm-stats"><div><dt>{{ section.settings.stat_7 }}</dt><dd>{{ section.settings.stat_7_label }}</dd></div><div><dt>{{ section.settings.stat_8 }}</dt><dd>{{ section.settings.stat_8_label }}</dd></div><div><dt>{{ section.settings.stat_9 }}</dt><dd>{{ section.settings.stat_9_label }}</dd></div></dl> <ol class="gm-rules"><li><span><b>{{ section.settings.item_9_bold }}</b> {{ section.settings.item_9 }}</span></li><li><span><b>{{ section.settings.item_10_bold }}</b> {{ section.settings.item_10 }}</span></li><li><span><b>{{ section.settings.item_11_bold }}</b> {{ section.settings.item_11 }}</span></li><li><span><b>{{ section.settings.item_12_bold }}</b> {{ section.settings.item_12 }}</span></li></ol> <span aria-hidden="true" class="pc-ix br"><b>03</b><i>GT</i></span> </article> </div> </div></section>
+
+{% schema %}
+{
+  "name": "How to play · Modes",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Image 3"
+    },
+    {
+      "type": "text",
+      "id": "kicker_number",
+      "label": "Kicker number",
+      "default": "04"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Game modes"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading line 1",
+      "default": "Pick your"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading line 2",
+      "default": "pace."
+    },
+    {
+      "type": "text",
+      "id": "heading_line_3",
+      "label": "Heading line 3 (optional)"
+    },
+    {
+      "type": "text",
+      "id": "lead",
+      "label": "Lead text",
+      "default": "Track Day for stakes. Sunday Drive when the kids are in. Garage Talk when you just want to argue."
+    },
+    {
+      "type": "text",
+      "id": "paragraph",
+      "label": "Paragraph",
+      "default": "Competitive"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Track Day"
+    },
+    {
+      "type": "text",
+      "id": "stat_1",
+      "label": "Stat 1 value",
+      "default": "Players"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_label",
+      "label": "Stat 1 label",
+      "default": "2–6"
+    },
+    {
+      "type": "text",
+      "id": "stat_2",
+      "label": "Stat 2 value",
+      "default": "Die"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_label",
+      "label": "Stat 2 label",
+      "default": "Yes"
+    },
+    {
+      "type": "text",
+      "id": "stat_3",
+      "label": "Stat 3 value",
+      "default": "Win"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_label",
+      "label": "Stat 3 label",
+      "default": "1,500 pts or 5 cars"
+    },
+    {
+      "type": "text",
+      "id": "item_bold",
+      "label": "List item (bold part)",
+      "default": "Roll"
+    },
+    {
+      "type": "text",
+      "id": "item",
+      "label": "List item",
+      "default": "2 or 4 is a GT card, 3 or 5 a VT card, 6 is a Hijack."
+    },
+    {
+      "type": "text",
+      "id": "item_2_bold",
+      "label": "List item 2 (bold part)",
+      "default": "GT"
+    },
+    {
+      "type": "text",
+      "id": "item_2",
+      "label": "List item 2",
+      "default": "100, 250, 500. Bank it or push on. Miss and lose it."
+    },
+    {
+      "type": "text",
+      "id": "item_3_bold",
+      "label": "List item 3 (bold part)",
+      "default": "VT"
+    },
+    {
+      "type": "text",
+      "id": "item_3",
+      "label": "List item 3",
+      "default": "Q2 parks the car in your Garage. Q3 steals one."
+    },
+    {
+      "type": "text",
+      "id": "item_4_bold",
+      "label": "List item 4 (bold part)",
+      "default": "Buy"
+    },
+    {
+      "type": "text",
+      "id": "item_4",
+      "label": "List item 4",
+      "default": "any car from the Lot for 500."
+    },
+    {
+      "type": "text",
+      "id": "paragraph_2",
+      "label": "Paragraph 2",
+      "default": "Easy"
+    },
+    {
+      "type": "text",
+      "id": "subheading_2",
+      "label": "Subheading 2",
+      "default": "Sunday Drive"
+    },
+    {
+      "type": "text",
+      "id": "stat_4",
+      "label": "Stat 4 value",
+      "default": "Players"
+    },
+    {
+      "type": "text",
+      "id": "stat_4_label",
+      "label": "Stat 4 label",
+      "default": "2–8"
+    },
+    {
+      "type": "text",
+      "id": "stat_5",
+      "label": "Stat 5 value",
+      "default": "Die"
+    },
+    {
+      "type": "text",
+      "id": "stat_5_label",
+      "label": "Stat 5 label",
+      "default": "No"
+    },
+    {
+      "type": "text",
+      "id": "stat_6",
+      "label": "Stat 6 value",
+      "default": "Win"
+    },
+    {
+      "type": "text",
+      "id": "stat_6_label",
+      "label": "Stat 6 label",
+      "default": "1,000 pts or 3–4 cars"
+    },
+    {
+      "type": "text",
+      "id": "item_5_bold",
+      "label": "List item 5 (bold part)",
+      "default": "Pick"
+    },
+    {
+      "type": "text",
+      "id": "item_5",
+      "label": "List item 5",
+      "default": "Point at any card back in the Passenger’s hand."
+    },
+    {
+      "type": "text",
+      "id": "item_6_bold",
+      "label": "List item 6 (bold part)",
+      "default": "Answer"
+    },
+    {
+      "type": "text",
+      "id": "item_6",
+      "label": "List item 6",
+      "default": "until you miss. Points lock in: 100, 150, 250."
+    },
+    {
+      "type": "text",
+      "id": "item_7_bold",
+      "label": "List item 7 (bold part)",
+      "default": "Cars"
+    },
+    {
+      "type": "text",
+      "id": "item_7",
+      "label": "List item 7",
+      "default": "Q2 parks it. Q3 steals one. A miss keeps what you won."
+    },
+    {
+      "type": "text",
+      "id": "item_8_bold",
+      "label": "List item 8 (bold part)",
+      "default": "Buy"
+    },
+    {
+      "type": "text",
+      "id": "item_8",
+      "label": "List item 8",
+      "default": "any car from the Lot for 250."
+    },
+    {
+      "type": "text",
+      "id": "paragraph_3",
+      "label": "Paragraph 3",
+      "default": "Social"
+    },
+    {
+      "type": "text",
+      "id": "subheading_3",
+      "label": "Subheading 3",
+      "default": "Garage Talk"
+    },
+    {
+      "type": "text",
+      "id": "stat_7",
+      "label": "Stat 7 value",
+      "default": "Players"
+    },
+    {
+      "type": "text",
+      "id": "stat_7_label",
+      "label": "Stat 7 label",
+      "default": "Any"
+    },
+    {
+      "type": "text",
+      "id": "stat_8",
+      "label": "Stat 8 value",
+      "default": "Die"
+    },
+    {
+      "type": "text",
+      "id": "stat_8_label",
+      "label": "Stat 8 label",
+      "default": "No"
+    },
+    {
+      "type": "text",
+      "id": "stat_9",
+      "label": "Stat 9 value",
+      "default": "Win"
+    },
+    {
+      "type": "text",
+      "id": "stat_9_label",
+      "label": "Stat 9 label",
+      "default": "Bragging rights"
+    },
+    {
+      "type": "text",
+      "id": "item_9_bold",
+      "label": "List item 9 (bold part)",
+      "default": "Grab"
+    },
+    {
+      "type": "text",
+      "id": "item_9",
+      "label": "List item 9",
+      "default": "a card and show off the back."
+    },
+    {
+      "type": "text",
+      "id": "item_10_bold",
+      "label": "List item 10 (bold part)",
+      "default": "Ask"
+    },
+    {
+      "type": "text",
+      "id": "item_10",
+      "label": "List item 10",
+      "default": "any question, to one person or the room."
+    },
+    {
+      "type": "text",
+      "id": "item_11_bold",
+      "label": "List item 11 (bold part)",
+      "default": "Argue"
+    },
+    {
+      "type": "text",
+      "id": "item_11",
+      "label": "List item 11",
+      "default": "specs. Tell the story about your uncle’s car."
+    },
+    {
+      "type": "text",
+      "id": "item_12_bold",
+      "label": "List item 12 (bold part)",
+      "default": "Pass"
+    },
+    {
+      "type": "text",
+      "id": "item_12",
+      "label": "List item 12",
+      "default": "the deck."
+    }
+  ],
+  "presets": [
+    {
+      "name": "How to play · Modes"
+    }
+  ]
+}
+{% endschema %}

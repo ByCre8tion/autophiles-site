@@ -1,0 +1,69 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "AUTOPHILES",
+    "theme_version": "2.0.0",
+    "theme_author": "Cre8tive",
+    "theme_documentation_url": "https://bycre8tive.com",
+    "theme_support_url": "https://bycre8tive.com"
+  },
+  {
+    "name": "Logo and brand",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Header logo mark", "info": "Shown at 35px tall next to the wordmark. Leave empty to use the AP gear." },
+      { "type": "text", "id": "logo_text", "label": "Wordmark text", "default": "AUTOPHILES", "info": "Clear it to show the logo image only." },
+      { "type": "checkbox", "id": "logo_tm", "label": "Show ™ after the wordmark", "default": true },
+      { "type": "image_picker", "id": "footer_logo", "label": "Footer badge", "info": "Leave empty to use the AP badge." },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "Square, at least 64 × 64 px." },
+      { "type": "color", "id": "brand_color", "label": "Brand red", "default": "#C60000", "info": "Used for buttons, prices, kickers and the announcement bar." }
+    ]
+  },
+  {
+    "name": "Announcement bar",
+    "settings": [
+      { "type": "checkbox", "id": "announce_show", "label": "Show announcement bar", "default": true },
+      { "type": "text", "id": "announce", "label": "Text", "default": "No app, no screen. Pre-orders are open. Free Squarebody Syndicate Expansion with every Starter Deck. Est. ship spring 2027." },
+      { "type": "text", "id": "announce_short", "label": "Short text for phones", "default": "No app, no screen. Pre-orders open. Free expansion with every Starter Deck.", "info": "Leave empty to show the full text on phones too." },
+      { "type": "url", "id": "announce_link", "label": "Link (optional)" },
+      { "type": "color", "id": "announce_bg", "label": "Background", "default": "#C60000" },
+      { "type": "color", "id": "announce_fg", "label": "Text color", "default": "#FFFFFF" }
+    ]
+  },
+  {
+    "name": "Header",
+    "settings": [
+      { "type": "link_list", "id": "header_menu", "label": "Main menu", "default": "main-menu" },
+      { "type": "text", "id": "cta_label", "label": "Header button label", "default": "Pre-order" },
+      { "type": "text", "id": "cta_label_long", "label": "Menu and mobile bar button label", "default": "Pre-order the Starter Deck · $29.99" },
+      { "type": "url", "id": "cta_url", "label": "Button link", "info": "Leave empty to link to the shop." }
+    ]
+  },
+  {
+    "name": "Footer",
+    "settings": [
+      { "type": "textarea", "id": "footer_blurb", "label": "Blurb under the badge", "default": "The automotive trivia card game. Printed on paper, played out loud. No app, no screen, no batteries." },
+      { "type": "link_list", "id": "footer_menu", "label": "Footer menu", "info": "Pick a menu with three top level items (Game, Help, Company); each one's sub links become a column." },
+      { "type": "text", "id": "footer_signoff", "label": "Sign off line", "default": "Analog is King.", "info": "Clear it to hide the big sign off." },
+      { "type": "text", "id": "footer_signoff_big", "label": "Sign off, big cut mark", "default": "Analog is King" },
+      { "type": "textarea", "id": "legal", "label": "Legal line", "default": "AUTOPHILES™ is a trademark of AUTOPHILES. Vehicle names and model designations are trademarks of their respective owners and are used for identification only. AUTOPHILES is not affiliated with or endorsed by any vehicle manufacturer." }
+    ]
+  },
+  {
+    "name": "Social links",
+    "settings": [
+      { "type": "url", "id": "instagram_url", "label": "Instagram" },
+      { "type": "url", "id": "tiktok_url", "label": "TikTok" },
+      { "type": "url", "id": "youtube_url", "label": "YouTube" }
+    ]
+  },
+  {
+    "name": "Products and pre-orders",
+    "settings": [
+      { "type": "text", "id": "ship_line", "label": "Ship estimate line", "default": "Est. ship spring 2027" },
+      { "type": "text", "id": "preorder_badge", "label": "Pre-order badge", "default": "Pre-order" },
+      { "type": "text", "id": "gate_badge", "label": "Coming later badge", "default": "Notify me" },
+      { "type": "text", "id": "gate_tag", "label": "Product tag that means coming later", "default": "notify-me", "info": "Products with this tag show a Notify me form instead of a buy button." },
+      { "type": "text", "id": "gift_line", "label": "Free gift line", "default": "Free Squarebody Syndicate Expansion with every Starter Deck pre-order ($14.99 value)" }
+    ]
+  }
+]

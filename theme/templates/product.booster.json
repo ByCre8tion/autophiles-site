@@ -1,0 +1,147 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "lead": "Ten cards built for the 1973–87 GM truck faithful.",
+        "bullets": "4 Vehicle Trivia cards (1973–87 GM trucks)\n4 General Trivia cards\n1 QR card and 1 decal card\nSealed in a parts counter wrap",
+        "specs": "Cards: 10\nWrap: 3.625 × 2.625 × 0.375 in",
+        "accent": "sb"
+      }
+    },
+    "story": {
+      "type": "product-story",
+      "settings": {
+        "kicker_number": "01",
+        "kicker": "About this pack",
+        "heading": "Ten cards built for the 1973–87 GM truck faithful."
+      },
+      "blocks": {
+        "b1": {
+          "type": "paragraph",
+          "settings": {
+            "text": "AUTOPHILES teamed up with Squarebody Syndicate to put the Rounded Line era on the table. This booster shuffles straight into your Starter Deck with four Squarebody trucks to win in Vehicle Trivia, four General Trivia cards, plus a QR card and a decal card."
+          }
+        },
+        "b2": {
+          "type": "paragraph",
+          "settings": {
+            "text": "Think you know the difference between a Scottsdale and a Silverado? Or what GMC called the bed Chevy called Fleetside? Prove it."
+          }
+        },
+        "b3": {
+          "type": "inside",
+          "settings": {
+            "name": "Cards",
+            "qty": "Qty 10"
+          }
+        },
+        "b4": {
+          "type": "inside",
+          "settings": {
+            "name": "Vehicle Trivia",
+            "qty": "Qty 4"
+          }
+        },
+        "b5": {
+          "type": "inside",
+          "settings": {
+            "name": "General Trivia",
+            "qty": "Qty 4"
+          }
+        },
+        "b6": {
+          "type": "inside",
+          "settings": {
+            "name": "QR and decal cards",
+            "qty": "Qty 2"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ]
+    },
+    "sample": {
+      "type": "product-sample",
+      "settings": {
+        "kicker_number": "03",
+        "car": "1982 GMC K1500 Sierra Classic",
+        "card_id": "GMV1-010",
+        "card_color": "sb"
+      },
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "label": "Sample question",
+            "question": "Chevy called its smooth-sided pickup bed Fleetside. What did GMC call it?",
+            "answer": "Wideside"
+          }
+        }
+      },
+      "block_order": [
+        "b1"
+      ]
+    },
+    "fineprint": {
+      "type": "product-fineprint",
+      "settings": {
+        "kicker_number": "04",
+        "disclaimer": "Chevrolet and GMC are trademarks of General Motors. Not affiliated with or endorsed by GM. Vehicle names and model designations are trademarks of their respective owners and are used for identification only. AUTOPHILES is not affiliated with or endorsed by any vehicle manufacturer. Product images may show concept art. Final packaging may vary."
+      },
+      "blocks": {
+        "b1": {
+          "type": "item",
+          "settings": {
+            "question": "Pre-order terms",
+            "answer": "<p>You’re charged in full at checkout. Est. ship spring 2027. Cancel anytime before shipping for a full refund. If the date moves, we’ll email you and you choose to wait or cancel.</p>"
+          }
+        },
+        "b2": {
+          "type": "item",
+          "settings": {
+            "question": "Shipping",
+            "answer": "<p>US only. Shipping is calculated at checkout.</p>"
+          }
+        },
+        "b3": {
+          "type": "item",
+          "settings": {
+            "question": "Players and age",
+            "answer": "<p>Track Day 2–6 players, Sunday Drive 2–8, Garage Talk any number. Ages 14 and up.</p>"
+          }
+        },
+        "b4": {
+          "type": "item",
+          "settings": {
+            "question": "Card counts",
+            "answer": "<p>4 Vehicle Trivia cards (1973–87 GM trucks). 4 General Trivia cards. 1 QR card and 1 decal card. Sealed in a parts counter wrap.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "cross": {
+      "type": "product-cross",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "story",
+    "sample",
+    "fineprint",
+    "cross"
+  ]
+}

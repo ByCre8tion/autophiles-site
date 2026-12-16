@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "about-1": {
+      "type": "about-1",
+      "settings": {}
+    },
+    "about-2": {
+      "type": "about-2",
+      "settings": {
+        "button_link": "/pages/card-correction"
+      }
+    },
+    "about-3": {
+      "type": "about-3",
+      "settings": {
+        "button_link": "/products/general-starter-deck",
+        "button_2_link": "/pages/how-to-play"
+      }
+    }
+  },
+  "order": [
+    "about-1",
+    "about-2",
+    "about-3"
+  ]
+}

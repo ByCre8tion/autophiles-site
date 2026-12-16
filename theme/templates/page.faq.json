@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "faq-1": {
+      "type": "faq-1",
+      "settings": {}
+    },
+    "faq-2": {
+      "type": "faq-2",
+      "settings": {
+        "button_5_link": "/pages/contact",
+        "button_6_link": "/pages/card-correction"
+      }
+    },
+    "faq-3": {
+      "type": "faq-3",
+      "settings": {}
+    }
+  },
+  "order": [
+    "faq-1",
+    "faq-2",
+    "faq-3"
+  ]
+}

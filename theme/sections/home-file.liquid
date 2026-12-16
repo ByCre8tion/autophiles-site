@@ -1,0 +1,214 @@
+<section class="dk-sec dk-ink file-sec" id="file"> <div class="wrap"> <div class="dhead"> <div><p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p><h2 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h2></div> <div class="dhead-r"><p class="lead">{{ section.settings.lead }}</p><a class="btn btn-ivory" href='{{ section.settings.button_link | default: "/pages/nominate-your-ride" }}'> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></a></div> </div> </div> <div aria-label="Cars and trucks from the shoot, on Polaroids" class="pmq"> <div class="pmq-row"><div class="pmq-track"><div class="pmq-set"><figure class="polaroid taped" style="--tilt:-3deg"> <span class="ph"><img alt="" data-gen="r-red-truck" decoding="async" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-red-truck.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption }}</span></figcaption> </figure><figure class="polaroid tacked" style="--tilt:2deg"> <span class="ph"><img alt="" data-gen="r-sb-rally" decoding="async" loading="lazy" src="{% if section.settings.image_2 %}{{ section.settings.image_2 | image_url: width: 1800 }}{% else %}{{ 'r-sb-rally.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_2 }}</span></figcaption> </figure><figure class="polaroid taped" style="--tilt:-1.5deg"> <span class="ph"><img alt="" data-gen="r-tailgate-blue" decoding="async" loading="lazy" src="{% if section.settings.image_3 %}{{ section.settings.image_3 | image_url: width: 1800 }}{% else %}{{ 'r-tailgate-blue.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_3 }}</span></figcaption> </figure><figure class="polaroid taped" style="--tilt:3deg"> <span class="ph"><img alt="" data-gen="r-sb-shop" decoding="async" loading="lazy" src="{% if section.settings.image_4 %}{{ section.settings.image_4 | image_url: width: 1800 }}{% else %}{{ 'r-sb-shop.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_4 }}</span></figcaption> </figure><figure class="polaroid tacked" style="--tilt:-2deg"> <span class="ph"><img alt="" data-gen="r-hood-food" decoding="async" loading="lazy" src="{% if section.settings.image_5 %}{{ section.settings.image_5 | image_url: width: 1800 }}{% else %}{{ 'r-hood-food.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_5 }}</span></figcaption> </figure><figure class="polaroid taped" style="--tilt:1.5deg"> <span class="ph"><img alt="" data-gen="r-sb-twotone" decoding="async" loading="lazy" src="{% if section.settings.image_6 %}{{ section.settings.image_6 | image_url: width: 1800 }}{% else %}{{ 'r-sb-twotone.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_6 }}</span></figcaption> </figure><figure class="polaroid taped" style="--tilt:-2.5deg"> <span class="ph"><img alt="" data-gen="r-group-night" decoding="async" loading="lazy" src="{% if section.settings.image_7 %}{{ section.settings.image_7 | image_url: width: 1800 }}{% else %}{{ 'r-group-night.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_7 }}</span></figcaption> </figure></div><div aria-hidden="true" class="pmq-set"><figure class="polaroid taped" style="--tilt:-3deg"> <span class="ph"><img alt="" data-gen="r-red-truck" decoding="async" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-red-truck.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption }}</span></figcaption> </figure><figure class="polaroid tacked" style="--tilt:2deg"> <span class="ph"><img alt="" data-gen="r-sb-rally" decoding="async" loading="lazy" src="{% if section.settings.image_2 %}{{ section.settings.image_2 | image_url: width: 1800 }}{% else %}{{ 'r-sb-rally.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_2 }}</span></figcaption> </figure><figure class="polaroid taped" style="--tilt:-1.5deg"> <span class="ph"><img alt="" data-gen="r-tailgate-blue" decoding="async" loading="lazy" src="{% if section.settings.image_3 %}{{ section.settings.image_3 | image_url: width: 1800 }}{% else %}{{ 'r-tailgate-blue.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_3 }}</span></figcaption> </figure><figure class="polaroid taped" style="--tilt:3deg"> <span class="ph"><img alt="" data-gen="r-sb-shop" decoding="async" loading="lazy" src="{% if section.settings.image_4 %}{{ section.settings.image_4 | image_url: width: 1800 }}{% else %}{{ 'r-sb-shop.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_4 }}</span></figcaption> </figure><figure class="polaroid tacked" style="--tilt:-2deg"> <span class="ph"><img alt="" data-gen="r-hood-food" decoding="async" loading="lazy" src="{% if section.settings.image_5 %}{{ section.settings.image_5 | image_url: width: 1800 }}{% else %}{{ 'r-hood-food.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_5 }}</span></figcaption> </figure><figure class="polaroid taped" style="--tilt:1.5deg"> <span class="ph"><img alt="" data-gen="r-sb-twotone" decoding="async" loading="lazy" src="{% if section.settings.image_6 %}{{ section.settings.image_6 | image_url: width: 1800 }}{% else %}{{ 'r-sb-twotone.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_6 }}</span></figcaption> </figure><figure class="polaroid taped" style="--tilt:-2.5deg"> <span class="ph"><img alt="" data-gen="r-group-night" decoding="async" loading="lazy" src="{% if section.settings.image_7 %}{{ section.settings.image_7 | image_url: width: 1800 }}{% else %}{{ 'r-group-night.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_7 }}</span></figcaption> </figure></div></div></div> <div class="pmq-row pmq-rev"><div class="pmq-track"><div class="pmq-set"><figure class="polaroid taped" style="--tilt:2.5deg"> <span class="ph"><img alt="" data-gen="r-sb-hood" decoding="async" loading="lazy" src="{% if section.settings.image_15 %}{{ section.settings.image_15 | image_url: width: 1800 }}{% else %}{{ 'r-sb-hood.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_15 }}</span></figcaption> </figure><figure class="polaroid taped" style="--tilt:-2deg"> <span class="ph"><img alt="" data-gen="r-tailgate-farm" decoding="async" loading="lazy" src="{% if section.settings.image_16 %}{{ section.settings.image_16 | image_url: width: 1800 }}{% else %}{{ 'r-tailgate-farm.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_16 }}</span></figcaption> </figure><figure class="polaroid tacked" style="--tilt:1.5deg"> <span class="ph"><img alt="" data-gen="r-sb-toolbox" decoding="async" loading="lazy" src="{% if section.settings.image_17 %}{{ section.settings.image_17 | image_url: width: 1800 }}{% else %}{{ 'r-sb-toolbox.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_17 }}</span></figcaption> </figure><figure class="polaroid taped" style="--tilt:-3deg"> <span class="ph"><img alt="" data-gen="r-garage-table" decoding="async" loading="lazy" src="{% if section.settings.image_18 %}{{ section.settings.image_18 | image_url: width: 1800 }}{% else %}{{ 'r-garage-table.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_18 }}</span></figcaption> </figure><figure class="polaroid taped" style="--tilt:2deg"> <span class="ph"><img alt="" data-gen="r-diner" decoding="async" loading="lazy" src="{% if section.settings.image_19 %}{{ section.settings.image_19 | image_url: width: 1800 }}{% else %}{{ 'r-diner.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_19 }}</span></figcaption> </figure><figure class="polaroid tacked" style="--tilt:-1.5deg"> <span class="ph"><img alt="" data-gen="r-card-c10-photo" decoding="async" loading="lazy" src="{% if section.settings.image_20 %}{{ section.settings.image_20 | image_url: width: 1800 }}{% else %}{{ 'r-card-c10-photo.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_20 }}</span></figcaption> </figure><figure class="polaroid taped" style="--tilt:3deg"> <span class="ph"><img alt="" data-gen="r-two-play" decoding="async" loading="lazy" src="{% if section.settings.image_21 %}{{ section.settings.image_21 | image_url: width: 1800 }}{% else %}{{ 'r-two-play.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_21 }}</span></figcaption> </figure></div><div aria-hidden="true" class="pmq-set"><figure class="polaroid taped" style="--tilt:2.5deg"> <span class="ph"><img alt="" data-gen="r-sb-hood" decoding="async" loading="lazy" src="{% if section.settings.image_15 %}{{ section.settings.image_15 | image_url: width: 1800 }}{% else %}{{ 'r-sb-hood.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_15 }}</span></figcaption> </figure><figure class="polaroid taped" style="--tilt:-2deg"> <span class="ph"><img alt="" data-gen="r-tailgate-farm" decoding="async" loading="lazy" src="{% if section.settings.image_16 %}{{ section.settings.image_16 | image_url: width: 1800 }}{% else %}{{ 'r-tailgate-farm.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_16 }}</span></figcaption> </figure><figure class="polaroid tacked" style="--tilt:1.5deg"> <span class="ph"><img alt="" data-gen="r-sb-toolbox" decoding="async" loading="lazy" src="{% if section.settings.image_17 %}{{ section.settings.image_17 | image_url: width: 1800 }}{% else %}{{ 'r-sb-toolbox.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_17 }}</span></figcaption> </figure><figure class="polaroid taped" style="--tilt:-3deg"> <span class="ph"><img alt="" data-gen="r-garage-table" decoding="async" loading="lazy" src="{% if section.settings.image_18 %}{{ section.settings.image_18 | image_url: width: 1800 }}{% else %}{{ 'r-garage-table.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_18 }}</span></figcaption> </figure><figure class="polaroid taped" style="--tilt:2deg"> <span class="ph"><img alt="" data-gen="r-diner" decoding="async" loading="lazy" src="{% if section.settings.image_19 %}{{ section.settings.image_19 | image_url: width: 1800 }}{% else %}{{ 'r-diner.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_19 }}</span></figcaption> </figure><figure class="polaroid tacked" style="--tilt:-1.5deg"> <span class="ph"><img alt="" data-gen="r-card-c10-photo" decoding="async" loading="lazy" src="{% if section.settings.image_20 %}{{ section.settings.image_20 | image_url: width: 1800 }}{% else %}{{ 'r-card-c10-photo.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_20 }}</span></figcaption> </figure><figure class="polaroid taped" style="--tilt:3deg"> <span class="ph"><img alt="" data-gen="r-two-play" decoding="async" loading="lazy" src="{% if section.settings.image_21 %}{{ section.settings.image_21 | image_url: width: 1800 }}{% else %}{{ 'r-two-play.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_21 }}</span></figcaption> </figure></div></div></div> </div> </section>
+
+{% schema %}
+{
+  "name": "Home · Polaroids",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Polaroid 1 photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Polaroid 2 photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Polaroid 3 photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Polaroid 4 photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Polaroid 5 photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Polaroid 6 photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_7",
+      "label": "Polaroid 7 photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_15",
+      "label": "Polaroid 8 photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_16",
+      "label": "Polaroid 9 photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_17",
+      "label": "Polaroid 10 photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_18",
+      "label": "Polaroid 11 photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_19",
+      "label": "Polaroid 12 photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_20",
+      "label": "Polaroid 13 photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_21",
+      "label": "Polaroid 14 photo"
+    },
+    {
+      "type": "text",
+      "id": "kicker_number",
+      "label": "Kicker number",
+      "default": "03"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Put your car on a card"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading line 1",
+      "default": "Think your car"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading line 2",
+      "default": "deserves a card?"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_3",
+      "label": "Heading line 3 (optional)"
+    },
+    {
+      "type": "textarea",
+      "id": "lead",
+      "label": "Lead text",
+      "default": "We’re picking the trucks, cars and builds for future decks, and we want to hear from the people who actually drive them. Open the file to see who’s in it so far."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Nominate your ride"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Polaroid 1 caption",
+      "default": "Q3 settled, barely"
+    },
+    {
+      "type": "text",
+      "id": "caption_2",
+      "label": "Polaroid 2 caption",
+      "default": "Dust and a light bar"
+    },
+    {
+      "type": "text",
+      "id": "caption_3",
+      "label": "Polaroid 3 caption",
+      "default": "Tailgate, two boxes"
+    },
+    {
+      "type": "text",
+      "id": "caption_4",
+      "label": "Polaroid 4 caption",
+      "default": "Syndicate shop, trike parked"
+    },
+    {
+      "type": "text",
+      "id": "caption_5",
+      "label": "Polaroid 5 caption",
+      "default": "Lunch on the decklid"
+    },
+    {
+      "type": "text",
+      "id": "caption_6",
+      "label": "Polaroid 6 caption",
+      "default": "Number 20, after hours"
+    },
+    {
+      "type": "text",
+      "id": "caption_7",
+      "label": "Polaroid 7 caption",
+      "default": "The bay, late, nobody leaving"
+    },
+    {
+      "type": "text",
+      "id": "caption_15",
+      "label": "Polaroid 8 caption",
+      "default": "Two tone, headlights on"
+    },
+    {
+      "type": "text",
+      "id": "caption_16",
+      "label": "Polaroid 9 caption",
+      "default": "Farm road, cards out"
+    },
+    {
+      "type": "text",
+      "id": "caption_17",
+      "label": "Polaroid 10 caption",
+      "default": "Toolbox and a fresh deck"
+    },
+    {
+      "type": "text",
+      "id": "caption_18",
+      "label": "Polaroid 11 caption",
+      "default": "Six players, one die"
+    },
+    {
+      "type": "text",
+      "id": "caption_19",
+      "label": "Polaroid 12 caption",
+      "default": "Diner counter, Sunday Drive"
+    },
+    {
+      "type": "text",
+      "id": "caption_20",
+      "label": "Polaroid 13 caption",
+      "default": "The 1977 Big 10 card"
+    },
+    {
+      "type": "text",
+      "id": "caption_21",
+      "label": "Polaroid 14 caption",
+      "default": "Two up, Q2 pending"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home · Polaroids"
+    }
+  ]
+}
+{% endschema %}

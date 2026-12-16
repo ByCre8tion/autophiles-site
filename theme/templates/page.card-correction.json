@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "correction-1": {
+      "type": "correction-1",
+      "settings": {}
+    },
+    "correction-2": {
+      "type": "correction-2",
+      "settings": {}
+    }
+  },
+  "order": [
+    "correction-1",
+    "correction-2"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "shipping-1": {
+      "type": "shipping-1",
+      "settings": {
+        "button_link": "/products/general-starter-deck"
+      }
+    },
+    "shipping-2": {
+      "type": "shipping-2",
+      "settings": {}
+    }
+  },
+  "order": [
+    "shipping-1",
+    "shipping-2"
+  ]
+}

@@ -1,0 +1,32 @@
+<section class="dk-sec dk-paper" style="padding-top:0">
+  <div class="wrap">
+    <div class="dhead"><div><p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p><h2 class="h2"><span class="mask"><span>{{ section.settings.heading }}</span></span></h2></div><div class="dhead-r"><p class="lead">{{ section.settings.lead }}{% if section.settings.terms_label != blank %} <a class="link" href="{{ section.settings.terms_link | default: '/pages/pre-order-shipping' }}">{{ section.settings.terms_label }}</a>.{% endif %}</p></div></div>
+    <div class="dk-card pdp-acc"><div class="acc">
+      {%- for block in section.blocks -%}
+      <div class="acc-item" {{ block.shopify_attributes }}><h3 style="margin:0"><button aria-controls="fp-{{ section.id }}-{{ forloop.index }}" aria-expanded="false" class="acc-btn"><span>{{ block.settings.question }}</span><span aria-hidden="true" class="pl">+</span></button></h3><div class="acc-panel" hidden id="fp-{{ section.id }}-{{ forloop.index }}"><div class="rte">{{ block.settings.answer }}</div></div></div>
+      {%- endfor -%}
+    </div></div>
+    {% if section.settings.disclaimer != blank %}<p class="disclaimer" style="margin-top:28px">{{ section.settings.disclaimer }}</p>{% endif %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Product · Fine print",
+  "settings": [
+    { "type": "text", "id": "kicker_number", "label": "Kicker number", "default": "04" },
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Good to know" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The fine print." },
+    { "type": "textarea", "id": "lead", "label": "Lead text", "default": "Pre-order terms, shipping, players and what’s in the box." },
+    { "type": "text", "id": "terms_label", "label": "Terms link label", "default": "Full terms" },
+    { "type": "url", "id": "terms_link", "label": "Terms link" },
+    { "type": "textarea", "id": "disclaimer", "label": "Disclaimer", "default": "Vehicle names and model designations are trademarks of their respective owners and are used for identification only. AUTOPHILES is not affiliated with or endorsed by any vehicle manufacturer. Product images may show concept art. Final packaging may vary." }
+  ],
+  "blocks": [
+    { "type": "item", "name": "Fine print item", "settings": [
+      { "type": "text", "id": "question", "label": "Title", "default": "Pre-order terms" },
+      { "type": "richtext", "id": "answer", "label": "Text", "default": "<p>You’re charged in full at checkout. Est. ship spring 2027. Cancel anytime before shipping for a full refund. If the date moves, we’ll email you and you choose to wait or cancel.</p>" }
+    ] }
+  ],
+  "presets": [ { "name": "Product · Fine print" } ]
+}
+{% endschema %}

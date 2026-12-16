@@ -1,0 +1,72 @@
+<section class="dk-sec dk-paper sub-hero" data-rhero=""><div class="wrap faq-hero"> <div> <p class="dl" data-r=""><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p> <h1 class="h2" data-r="">{{ section.settings.heading }}</h1> <p class="lead" data-r="">{{ section.settings.lead }}</p> <label class="lookup" data-r=""><svg aria-hidden="true" class="ico" data-draw="" data-i="search"><use href="#i-search"></use></svg><input aria-label="Search the questions" data-ticket-search="" placeholder="Ticket no. or keyword" type="search"/></label> </div> <div class="faq-pics" data-r=""><figure class="polaroid taped" style="--tilt:-3deg"> <span class="ph"><img alt="" data-gen="r-box-open" decoding="async" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-box-open.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption }}</span><span class="dymo">{{ section.settings.caption_tag }}</span></figcaption> </figure><figure class="polaroid tacked" style="--tilt:2deg"> <span class="ph"><img alt="" data-gen="r-table-top" decoding="async" loading="lazy" src="{% if section.settings.image_2 %}{{ section.settings.image_2 | image_url: width: 1800 }}{% else %}{{ 'r-table-top.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_2 }}</span><span class="dymo">{{ section.settings.caption_2_tag }}</span></figcaption> </figure></div> </div></section>
+
+{% schema %}
+{
+  "name": "FAQ · Hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image 2"
+    },
+    {
+      "type": "text",
+      "id": "kicker_number",
+      "label": "Kicker number",
+      "default": "01"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Service desk"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Questions."
+    },
+    {
+      "type": "text",
+      "id": "lead",
+      "label": "Lead text",
+      "default": "Answers from the people who wrote the rules. Pull a ticket, or look one up."
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Caption",
+      "default": "Everything in the box"
+    },
+    {
+      "type": "text",
+      "id": "caption_tag",
+      "label": "Caption tag",
+      "default": "Shop"
+    },
+    {
+      "type": "text",
+      "id": "caption_2",
+      "label": "Caption 2",
+      "default": "Set up in thirty seconds"
+    },
+    {
+      "type": "text",
+      "id": "caption_2_tag",
+      "label": "Caption 2 tag",
+      "default": "Setup"
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ · Hero"
+    }
+  ]
+}
+{% endschema %}

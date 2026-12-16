@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "contact-1": {
+      "type": "contact-1",
+      "settings": {}
+    },
+    "contact-2": {
+      "type": "contact-2",
+      "settings": {}
+    }
+  },
+  "order": [
+    "contact-1",
+    "contact-2"
+  ]
+}

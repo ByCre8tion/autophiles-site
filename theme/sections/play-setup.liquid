@@ -1,0 +1,111 @@
+<section class="dk-sec dk-paper" id="setup"><div class="wrap"> <div class="dhead"><div><p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p><h2 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h2></div></div> <div class="dk-steps"> <article class="dk-step" style="--i:0"> <header class="dk-step-h"><h3>{{ section.settings.subheading }}</h3><span>Step 01 / 04</span></header> <div class="dk-step-body"> <div class="dk-step-c"><div class="dk-step-n">01</div><p>{{ section.settings.paragraph }}</p></div> <div class="dk-step-ph"><img alt="" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-hand-gt.jpg' | asset_url }}{% endif %}"/></div> </div> </article><article class="dk-step" style="--i:1"> <header class="dk-step-h"><h3>{{ section.settings.subheading_2 }}</h3><span>Step 02 / 04</span></header> <div class="dk-step-body"> <div class="dk-step-c"><div class="dk-step-n">02</div><p>{{ section.settings.paragraph_2 }}</p></div> <div class="dk-step-ph"><img alt="" loading="lazy" src="{% if section.settings.image_2 %}{{ section.settings.image_2 | image_url: width: 1800 }}{% else %}{{ 'r-dice.jpg' | asset_url }}{% endif %}"/></div> </div> </article><article class="dk-step" style="--i:2"> <header class="dk-step-h"><h3>{{ section.settings.subheading_3 }}</h3><span>Step 03 / 04</span></header> <div class="dk-step-body"> <div class="dk-step-c"><div class="dk-step-n">03</div><p>{{ section.settings.paragraph_3 }}</p></div> <div class="dk-step-ph"><img alt="" loading="lazy" src="{% if section.settings.image_3 %}{{ section.settings.image_3 | image_url: width: 1800 }}{% else %}{{ 'r-bar-hands.jpg' | asset_url }}{% endif %}"/></div> </div> </article><article class="dk-step" style="--i:3"> <header class="dk-step-h"><h3>{{ section.settings.subheading_4 }}</h3><span>Step 04 / 04</span></header> <div class="dk-step-body"> <div class="dk-step-c"><div class="dk-step-n">04</div><p>{{ section.settings.paragraph_4 }}</p></div> <div class="dk-step-ph"><img alt="" loading="lazy" src="{% if section.settings.image_4 %}{{ section.settings.image_4 | image_url: width: 1800 }}{% else %}{{ 'r-two-play.jpg' | asset_url }}{% endif %}"/></div> </div> </article> </div> </div></section>
+
+{% schema %}
+{
+  "name": "How to play · Setup",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Image 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Image 4"
+    },
+    {
+      "type": "text",
+      "id": "kicker_number",
+      "label": "Kicker number",
+      "default": "03"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "A round"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading line 1",
+      "default": "Four moves."
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading line 2",
+      "default": "That’s a turn."
+    },
+    {
+      "type": "text",
+      "id": "heading_line_3",
+      "label": "Heading line 3 (optional)"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Deal"
+    },
+    {
+      "type": "textarea",
+      "id": "paragraph",
+      "label": "Paragraph",
+      "default": "Shuffle GT and VT together. Five cards each, questions facing you, backs facing out. The last person to use a 10mm socket drives first."
+    },
+    {
+      "type": "text",
+      "id": "subheading_2",
+      "label": "Subheading 2",
+      "default": "Roll"
+    },
+    {
+      "type": "text",
+      "id": "paragraph_2",
+      "label": "Paragraph 2",
+      "default": "In Track Day the die picks the lane. Sunday Drive skips the die: the Driver points at a card back."
+    },
+    {
+      "type": "text",
+      "id": "subheading_3",
+      "label": "Subheading 3",
+      "default": "Answer"
+    },
+    {
+      "type": "text",
+      "id": "paragraph_3",
+      "label": "Paragraph 3",
+      "default": "The Passenger reads. Q1 is easy. Q3 is for the real ones. Stop and bank, or push on and risk the card."
+    },
+    {
+      "type": "text",
+      "id": "subheading_4",
+      "label": "Subheading 4",
+      "default": "Park it"
+    },
+    {
+      "type": "text",
+      "id": "paragraph_4",
+      "label": "Paragraph 4",
+      "default": "Right answers park cars in your Garage. Pass the keys counter clockwise and the Passenger drives next."
+    }
+  ],
+  "presets": [
+    {
+      "name": "How to play · Setup"
+    }
+  ]
+}
+{% endschema %}

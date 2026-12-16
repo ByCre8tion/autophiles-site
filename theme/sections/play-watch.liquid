@@ -1,0 +1,72 @@
+<section class="dk-sec dk-ink" id="watch"> <span aria-hidden="true" class="ghost">Watch</span><div class="wrap"> <div class="dhead"> <div><p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p><h2 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h2></div> <div class="dhead-r"><p class="lead">{{ section.settings.lead }}</p></div> </div> <div class="htp-video"> <img alt="" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-group-night.jpg' | asset_url }}{% endif %}"/> <button aria-label="Play: How to play AUTOPHILES, the demo round" class="htp-play" data-video=""><svg aria-hidden="true" class="ico lg" data-draw="" data-i="play"><use href="#i-play"></use></svg></button> <span class="htp-vlabel">Demo round · about 3 min</span> </div> <ul class="htp-chapters"><li><svg aria-hidden="true" class="ico" data-draw="" data-i="deck"><use href="#i-deck"></use></svg>{{ section.settings.item }}</li><li><svg aria-hidden="true" class="ico" data-draw="" data-i="die"><use href="#i-die"></use></svg>{{ section.settings.item_2 }}</li><li><svg aria-hidden="true" class="ico" data-draw="" data-i="tally"><use href="#i-tally"></use></svg>{{ section.settings.item_3 }}</li></ul> </div></section>
+
+{% schema %}
+{
+  "name": "How to play · Watch",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "kicker_number",
+      "label": "Kicker number",
+      "default": "02"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Now showing"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading line 1",
+      "default": "Watch a round."
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading line 2",
+      "default": "Then play one."
+    },
+    {
+      "type": "text",
+      "id": "heading_line_3",
+      "label": "Heading line 3 (optional)"
+    },
+    {
+      "type": "text",
+      "id": "lead",
+      "label": "Lead text",
+      "default": "The best way to learn AUTOPHILES is to watch somebody lose at it. Three minutes, start to finish."
+    },
+    {
+      "type": "text",
+      "id": "item",
+      "label": "List item",
+      "default": "Setup and the deal"
+    },
+    {
+      "type": "text",
+      "id": "item_2",
+      "label": "List item 2",
+      "default": "Track Day, roll by roll"
+    },
+    {
+      "type": "text",
+      "id": "item_3",
+      "label": "List item 3",
+      "default": "Scoring on a receipt"
+    }
+  ],
+  "presets": [
+    {
+      "name": "How to play · Watch"
+    }
+  ]
+}
+{% endschema %}

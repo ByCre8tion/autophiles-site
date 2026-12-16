@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "rarity-1": {
+      "type": "rarity-1",
+      "settings": {}
+    },
+    "rarity-2": {
+      "type": "rarity-2",
+      "settings": {}
+    }
+  },
+  "order": [
+    "rarity-1",
+    "rarity-2"
+  ]
+}

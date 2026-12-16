@@ -1,0 +1,48 @@
+{
+  "sections": {
+    "sb-1": {
+      "type": "sb-1",
+      "settings": {
+        "button_link": "/products/general-starter-deck",
+        "button_2_link": "#expansion"
+      }
+    },
+    "sb-expansion": {
+      "type": "sb-expansion",
+      "settings": {
+        "button_link": "/products/general-starter-deck",
+        "button_2_link": "/products/squarebody-syndicate-expansion"
+      }
+    },
+    "sb-box": {
+      "type": "sb-box",
+      "settings": {}
+    },
+    "sb-legacy": {
+      "type": "sb-legacy",
+      "settings": {
+        "button_link": "https://squarebodysyndicate.com",
+        "button_2_link": "https://www.instagram.com/squarebodysyndicate/"
+      }
+    },
+    "sb-builds": {
+      "type": "sb-builds",
+      "settings": {}
+    },
+    "sb-tag": {
+      "type": "sb-tag",
+      "settings": {
+        "button_link": "/products/general-starter-deck",
+        "button_2_link": "/pages/how-to-play#modes"
+      }
+    }
+  },
+  "order": [
+    "sb-1",
+    "sb-expansion",
+    "sb-box",
+    "sb-legacy",
+    "sb-builds",
+    "sb-tag"
+  ]
+}

@@ -1,0 +1,43 @@
+<section class="dk-sec dk-paper sub-hero"><div class="wrap"> <div class="dhead"> <div><p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p><h1 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}</h1></div> <div class="dhead-r"><p class="lead">{{ section.settings.lead }}</p></div> </div> </div></section>
+
+{% schema %}
+{
+  "name": "Contact · Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker_number",
+      "label": "Kicker number",
+      "default": "01"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Contact"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading line 1",
+      "default": "Talk to us."
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading line 2 (optional)"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "lead",
+      "label": "Lead text",
+      "default": "Order questions, rules arguments, partnership ideas. <a class=\"link\" href=\"mailto:info@autophilesgame.com\">info@autophilesgame.com</a>. We answer within one business day."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact · Hero"
+    }
+  ]
+}
+{% endschema %}

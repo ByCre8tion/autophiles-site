@@ -1,0 +1,104 @@
+<section class="dk-sec dk-cream2"><div class="wrap sub-split"> <aside class="sub-aside"> <p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p> <h2 class="sub-h">{{ section.settings.heading }}</h2> <ul class="sub-list"> <li><i>{{ section.settings.item_1_number }}</i><b>{{ section.settings.item_1_title }}</b><span>{{ section.settings.item_1_text }}</span></li> <li><i>{{ section.settings.item_2_number }}</i><b>{{ section.settings.item_2_title }}</b><span>{{ section.settings.item_2_text }}</span></li> <li><i>{{ section.settings.item_3_number }}</i><b>{{ section.settings.item_3_title }}</b><span>{{ section.settings.item_3_text }}</span></li> </ul> </aside> {% form 'contact', class: 'form dk-form dk-card', id: 'form-correction' %}<input name="contact[form]" type="hidden" value="correction"/> <div class="fh"><b>Correction slip</b><small>{{ section.settings.note }}</small></div> <div class="two"><label class="f">Name<input autocomplete="name" name="contact[name]" required=""/></label><label class="f">Email<input autocomplete="email" name="contact[email]" placeholder="you@garage.com" required="" type="email"/></label></div> <div class="two"><label class="f">Card ID or vehicle name<input autocapitalize="characters" autocorrect="off" name="contact[card]" placeholder="DB-0011" required=""/></label><label class="f">Question<select name="contact[q]" required=""><option value="">Choose one</option><option>Q1</option><option>Q2</option><option>Q3</option></select></label></div> <label class="f">What’s wrong<textarea name="contact[what]" required=""></textarea></label> <label class="f">Source link<input name="contact[src]" placeholder="https://" type="url"/></label> {% if form.posted_successfully? %}<p class="ok" tabindex="-1">Sent. We will be in touch.</p>{% endif %}{{ form.errors | default_errors }} <div class="ff"><small>{{ section.settings.note_2 }}</small><button class="btn btn-primary" type="submit"> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></button></div> {% endform %} </div></section>
+
+{% schema %}
+{
+  "name": "Correction · Form",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker_number",
+      "label": "Kicker number",
+      "default": "02"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "What helps"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Bring the card. Bring a source."
+    },
+    {
+      "type": "text",
+      "id": "item_1_number",
+      "label": "Item 1 number",
+      "default": "01"
+    },
+    {
+      "type": "text",
+      "id": "item_1_title",
+      "label": "Item 1 title",
+      "default": "The card ID"
+    },
+    {
+      "type": "text",
+      "id": "item_1_text",
+      "label": "Item 1 text",
+      "default": "It’s printed on the card, like DB-0011. The vehicle name works too."
+    },
+    {
+      "type": "text",
+      "id": "item_2_number",
+      "label": "Item 2 number",
+      "default": "02"
+    },
+    {
+      "type": "text",
+      "id": "item_2_title",
+      "label": "Item 2 title",
+      "default": "The question"
+    },
+    {
+      "type": "text",
+      "id": "item_2_text",
+      "label": "Item 2 text",
+      "default": "Q1, Q2 or Q3, and what you think the answer should be."
+    },
+    {
+      "type": "text",
+      "id": "item_3_number",
+      "label": "Item 3 number",
+      "default": "03"
+    },
+    {
+      "type": "text",
+      "id": "item_3_title",
+      "label": "Item 3 title",
+      "default": "A source"
+    },
+    {
+      "type": "text",
+      "id": "item_3_text",
+      "label": "Item 3 text",
+      "default": "A link to a brochure, a spec sheet or a build record helps us check it faster."
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Small print",
+      "default": "Form no. AP 2003"
+    },
+    {
+      "type": "text",
+      "id": "note_2",
+      "label": "Small print 2",
+      "default": "Form no. AP 1981"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Submit correction"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Correction · Form"
+    }
+  ]
+}
+{% endschema %}

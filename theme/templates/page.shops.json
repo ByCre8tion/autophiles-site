@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "shops-1": {
+      "type": "shops-1",
+      "settings": {}
+    },
+    "shops-2": {
+      "type": "shops-2",
+      "settings": {}
+    }
+  },
+  "order": [
+    "shops-1",
+    "shops-2"
+  ]
+}

@@ -1,0 +1,146 @@
+<section class="dk-sec dk-cream2" id="score"><div class="wrap"> <div class="dhead"> <div><p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p><h2 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h2></div> <div class="dhead-r"><p class="lead">{{ section.settings.lead }}</p></div> </div> <div class="board"> <div class="board-receipt" data-rise=""> <span aria-hidden="true" class="tack"></span> <div aria-label="Scoring receipt" class="receipt"> <div class="hd">Autophiles parts counter<br/>Scoring ticket</div> <div class="r"><span>Track Day · GT Q1</span><span>100</span></div> <div class="r"><span>Track Day · GT Q2</span><span>250</span></div> <div class="r"><span>Track Day · GT Q3</span><span>500</span></div> <div class="r"><span>Track Day · buy from Lot</span><span>500</span></div> <div class="r t"><span>Track Day · win</span><span>1,500 or 5 cars</span></div> <div class="r"><span>Sunday Drive · Q1</span><span>100</span></div> <div class="r"><span>Sunday Drive · Q2</span><span>150</span></div> <div class="r"><span>Sunday Drive · Q3</span><span>250</span></div> <div class="r"><span>Sunday Drive · buy from Lot</span><span>250</span></div> <div class="r t"><span>Sunday Drive · win</span><span>1,000 or 3 to 4 cars</span></div> <div class="r"><span>Garage Talk</span><span>No score</span></div> <span class="hand">Josh 350 · Trev 600 · Ben 100</span> </div> </div> <div class="board-wall"> <figure class="polaroid taped" style="--tilt:-3deg"> <span class="ph"><img alt="" data-gen="r-tailgate-farm" decoding="async" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-tailgate-farm.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption }}</span><span class="dymo">{{ section.settings.caption_tag }}</span></figcaption> </figure><figure class="polaroid tacked" style="--tilt:2deg"> <span class="ph"><img alt="" data-gen="r-diner" decoding="async" loading="lazy" src="{% if section.settings.image_2 %}{{ section.settings.image_2 | image_url: width: 1800 }}{% else %}{{ 'r-diner.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_2 }}</span><span class="dymo">{{ section.settings.caption_2_tag }}</span></figcaption> </figure><figure class="polaroid taped" style="--tilt:-1.5deg"> <span class="ph"><img alt="" data-gen="r-hood-food" decoding="async" loading="lazy" src="{% if section.settings.image_3 %}{{ section.settings.image_3 | image_url: width: 1800 }}{% else %}{{ 'r-hood-food.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_3 }}</span><span class="dymo">{{ section.settings.caption_3_tag }}</span></figcaption> </figure><figure class="polaroid tacked" style="--tilt:3deg"> <span class="ph"><img alt="" data-gen="r-beer-hand" decoding="async" loading="lazy" src="{% if section.settings.image_4 %}{{ section.settings.image_4 | image_url: width: 1800 }}{% else %}{{ 'r-beer-hand.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_4 }}</span><span class="dymo">{{ section.settings.caption_4_tag }}</span></figcaption> </figure><figure class="polaroid taped" style="--tilt:-2deg"> <span class="ph"><img alt="" data-gen="r-garage-table" decoding="async" loading="lazy" src="{% if section.settings.image_5 %}{{ section.settings.image_5 | image_url: width: 1800 }}{% else %}{{ 'r-garage-table.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_5 }}</span><span class="dymo">{{ section.settings.caption_5_tag }}</span></figcaption> </figure><figure class="polaroid tacked" style="--tilt:1.5deg"> <span class="ph empty">Your win here</span> <figcaption><span>{{ section.settings.caption_6 }}</span></figcaption> </figure> </div> </div> <p class="board-note">{{ section.settings.paragraph }}</p> </div></section>
+
+{% schema %}
+{
+  "name": "How to play · Scoring",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Image 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Image 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Image 5"
+    },
+    {
+      "type": "text",
+      "id": "kicker_number",
+      "label": "Kicker number",
+      "default": "05"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Scoring · the winners’ wall"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading line 1",
+      "default": "Keep score."
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading line 2",
+      "default": "Then brag."
+    },
+    {
+      "type": "text",
+      "id": "heading_line_3",
+      "label": "Heading line 3 (optional)"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "lead",
+      "label": "Lead text",
+      "default": "Keep score on whatever is nearest. Won? Gloat, thank your sponsors, refuse interviews, and post the proof. Tag <strong>@autophilesgame</strong> and <strong>#AutophilesGarage</strong> to get pinned up here."
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Caption",
+      "default": "Tailgate round at the silos"
+    },
+    {
+      "type": "text",
+      "id": "caption_tag",
+      "label": "Caption tag",
+      "default": "Garage Talk"
+    },
+    {
+      "type": "text",
+      "id": "caption_2",
+      "label": "Caption 2",
+      "default": "Diner booth, one die"
+    },
+    {
+      "type": "text",
+      "id": "caption_2_tag",
+      "label": "Caption 2 tag",
+      "default": "Track Day"
+    },
+    {
+      "type": "text",
+      "id": "caption_3",
+      "label": "Caption 3",
+      "default": "Hood as a table"
+    },
+    {
+      "type": "text",
+      "id": "caption_3_tag",
+      "label": "Caption 3 tag",
+      "default": "Sunday Drive"
+    },
+    {
+      "type": "text",
+      "id": "caption_4",
+      "label": "Caption 4",
+      "default": "Stole the C10 on a Q3"
+    },
+    {
+      "type": "text",
+      "id": "caption_4_tag",
+      "label": "Caption 4 tag",
+      "default": "Track Day"
+    },
+    {
+      "type": "text",
+      "id": "caption_5",
+      "label": "Caption 5",
+      "default": "Shop night, six players"
+    },
+    {
+      "type": "text",
+      "id": "caption_5_tag",
+      "label": "Caption 5 tag",
+      "default": "Garage Talk"
+    },
+    {
+      "type": "text",
+      "id": "caption_6",
+      "label": "Caption 6",
+      "default": "Your win here"
+    },
+    {
+      "type": "text",
+      "id": "paragraph",
+      "label": "Paragraph",
+      "default": "Stand in photos until real posts come in. Credit always, permission first."
+    }
+  ],
+  "presets": [
+    {
+      "name": "How to play · Scoring"
+    }
+  ]
+}
+{% endschema %}

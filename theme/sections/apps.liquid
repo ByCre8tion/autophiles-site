@@ -1,0 +1,16 @@
+{%- comment -%} A home for app blocks (reviews, email capture, upsells). Add it from the customizer, then add app blocks to it. {%- endcomment -%}
+<section class="dk-sec dk-paper" {% if section.settings.compact %}style="padding-top:0"{% endif %}>
+  <div class="wrap">
+    {%- for block in section.blocks -%}
+      {% render block %}
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Apps",
+  "settings": [ { "type": "checkbox", "id": "compact", "label": "Less space above", "default": false } ],
+  "blocks": [ { "type": "@app" } ],
+  "presets": [ { "name": "Apps" } ]
+}
+{% endschema %}

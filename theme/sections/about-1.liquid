@@ -1,0 +1,114 @@
+<section class="dk-sec dk-paper sub-hero ab-hero"><div class="wrap"> <div class="dhead"> <div><p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p><h1 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h1></div> <div class="dhead-r"><p class="lead">{{ section.settings.lead }}</p></div> </div> <!-- The game: photo and story as one card, same section as the hero so no seam shows --> <div class="ab-story" data-rise=""> <div class="ab-story-ph"><div class="slot film" data-slot="r-garage-table"> <img alt="A round of AUTOPHILES in the garage" data-gen="r-garage-table" decoding="async" fetchpriority="auto" height="2000" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-garage-table.jpg' | asset_url }}{% endif %}" width="1600"/>  </div></div> <div class="ab-story-b"> <p class="dl"><b>{{ section.settings.kicker_2_number }}</b> {{ section.settings.kicker_2 }}</p> <h2 class="ab-h">{{ section.settings.heading }}</h2> <p>{{ section.settings.paragraph }}</p> <dl class="ab-facts"><div><dt>{{ section.settings.stat_1 }}</dt><dd>{{ section.settings.stat_1_label }}</dd></div><div><dt>{{ section.settings.stat_2 }}</dt><dd>{{ section.settings.stat_2_label }}</dd></div><div><dt>{{ section.settings.stat_3 }}</dt><dd>{{ section.settings.stat_3_label }}</dd></div></dl> </div> </div> </div></section>
+
+{% schema %}
+{
+  "name": "About · Story",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "kicker_number",
+      "label": "Kicker number",
+      "default": "01"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "About AUTOPHILES"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading line 1",
+      "default": "Built by car people."
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading line 2",
+      "default": "Checked like it matters."
+    },
+    {
+      "type": "text",
+      "id": "heading_line_3",
+      "label": "Heading line 3 (optional)"
+    },
+    {
+      "type": "text",
+      "id": "lead",
+      "label": "Lead text",
+      "default": "AUTOPHILES started the way every car argument starts: somebody at the table insisting they were right."
+    },
+    {
+      "type": "text",
+      "id": "kicker_2_number",
+      "label": "Kicker 2 number",
+      "default": "02"
+    },
+    {
+      "type": "text",
+      "id": "kicker_2",
+      "label": "Kicker 2",
+      "default": "The game"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "So we built a game that settles it."
+    },
+    {
+      "type": "textarea",
+      "id": "paragraph",
+      "label": "Paragraph",
+      "default": "A General Trivia deck about the whole car world. A Vehicle Trivia deck with the car right there on the back, so you learn to recognize it. Prewar to modern EVs, America to Europe and Japan."
+    },
+    {
+      "type": "text",
+      "id": "stat_1",
+      "label": "Stat 1 value",
+      "default": "200"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_label",
+      "label": "Stat 1 label",
+      "default": "Cards in the deck"
+    },
+    {
+      "type": "text",
+      "id": "stat_2",
+      "label": "Stat 2 value",
+      "default": "3"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_label",
+      "label": "Stat 2 label",
+      "default": "Questions per card"
+    },
+    {
+      "type": "text",
+      "id": "stat_3",
+      "label": "Stat 3 value",
+      "default": "1908–2024"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_label",
+      "label": "Stat 3 label",
+      "default": "Model T to Cybertruck"
+    }
+  ],
+  "presets": [
+    {
+      "name": "About · Story"
+    }
+  ]
+}
+{% endschema %}

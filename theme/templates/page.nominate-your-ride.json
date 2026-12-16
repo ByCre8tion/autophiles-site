@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "nominate-1": {
+      "type": "nominate-1",
+      "settings": {}
+    },
+    "nominate-2": {
+      "type": "nominate-2",
+      "settings": {}
+    }
+  },
+  "order": [
+    "nominate-1",
+    "nominate-2"
+  ]
+}

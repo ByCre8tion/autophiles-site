@@ -1,0 +1,134 @@
+<section class="dk-sec dk-cream2"><div class="wrap" style="max-width:1080px"> <div class="sub-row"><p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p><h2>{{ section.settings.heading }}</h2></div> <dl class="sub-terms dk-card"><div><dt>{{ section.settings.stat_1 }}</dt><dd>{{ section.settings.stat_1_label }}</dd></div><div><dt>{{ section.settings.stat_2 }}</dt><dd>{{ section.settings.stat_2_label }}</dd></div><div><dt>{{ section.settings.stat_3 }}</dt><dd>{{ section.settings.stat_3_label }}</dd></div><div><dt>{{ section.settings.stat_4 }}</dt><dd>{{ section.settings.stat_4_label }}</dd></div><div><dt>{{ section.settings.stat_5 }}</dt><dd>{{ section.settings.stat_5_label }}</dd></div><div><dt>{{ section.settings.stat_6 }}</dt><dd>{{ section.settings.stat_6_label }}</dd></div><div><dt>{{ section.settings.stat_7 }}</dt><dd>{{ section.settings.stat_7_label }}</dd></div><div><dt>{{ section.settings.stat_8 }}</dt><dd>{{ section.settings.stat_8_label }}</dd></div></dl> <p class="sub-note">{{ section.settings.paragraph }}</p> </div></section>
+
+{% schema %}
+{
+  "name": "Shipping · Details",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker_number",
+      "label": "Kicker number",
+      "default": "02"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "The terms"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The fine print, in plain words"
+    },
+    {
+      "type": "text",
+      "id": "stat_1",
+      "label": "Stat 1 value",
+      "default": "What you’re buying"
+    },
+    {
+      "type": "textarea",
+      "id": "stat_1_label",
+      "label": "Stat 1 label",
+      "default": "A pre-order for a product that is in production. Product images may show concept art. Final packaging may vary slightly."
+    },
+    {
+      "type": "text",
+      "id": "stat_2",
+      "label": "Stat 2 value",
+      "default": "Payment"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_label",
+      "label": "Stat 2 label",
+      "default": "Charged in full at checkout."
+    },
+    {
+      "type": "text",
+      "id": "stat_3",
+      "label": "Stat 3 value",
+      "default": "Ship estimate"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_label",
+      "label": "Stat 3 label",
+      "default": "Spring 2027. Ships from our fulfillment partner within the US."
+    },
+    {
+      "type": "text",
+      "id": "stat_4",
+      "label": "Stat 4 value",
+      "default": "Updates"
+    },
+    {
+      "type": "text",
+      "id": "stat_4_label",
+      "label": "Stat 4 label",
+      "default": "We email every pre-order customer with production updates and the moment orders ship."
+    },
+    {
+      "type": "text",
+      "id": "stat_5",
+      "label": "Stat 5 value",
+      "default": "If we’re late"
+    },
+    {
+      "type": "textarea",
+      "id": "stat_5_label",
+      "label": "Stat 5 label",
+      "default": "We’ll email you a new estimated date and the reason for the delay. You can wait or cancel for a full refund, your choice. If we can’t give you a new date, we’ll tell you that too."
+    },
+    {
+      "type": "text",
+      "id": "stat_6",
+      "label": "Stat 6 value",
+      "default": "Cancel anytime before shipping"
+    },
+    {
+      "type": "text",
+      "id": "stat_6_label",
+      "label": "Stat 6 label",
+      "default": "Full refund to your original payment method."
+    },
+    {
+      "type": "text",
+      "id": "stat_7",
+      "label": "Stat 7 value",
+      "default": "Mixed orders"
+    },
+    {
+      "type": "text",
+      "id": "stat_7_label",
+      "label": "Stat 7 label",
+      "default": "Everything in a pre-order ships together when the Starter Deck ships."
+    },
+    {
+      "type": "text",
+      "id": "stat_8",
+      "label": "Stat 8 value",
+      "default": "Shipping cost"
+    },
+    {
+      "type": "text",
+      "id": "stat_8_label",
+      "label": "Stat 8 label",
+      "default": "US only. Calculated at checkout. The flat rate will be posted here before pre-orders open."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "paragraph",
+      "label": "Paragraph",
+      "default": "Questions? <a href=\"/pages/contact\">Contact us</a> or email <a href=\"mailto:info@autophilesgame.com\">info@autophilesgame.com</a>."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shipping · Details"
+    }
+  ]
+}
+{% endschema %}

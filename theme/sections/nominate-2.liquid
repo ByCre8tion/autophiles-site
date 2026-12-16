@@ -1,0 +1,104 @@
+<section class="dk-sec dk-cream2"><div class="wrap sub-split"> <aside class="sub-aside"> <p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p> <h2 class="sub-h">{{ section.settings.heading }}</h2> <ul class="sub-list"> <li><i>{{ section.settings.item_1_number }}</i><b>{{ section.settings.item_1_title }}</b><span>{{ section.settings.item_1_text }}</span></li> <li><i>{{ section.settings.item_2_number }}</i><b>{{ section.settings.item_2_title }}</b><span>{{ section.settings.item_2_text }}</span></li> <li><i>{{ section.settings.item_3_number }}</i><b>{{ section.settings.item_3_title }}</b><span>{{ section.settings.item_3_text }}</span></li> </ul> </aside> {% form 'contact', class: 'form dk-form dk-card', id: 'form-nominate' %}<input name="contact[form]" type="hidden" value="nominate"/> <div class="fh"><b>Vehicle file</b><small>{{ section.settings.note }}</small></div> <div class="two"><label class="f">Name<input autocomplete="name" name="contact[name]" required=""/></label><label class="f">Email<input autocomplete="email" name="contact[email]" placeholder="you@garage.com" required="" type="email"/></label></div> <div class="two"><label class="f">Year<input inputmode="numeric" name="contact[year]" pattern="[0-9]{4}" placeholder="1979" required=""/></label><label class="f">Make<input name="contact[make]" placeholder="Chevrolet" required=""/></label></div> <div class="two"><label class="f">Model<input name="contact[model]" placeholder="K10" required=""/></label><label class="f">Factory stock or your build?<select name="contact[type]" required=""><option value="">Choose one</option><option>Factory stock</option><option>My build</option></select></label></div> <label class="f">Why it belongs in the game (200 characters)<textarea maxlength="200" name="contact[why]" required=""></textarea></label>  <label class="check"><input name="contact[consent]" required="" type="checkbox"/><span>Email me about my nomination and AUTOPHILES news.</span></label> {% if form.posted_successfully? %}<p class="ok" tabindex="-1">Sent. We will be in touch.</p>{% endif %}{{ form.errors | default_errors }} <div class="ff"><small>{{ section.settings.note_2 }}</small><button class="btn btn-primary" type="submit"> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></button></div> {% endform %} </div></section>
+
+{% schema %}
+{
+  "name": "Nominate · Form",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker_number",
+      "label": "Kicker number",
+      "default": "02"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Three ways in"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Open the vehicle file."
+    },
+    {
+      "type": "text",
+      "id": "item_1_number",
+      "label": "Item 1 number",
+      "default": "01"
+    },
+    {
+      "type": "text",
+      "id": "item_1_title",
+      "label": "Item 1 title",
+      "default": "Nominate a vehicle"
+    },
+    {
+      "type": "text",
+      "id": "item_1_text",
+      "label": "Item 1 text",
+      "default": "Factory stock. The car you think every player should know."
+    },
+    {
+      "type": "text",
+      "id": "item_2_number",
+      "label": "Item 2 number",
+      "default": "02"
+    },
+    {
+      "type": "text",
+      "id": "item_2_title",
+      "label": "Item 2 title",
+      "default": "Tell us about your build"
+    },
+    {
+      "type": "text",
+      "id": "item_2_text",
+      "label": "Item 2 text",
+      "default": "Your own truck or car, with a photo if you have one."
+    },
+    {
+      "type": "text",
+      "id": "item_3_number",
+      "label": "Item 3 number",
+      "default": "03"
+    },
+    {
+      "type": "text",
+      "id": "item_3_title",
+      "label": "Item 3 title",
+      "default": "Vote on what comes next"
+    },
+    {
+      "type": "text",
+      "id": "item_3_text",
+      "label": "Item 3 text",
+      "default": "Tell us which make, era or kind of build the next deck should cover."
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Small print",
+      "default": "Form no. AP 2004"
+    },
+    {
+      "type": "text",
+      "id": "note_2",
+      "label": "Small print 2",
+      "default": "Form no. AP 1984"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Submit my ride"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Nominate · Form"
+    }
+  ]
+}
+{% endschema %}

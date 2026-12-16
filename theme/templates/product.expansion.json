@@ -1,0 +1,147 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "lead": "52 new cards. One deep subject. Shuffle it in.",
+        "bullets": "25 Vehicle Trivia cards (Squarebody trucks)\n25 General Trivia cards\n1 QR card and 1 decal card\nPaper banded, in a factory parts style box",
+        "specs": "Cards: 52\nBox: Base 4.41 × 2.678 × 1.417 in",
+        "accent": "sb"
+      }
+    },
+    "story": {
+      "type": "product-story",
+      "settings": {
+        "kicker_number": "01",
+        "kicker": "About this pack",
+        "heading": "52 new cards. One deep subject. Shuffle it in."
+      },
+      "blocks": {
+        "b1": {
+          "type": "paragraph",
+          "settings": {
+            "text": "Expansions go all in on one corner of car culture: 25 Vehicle Trivia cards and 25 General Trivia cards in a factory parts box. Built to shuffle into any Starter Deck."
+          }
+        },
+        "b2": {
+          "type": "paragraph",
+          "settings": {
+            "text": "Free with every Starter Deck pre-order, or add one on its own."
+          }
+        },
+        "b3": {
+          "type": "inside",
+          "settings": {
+            "name": "Cards",
+            "qty": "Qty 52"
+          }
+        },
+        "b4": {
+          "type": "inside",
+          "settings": {
+            "name": "Vehicle Trivia",
+            "qty": "Qty 25"
+          }
+        },
+        "b5": {
+          "type": "inside",
+          "settings": {
+            "name": "General Trivia",
+            "qty": "Qty 25"
+          }
+        },
+        "b6": {
+          "type": "inside",
+          "settings": {
+            "name": "QR and decal cards",
+            "qty": "Qty 2"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ]
+    },
+    "sample": {
+      "type": "product-sample",
+      "settings": {
+        "kicker_number": "03",
+        "car": "1982 GMC K1500 Sierra Classic",
+        "card_id": "GMV1-010",
+        "card_color": "sb"
+      },
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "label": "Sample question",
+            "question": "Chevy called its smooth-sided pickup bed Fleetside. What did GMC call it?",
+            "answer": "Wideside"
+          }
+        }
+      },
+      "block_order": [
+        "b1"
+      ]
+    },
+    "fineprint": {
+      "type": "product-fineprint",
+      "settings": {
+        "kicker_number": "04",
+        "disclaimer": "Chevrolet and GMC are trademarks of General Motors. Not affiliated with or endorsed by GM. Vehicle names and model designations are trademarks of their respective owners and are used for identification only. AUTOPHILES is not affiliated with or endorsed by any vehicle manufacturer. Product images may show concept art. Final packaging may vary."
+      },
+      "blocks": {
+        "b1": {
+          "type": "item",
+          "settings": {
+            "question": "Pre-order terms",
+            "answer": "<p>You’re charged in full at checkout. Est. ship spring 2027. Cancel anytime before shipping for a full refund. If the date moves, we’ll email you and you choose to wait or cancel.</p>"
+          }
+        },
+        "b2": {
+          "type": "item",
+          "settings": {
+            "question": "Shipping",
+            "answer": "<p>US only. Shipping is calculated at checkout.</p>"
+          }
+        },
+        "b3": {
+          "type": "item",
+          "settings": {
+            "question": "Players and age",
+            "answer": "<p>Track Day 2–6 players, Sunday Drive 2–8, Garage Talk any number. Ages 14 and up.</p>"
+          }
+        },
+        "b4": {
+          "type": "item",
+          "settings": {
+            "question": "Card counts",
+            "answer": "<p>25 Vehicle Trivia cards (Squarebody trucks). 25 General Trivia cards. 1 QR card and 1 decal card. Paper banded, in a factory parts style box.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "cross": {
+      "type": "product-cross",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "story",
+    "sample",
+    "fineprint",
+    "cross"
+  ]
+}

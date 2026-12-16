@@ -1,0 +1,76 @@
+{%- comment -%}
+  Product page, top. Title, price, photos and the buy button come from the product in admin.
+  The lead, bullets and specs are section settings so each product template can say its own thing;
+  leave the lead empty to use the start of the product description.
+{%- endcomment -%}
+{%- assign gate = false -%}{%- if product.tags contains settings.gate_tag or product.available == false -%}{%- assign gate = true -%}{%- endif -%}
+{%- assign v = product.selected_or_first_available_variant -%}
+{%- assign badge = settings.preorder_badge -%}{%- if gate -%}{%- assign badge = settings.gate_badge -%}{%- endif -%}
+<div class="accent-{{ section.settings.accent }}"><div class="acc-bar" aria-hidden="true"></div></div>
+<div class="wrap">
+  <p class="crumbs"><a href="{{ routes.root_url }}">Home</a> / <a href="{{ routes.all_products_collection_url }}">Shop</a> / {{ product.title }}</p>
+  <div class="pdp">
+    <div class="gal">
+      <div class="main">{% for m in product.media %}<div class="slot film{% if forloop.first %} on{% endif %}" data-slot="m{{ m.id }}"><img src="{{ m | image_url: width: 1600 }}" alt="{{ m.alt | default: product.title | escape }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" decoding="async">{% if section.settings.cap != blank %}<span class="cap">{{ section.settings.cap }}</span>{% endif %}</div>{% else %}<div class="slot film on"><div class="ph">Product image</div></div>{% endfor %}</div>
+      {% if product.media.size > 1 %}<div class="thumbs" role="tablist" aria-label="Product photos">{% for m in product.media %}<button role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" data-shot="m{{ m.id }}" aria-label="{{ m.alt | default: product.title | escape }}">{{ m | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}</button>{% endfor %}</div>{% endif %}
+    </div>
+    <div class="buy">
+      <div class="tag" style="align-self:flex-start"><span>{{ badge }}</span><span>{% if gate %}{{ section.settings.gate_tagline }}{% else %}{{ settings.ship_line }}{% endif %}</span></div>
+      <h1 class="h1">{{ product.title }}</h1>
+      {%- assign price_str = v.price | money_without_currency | prepend: '$' -%}
+      <div class="pump lg" data-pump role="img" aria-label="This sale {{ price_str }}"><div class="lb">THIS SALE</div><div class="win" aria-hidden="true">{% assign chars = price_str | split: '' %}{% for c in chars %}{% assign digit = c | plus: 0 %}{% if c == '0' or digit > 0 %}<div class="wheel" data-d="{{ c }}"></div>{% else %}<div class="wheel sep">{{ c }}</div>{% endif %}{% endfor %}</div><div class="sub" aria-hidden="true"><span>DOLLARS</span><span>CENTS</span></div></div>
+      {%- if section.settings.lead != blank -%}
+      <p class="lead" style="margin:0">{{ section.settings.lead }}</p>
+      {%- else -%}
+      <p class="lead" style="margin:0">{{ product.description | strip_html | truncate: 160 }}</p>
+      {%- endif -%}
+      {% if section.settings.show_gift %}<div class="free"><span class="ic" aria-hidden="true">+</span><div><b>{{ section.settings.gift_title }}</b><small>{{ settings.gift_line }}</small></div></div>{% endif %}
+      {% if gate %}
+        <div class="form notify" id="notify">
+          <p class="h3" style="margin:0">{{ section.settings.gate_title }}</p>
+          <p style="margin:0">{{ section.settings.gate_text }}</p>
+          {% form 'contact', id: 'notify-form' %}<input type="hidden" name="contact[product]" value="{{ product.title | escape }}"><div class="inline"><label class="sr" for="ne">Email</label><input id="ne" class="inp" type="email" name="contact[email]" required placeholder="Email" autocomplete="email"><button class="btn btn-ink" type="submit">{{ section.settings.gate_button }}</button></div>{% if form.posted_successfully? %}<p class="ok">You’re on the list for this one.</p>{% endif %}{{ form.errors | default_errors }}{% endform %}
+        </div>
+      {% else %}
+        {% form 'product', product, id: 'buy-form' %}
+          <input type="hidden" name="id" value="{{ v.id }}">
+          {% if product.variants.size > 1 %}<label class="label" for="vsel">Option</label><select id="vsel" class="inp" name="id" data-variants>{% for variant in product.variants %}<option value="{{ variant.id }}"{% if variant == v %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>{{ variant.title }} · {{ variant.price | money }}</option>{% endfor %}</select>{% endif %}
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+            <div class="qty"><button type="button" data-qty="-1" aria-label="Decrease quantity">−</button><output id="qty" aria-live="polite">1</output><button type="button" data-qty="1" aria-label="Increase quantity">+</button><input type="hidden" name="quantity" value="1" data-qty-input></div>
+            <button class="btn btn-primary" type="submit" data-add="{{ v.id }}" data-use-qty data-name="{{ product.title | escape }}" style="flex:1 1 220px">{{ section.settings.buy_label }} · {{ v.price | money }} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        {% endform %}
+        <p class="label" style="margin:0">{{ settings.ship_line }} · {{ section.settings.pay_line }}</p>
+      {% endif %}
+      {%- assign bullets = section.settings.bullets | newline_to_br | split: '<br />' -%}
+      {%- if section.settings.bullets != blank -%}<ul class="bullets">{% for b in bullets %}{% assign t = b | strip %}{% if t != blank %}<li>{{ t }}</li>{% endif %}{% endfor %}</ul>{%- endif -%}
+      {%- assign specs = section.settings.specs | newline_to_br | split: '<br />' -%}
+      <dl class="specs">{% for s in specs %}{% assign kv = s | strip | split: ':' %}{% if kv.size > 1 %}<div><dt>{{ kv[0] | strip }}</dt><dd>{{ kv[1] | strip }}</dd></div>{% endif %}{% endfor %}{% if section.settings.show_sku and v.sku != blank %}<div><dt>SKU</dt><dd>{{ v.sku }}</dd></div>{% endif %}</dl>
+      {%- for block in section.blocks -%}{%- if block.type == '@app' -%}{% render block %}{%- endif -%}{%- endfor -%}
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Product · Top",
+  "settings": [
+    { "type": "paragraph", "content": "Title, price, photos and the buy button come from the product in Products. Edit those there." },
+    { "type": "textarea", "id": "lead", "label": "Lead text", "info": "Leave empty to use the start of the product description." },
+    { "type": "checkbox", "id": "show_gift", "label": "Show the free gift note", "default": false },
+    { "type": "text", "id": "gift_title", "label": "Free gift title", "default": "Free Squarebody Syndicate Expansion" },
+    { "type": "textarea", "id": "bullets", "label": "Bullet points", "info": "One per line." },
+    { "type": "textarea", "id": "specs", "label": "Specs", "info": "One per line, written as Label: Value. For example Card size: 2.5 × 3.5 in" },
+    { "type": "checkbox", "id": "show_sku", "label": "Show the SKU from the product", "default": true },
+    { "type": "select", "id": "accent", "label": "Accent stripe", "default": "starter", "options": [ { "value": "starter", "label": "Starter red" }, { "value": "sb", "label": "Squarebody blue" }, { "value": "jdm", "label": "JDM" } ] },
+    { "type": "text", "id": "buy_label", "label": "Buy button label", "default": "Pre-order" },
+    { "type": "text", "id": "pay_line", "label": "Line under the button", "default": "Charged at checkout · Shop Pay at checkout" },
+    { "type": "text", "id": "cap", "label": "Photo caption", "default": "Concept art. Final packaging may vary." },
+    { "type": "header", "content": "Coming later products", "info": "Products tagged notify-me (see Theme settings › Products) show this instead of a buy button." },
+    { "type": "text", "id": "gate_tagline", "label": "Badge tagline", "default": "Coming later" },
+    { "type": "text", "id": "gate_title", "label": "Title", "default": "Still in the shop." },
+    { "type": "textarea", "id": "gate_text", "label": "Text", "default": "This pack is being built and checked. Drop your email and you’ll be first to know when it’s ready." },
+    { "type": "text", "id": "gate_button", "label": "Button label", "default": "Notify me" }
+  ],
+  "blocks": [ { "type": "@app" } ]
+}
+{% endschema %}

@@ -1,0 +1,113 @@
+<section class="dk-sec dk-cream2" style="position:relative;overflow:hidden"> <p aria-hidden="true" class="dk-ghost" data-ghost="">{{ section.settings.paragraph }}</p> <div class="wrap dk-acc"> <div> <p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p> <h2 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h2> <p class="lead">{{ section.settings.lead }}</p> <ol class="dk-checks"> <li><b>{{ section.settings.item_1_title }}</b><span>{{ section.settings.item_1_text }}</span></li> <li><b>{{ section.settings.item_2_title }}</b><span>{{ section.settings.item_2_text }}</span></li> <li><b>{{ section.settings.item_3_title }}</b><span>{{ section.settings.item_3_text }}</span></li> </ol> <p style="margin-top:26px"><a class="btn btn-line" href='{{ section.settings.button_link | default: "/pages/card-correction" }}'> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></a></p> </div> <div class="dk-inspect" data-rise=""> <div class="slot film" data-slot="r-box-draft"> <img alt="The Starter Deck box on a drafting table with blueprint cards" data-gen="r-box-draft" decoding="async" fetchpriority="auto" height="2000" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-box-draft.jpg' | asset_url }}{% endif %}" width="1600"/>  </div> <span class="stamp inspect-stamp"><small>{{ section.settings.note }}</small><b>INSPECTED 07</b></span> </div> </div> </section>
+
+{% schema %}
+{
+  "name": "About · Accuracy",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "paragraph",
+      "label": "Paragraph",
+      "default": "Checked"
+    },
+    {
+      "type": "text",
+      "id": "kicker_number",
+      "label": "Kicker number",
+      "default": "03"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Two things we’re picky about"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading line 1",
+      "default": "Accuracy."
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading line 2",
+      "default": "And the feel."
+    },
+    {
+      "type": "text",
+      "id": "heading_line_3",
+      "label": "Heading line 3 (optional)"
+    },
+    {
+      "type": "textarea",
+      "id": "lead",
+      "label": "Lead text",
+      "default": "A car game that gets the car wrong is just a game. Ours is checked like a spec sheet, and built to feel like it came off a garage shelf."
+    },
+    {
+      "type": "text",
+      "id": "item_1_title",
+      "label": "Item 1 title",
+      "default": "Audited"
+    },
+    {
+      "type": "text",
+      "id": "item_1_text",
+      "label": "Item 1 text",
+      "default": "Every card is checked before it is printed."
+    },
+    {
+      "type": "text",
+      "id": "item_2_title",
+      "label": "Item 2 title",
+      "default": "Correctable"
+    },
+    {
+      "type": "text",
+      "id": "item_2_text",
+      "label": "Item 2 text",
+      "default": "Found a wrong answer? Tell us and we fix it in the next run."
+    },
+    {
+      "type": "text",
+      "id": "item_3_title",
+      "label": "Item 3 title",
+      "default": "Built like the stuff in your garage"
+    },
+    {
+      "type": "text",
+      "id": "item_3_text",
+      "label": "Item 3 text",
+      "default": "Boxes printed like the fuel pumps and parts boxes we grew up around."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Report a wrong answer"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Small print",
+      "default": "AUTOPHILES"
+    }
+  ],
+  "presets": [
+    {
+      "name": "About · Accuracy"
+    }
+  ]
+}
+{% endschema %}
