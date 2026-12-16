@@ -223,7 +223,7 @@ def port_page(name, prefix, template):
 HEAD_EXTRA = """
   <link rel="icon" href="{% if settings.favicon %}{{ settings.favicon | image_url: width: 64 }}{% else %}{{ 'brand-icon-32.png' | asset_url }}{% endif %}">
   <link rel="stylesheet" href="{{ 'ap.css' | asset_url }}">
-  <script>window.AP_MEDIA = {{ 'hero-cards.jpg' | asset_url | split: 'hero-cards.jpg' | first | json }}; document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('pre'); setTimeout(() => document.documentElement.classList.remove('pre'), 3500); }</script>
+  <script>window.AP_MEDIA = {{ 'hero-cards.jpg' | asset_url | split: 'hero-cards.jpg' | first | json }}; document.documentElement.classList.add('js'); document.addEventListener('DOMContentLoaded', () => { document.querySelectorAll('[data-pump] .wheel[data-d]').forEach(w => { if (w.firstChild) return; const s = document.createElement('div'); s.className = 'strip'; s.dataset.d = w.dataset.d; s.innerHTML = Array.from({ length: 30 }, (_, i) => '<span>' + (i % 10) + '</span>').join(''); w.appendChild(s); }); }); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('pre'); setTimeout(() => document.documentElement.classList.remove('pre'), 3500); }</script>
   {{ content_for_header }}
 """
 NAV_MAIN = '<a href="{{ routes.root_url }}"{% if request.path == "/" %} aria-current="page"{% endif %}><span>Home</span></a>{% for link in linklists[hmenu].links %}<a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}><span>{{ link.title }}</span></a>{% endfor %}'
@@ -261,7 +261,7 @@ def port_layout():
         c.clear(); c.append(NavigableString('{{ cart.item_count }}'))
     ann = soup.find('div', class_='announce')
     ann.find('span', class_='l').string = '{{ settings.announce }}'
-    ann.find('span', class_='s').string = '{{ settings.announce_short }}'
+    ann['data-short'] = '{{ settings.announce_short }}'
     for a in soup.find_all('a', class_='btn'):
         if 'Pre-order' in a.get_text():
             a['href'] = "{{ settings.cta_url | default: '/products/general-starter-deck' }}"
