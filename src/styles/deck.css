@@ -601,3 +601,7 @@ button.dk-prod { font: inherit; text-align: left; cursor: pointer; padding: 0; }
 .pc-stat.pc-face .pc-big { color: var(--ink); margin: 0; }
 .pc-stat.pc-face .pc-s { color: var(--ink); }
 .pc-stat.pc-face .pc-face-ap { position: absolute; right: 8px; bottom: 6px; font: 800 .75rem/1 var(--f-head); font-style: italic; letter-spacing: -.04em; color: #2C5B8C; }
+
+.pmq-set { display: contents; }
+/* cart line thumbnails share one frame */
+.line .slot img { object-fit: contain; padding: 6px; background: var(--paper-3); }

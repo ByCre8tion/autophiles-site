@@ -156,6 +156,8 @@ if (!reduce) {
 
 // Pump meters roll in every tier except reduced motion (they rest on the value)
 document.querySelectorAll('[data-pump]').forEach(p => {
+  // Wheels ship empty so the price reads once (aria label); the roller digits are built here
+  p.querySelectorAll('.wheel[data-d]').forEach(w => { if (!w.firstChild) { const s = document.createElement('div'); s.className = 'strip'; s.dataset.d = w.dataset.d; s.innerHTML = Array.from({ length: 30 }, (_, i) => `<span>${i % 10}</span>`).join(''); w.appendChild(s); } });
   const strips = [...p.querySelectorAll('.strip')];
   const land = s => `translateY(-${(20 + +s.dataset.d) * (100 / 30)}%)`;
   if (reduce) { strips.forEach(s => { s.style.transform = land(s); }); return; }

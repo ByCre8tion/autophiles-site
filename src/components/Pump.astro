@@ -7,7 +7,7 @@ const chars = String(value).split('');
   <div class="lb">{label.toUpperCase()}</div>
   <div class="win" aria-hidden="true">
     {chars.map(c => /\d/.test(c)
-      ? <div class="wheel"><div class="strip" data-d={c}>{Array.from({ length: 30 }, (_, i) => <span>{i % 10}</span>)}</div></div>
+      ? <div class="wheel" data-d={c}></div>
       : <div class="wheel sep">{c}</div>)}
   </div>
   {sub && <div class="sub" aria-hidden="true"><span>{sub[0].toUpperCase()}</span><span>{sub[1].toUpperCase()}</span></div>}

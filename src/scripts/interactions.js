@@ -15,7 +15,7 @@ let tt; const say = m => { toast.textContent = m; toast.classList.add('show'); c
 // ---------- Cart (this browser only; Shopify replaces it) ----------
 const CAT = {
   starter: { name: 'General Starter Deck', price: 29.99, img: 'r-pk-starter', url: '/products/general-starter-deck' },
-  expansion: { name: 'Squarebody Syndicate Expansion', price: 12.99, img: 'r-pk-expansion', url: '/products/squarebody-syndicate-expansion' },
+  expansion: { name: 'Squarebody Syndicate Expansion', price: 14.99, img: 'r-pk-expansion', url: '/products/squarebody-syndicate-expansion' },
   booster: { name: 'Squarebody Syndicate Booster', price: 4.99, img: 'r-pk-sbpack', url: '/products/squarebody-syndicate-booster' },
 };
 const read = () => { try { return JSON.parse(localStorage.getItem('ap_cart')) || {}; } catch { return {}; } };
@@ -33,7 +33,7 @@ function render() {
   ids.forEach(id => {
     const p = CAT[id], q = c[id]; sub += p.price * q;
     lines.insertAdjacentHTML('beforeend', `<li class="line">${slot(p.img)}<div><a class="nm" href="${p.url}">${p.name}</a><span class="meta">Pre-order · Est. ship spring 2027</span><div class="qty"><button type="button" data-set="${id}" data-d="-1" aria-label="Remove one ${p.name}">−</button><output>${q}</output><button type="button" data-set="${id}" data-d="1" aria-label="Add one ${p.name}">+</button></div></div><div class="pr">${money(p.price * q)}<button type="button" class="rm" data-rm="${id}">Remove</button></div></li>`);
-    if (id === 'starter') { save += 12.99 * q; lines.insertAdjacentHTML('beforeend', `<li class="line gift">${slot('r-pk-expansion')}<div><span class="nm">Squarebody Syndicate Expansion</span><span class="meta" style="color:var(--red)">Free gift · ${q} with ${q} Starter Deck${q > 1 ? 's' : ''} · added automatically</span></div><div class="pr"><s class="muted" style="font-size:.9em">${money(12.99 * q)}</s>$0.00</div></li>`); }
+    if (id === 'starter') { save += 14.99 * q; lines.insertAdjacentHTML('beforeend', `<li class="line gift">${slot('r-pk-expansion')}<div><span class="nm">Squarebody Syndicate Expansion</span><span class="meta" style="color:var(--red)">Free gift · ${q} with ${q} Starter Deck${q > 1 ? 's' : ''} · added automatically</span></div><div class="pr"><s class="muted" style="font-size:.9em">${money(12.99 * q)}</s>$0.00</div></li>`); }
   });
   wireImgs(lines);
   $('#c-sub').textContent = money(sub); $('#c-save').textContent = money(save); $('#c-total').textContent = money(sub);
@@ -43,7 +43,7 @@ document.addEventListener('click', e => {
   if (a) { const id = a.dataset.add, q = a.hasAttribute('data-use-qty') ? +($('#qty')?.textContent || 1) : 1; const c = read(); c[id] = Math.min(20, (c[id] || 0) + q); write(c); say(`${CAT[id].name} added${id === 'starter' ? '. Free Squarebody Expansion added too' : ''}.`); return; }
   const s = e.target.closest('[data-set]'); if (s) { setQty(s.dataset.set, (read()[s.dataset.set] || 0) + +s.dataset.d); return; }
   const r = e.target.closest('[data-rm]'); if (r) { setQty(r.dataset.rm, 0); return; }
-  if (e.target.closest('[data-checkout]')) { say('Shopify checkout opens here. (Demo)'); return; }
+  if (e.target.closest('[data-checkout]')) { say('Shopify checkout opens here.'); return; }
   const v = e.target.closest('[data-video]'); if (v) { say('Video slot. The real video drops in here once it is shot.'); return; }
 });
 render();
@@ -96,13 +96,13 @@ $$('[data-roll]').forEach(btn => btn.addEventListener('click', () => {
 const qty = $('#qty');
 $$('[data-qty]').forEach(b => b.addEventListener('click', () => { qty.textContent = Math.min(9, Math.max(1, (+qty.textContent || 1) + +b.dataset.qty)); }));
 
-// ---------- Forms (demo: nothing is sent) ----------
+// ---------- Forms ----------
 $$('form[data-form]').forEach(f => f.addEventListener('submit', e => {
   e.preventDefault();
   if (!f.checkValidity()) { const bad = f.querySelector(':invalid'); f.reportValidity(); bad?.focus(); return; }
   const ok = f.querySelector('.ok'); if (ok) { ok.hidden = false; ok.focus?.(); }
   $$('input:not([type=checkbox]), textarea, select', f).forEach(i => { if (i.type !== 'hidden') i.value = ''; });
-  say('Sent. (Demo: nothing left this browser)');
+  say('Sent.');
 }));
 
 // Header over the photo hero: transparent while the hero is in view, solid afterwards

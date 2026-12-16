@@ -12,8 +12,8 @@ const cross = products.filter(x => x.id !== p.id && ['starter', 'expansion', 'bo
 const ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const acc = [
   ['Pre-order terms', 'You’re charged in full at checkout. Est. ship spring 2027. Cancel anytime before shipping for a full refund. If the date moves, we’ll email you and you choose to wait or cancel.'],
-  ['Shipping', 'US only. [Rule pending: recommended $5.99 flat, free over $50.]'],
-  ['Players and age', 'Track Day 2–6 players, Sunday Drive 2–8, Garage Talk any number. Ages: [PENDING age grade decision].'],
+  ['Shipping', 'US only. Shipping is calculated at checkout.'],
+  ['Players and age', 'Track Day 2–6 players, Sunday Drive 2–8, Garage Talk any number. Ages 14 and up.'],
   ['Card counts', p.id === 'starter' ? 'Vehicle Trivia covers Prewar, Classics, Sports, Trucks, SUV, Luxury, Exotics and Race. General Trivia covers History, Motorsport, Shop and Culture.' : p.bullets.join('. ') + '.'],
 ];
 ---
@@ -31,7 +31,7 @@ const acc = [
         <h1 class="h1">{p.name}</h1>
         <Pump value={`$${p.price.toFixed(2)}`} size="lg" />
         <p class="lead" style="margin:0">{p.short}</p>
-        {p.free && <div class="free"><span class="ic" aria-hidden="true">+</span><div><b>Free Squarebody Syndicate Expansion</b><small>Pre-order now and get a free Squarebody Syndicate Expansion ($12.99 value), added automatically to your order.</small></div></div>}
+        {p.free && <div class="free"><span class="ic" aria-hidden="true">+</span><div><b>Free Squarebody Syndicate Expansion</b><small>Pre-order now and get a free Squarebody Syndicate Expansion ($14.99 value), added automatically to your order.</small></div></div>}
         {p.id === 'booster' && <p class="label" style="margin:0">Free expansion with every Starter Deck · or add one for $4.99</p>}
         {p.buy ? (
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
@@ -43,7 +43,7 @@ const acc = [
             <p class="h3" style="margin:0">Still in the shop.</p>
             <p style="margin:0">This pack is being built and checked. Drop your email and you’ll be first to know when it’s ready.</p>
             <div class="inline"><label class="sr" for="ne">Email</label><input id="ne" type="email" required placeholder="Email" autocomplete="email" style="min-height:50px;border:1.5px solid var(--ink);border-radius:2px;padding:0 14px;background:#FBF7EE" /><button class="btn btn-ink" type="submit">Notify me</button></div>
-            <p class="ok" hidden tabindex="-1">You’re on the list for this one. (Demo)</p>
+            <p class="ok" hidden tabindex="-1">You’re on the list for this one.</p>
           </form>
         )}
         {p.buy && <p class="label" style="margin:0">{SHIP} · Charged at checkout · Shop Pay at checkout</p>}

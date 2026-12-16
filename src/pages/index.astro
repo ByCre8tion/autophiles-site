@@ -11,18 +11,18 @@ import { products } from '../data/products.js';
 const NOTE = { starter: ['Free', 'Squarebody Syndicate Expansion added to every Starter Deck pre-order.'], expansion: ['Free', 'Comes free with every Starter Deck pre-order, or add one on its own.'] };
 const LINEUP = products.map(p => ({
   id: p.id, name: p.name, price: p.price, buy: p.buy, href: `/products/${p.handle}`, img: p.img ? `/media/gen/${p.img}.jpg` : '', fit: 'cover', alt: p.name,
-  sku: (p.specs.find(x => x[0] === 'SKU')?.[1] || 'TBC').replace(/-/g, ' '),
+  sku: p.specs.find(x => x[0] === 'SKU')?.[1] || 'TBC',
   rows: [...(p.inside.length ? p.inside.map(([v, l]) => [l, v]) : p.specs.filter(x => x[0] !== 'SKU')), ...(p.buy ? [['Ships', 'Spring 2027']] : [])],
   cta: p.buy ? (p.id === 'starter' ? 'Pre-order the deck' : 'Pre-order') : 'Notify me',
   note: NOTE[p.id] || [p.buy ? 'New' : 'Soon', p.short],
 }));
 const POLS_A = [
-  ['r-red-truck', 'Shop night'], ['r-sb-rally', 'Dust and lights'], ['r-tailgate-blue', 'Tailgate round'], ['r-sb-shop', 'Syndicate shop'],
-  ['r-hood-food', 'Lunch break'], ['r-sb-twotone', 'Two tone, after hours'], ['r-group-night', 'The bay, late'],
+  ['r-red-truck', 'Q3 settled, barely'], ['r-sb-rally', 'Dust and a light bar'], ['r-tailgate-blue', 'Tailgate, two boxes'], ['r-sb-shop', 'Syndicate shop, trike parked'],
+  ['r-hood-food', 'Lunch on the decklid'], ['r-sb-twotone', 'Number 20, after hours'], ['r-group-night', 'The bay, late, nobody leaving'],
 ];
 const POLS_B = [
-  ['r-sb-hood', 'Headlights on'], ['r-tailgate-farm', 'Farm road'], ['r-sb-toolbox', 'Up on the lift'], ['r-garage-table', 'Six players'],
-  ['r-diner', 'Diner counter'], ['r-card-c10-photo', 'On the bench'], ['r-two-play', 'Two up'],
+  ['r-sb-hood', 'Two tone, headlights on'], ['r-tailgate-farm', 'Farm road, cards out'], ['r-sb-toolbox', 'Toolbox and a fresh deck'], ['r-garage-table', 'Six players, one die'],
+  ['r-diner', 'Diner counter, Sunday Drive'], ['r-card-c10-photo', 'The 1977 Big 10 card'], ['r-two-play', 'Two up, Q2 pending'],
 ];
 const F = LINEUP[0];
 const ARROW = '<svg class="ico" style="width:18px;height:18px" aria-hidden="true"><use href="#i-arrow"/></svg>';
@@ -35,14 +35,14 @@ const STATS = [['200', 'Cards in the deck'], ['3', 'Ways to play'], ['1', 'Die']
     <span class="ghost gh-hero" aria-hidden="true">Prove it</span>
     <div class="wrap dk-hero-in">
       <div class="dk-hero-copy">
-        <p class="dl" data-hero><b>01</b> Automotive trivia card game · Pre-orders open</p>
+        <p class="dl" data-hero><b>01</b> Automotive trivia cards · No app, no screen</p>
         <h1 class="dk-display"><span class="mask"><span>Know your</span></span><span class="mask"><span>cars?</span></span><span class="mask"><span class="red">Prove it.</span></span></h1>
         <p class="lead" data-hero>AUTOPHILES is the automotive trivia game for car people and everyone who’s had to listen to them. 200 cards, from a 1908 Model T to a 2024 Cybertruck. Three ways to play. One table full of arguments.</p>
         <div class="dk-ctas" data-hero>
           <a class="btn btn-primary" href="/products/general-starter-deck">Pre-order · $29.99 <Fragment set:html={ARROW} /></a>
           <a class="btn btn-line" href="/how-to-play">See how it plays</a>
         </div>
-        <p class="dk-perk" data-hero><b>Free</b>Squarebody Syndicate Expansion with every Starter Deck pre-order. $12.99 value.</p>
+        <p class="dk-perk" data-hero><b>Free</b>Squarebody Syndicate Expansion with every Starter Deck pre-order. $14.99 value.</p>
       </div>
       <div class="dk-hand" aria-hidden="true">
         <div class="dk-hand-cards" data-hand>
@@ -110,8 +110,8 @@ const STATS = [['200', 'Cards in the deck'], ['3', 'Ways to play'], ['1', 'Die']
       </div>
     </div>
     <div class="pmq" aria-label="Cars and trucks from the shoot, on Polaroids">
-      <div class="pmq-row"><div class="pmq-track">{[...POLS_A, ...POLS_A].map(([k, cap], i) => <Polaroid k={k} cap={cap} tilt={[-3, 2, -1.5, 3, -2, 1.5, -2.5][i % 7]} pin={i % 3 === 1 ? 'tacked' : 'taped'} />)}</div></div>
-      <div class="pmq-row pmq-rev"><div class="pmq-track">{[...POLS_B, ...POLS_B].map(([k, cap], i) => <Polaroid k={k} cap={cap} tilt={[2.5, -2, 1.5, -3, 2, -1.5, 3][i % 7]} pin={i % 3 === 2 ? 'tacked' : 'taped'} />)}</div></div>
+      <div class="pmq-row"><div class="pmq-track"><div class="pmq-set">{POLS_A.map(([k, cap], i) => <Polaroid k={k} cap={cap} tilt={[-3, 2, -1.5, 3, -2, 1.5, -2.5][i % 7]} pin={i % 3 === 1 ? 'tacked' : 'taped'} />)}</div><div class="pmq-set" aria-hidden="true">{POLS_A.map(([k, cap], i) => <Polaroid k={k} cap={cap} tilt={[-3, 2, -1.5, 3, -2, 1.5, -2.5][i % 7]} pin={i % 3 === 1 ? 'tacked' : 'taped'} />)}</div></div></div>
+      <div class="pmq-row pmq-rev"><div class="pmq-track"><div class="pmq-set">{POLS_B.map(([k, cap], i) => <Polaroid k={k} cap={cap} tilt={[2.5, -2, 1.5, -3, 2, -1.5, 3][i % 7]} pin={i % 3 === 2 ? 'tacked' : 'taped'} />)}</div><div class="pmq-set" aria-hidden="true">{POLS_B.map(([k, cap], i) => <Polaroid k={k} cap={cap} tilt={[2.5, -2, 1.5, -3, 2, -1.5, 3][i % 7]} pin={i % 3 === 2 ? 'tacked' : 'taped'} />)}</div></div></div>
     </div>
   </section>
 
