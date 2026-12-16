@@ -226,7 +226,7 @@ def port_page(name, prefix, template):
 HEAD_EXTRA = """
   <link rel="icon" href="{% if settings.favicon %}{{ settings.favicon | image_url: width: 64 }}{% else %}{{ 'brand-icon-32.png' | asset_url }}{% endif %}">
   <link rel="stylesheet" href="{{ 'ap.css' | asset_url }}">
-  <script>window.AP_MEDIA = {{ 'hero-cards.jpg' | asset_url | split: 'hero-cards.jpg' | first | json }}; document.documentElement.classList.add('js'); document.addEventListener('DOMContentLoaded', () => { document.querySelectorAll('[data-pump] .wheel[data-d]').forEach(w => { if (w.firstChild) return; const s = document.createElement('div'); s.className = 'strip'; s.dataset.d = w.dataset.d; s.innerHTML = Array.from({ length: 30 }, (_, i) => '<span>' + (i % 10) + '</span>').join(''); w.appendChild(s); }); }); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('pre'); setTimeout(() => document.documentElement.classList.remove('pre'), 3500); }</script>
+  <script>window.AP_MEDIA = {{ 'hero-cards.jpg' | asset_url | split: 'hero-cards.jpg' | first | json }}; document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('pre'); setTimeout(() => document.documentElement.classList.remove('pre'), 3500); }</script>
   {{ content_for_header }}
 """
 NAV_MAIN = '<a href="{{ routes.root_url }}"{% if request.path == "/" %} aria-current="page"{% endif %}><span>Home</span></a>{% for link in linklists[hmenu].links %}<a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}><span>{{ link.title }}</span></a>{% endfor %}'
@@ -280,6 +280,7 @@ def port_layout():
     for a in ftr.find_all('a', href='#'):
         a['href'] = '{{ settings.instagram_url }}'
     soup.find('head').append(raw(HEAD_EXTRA))
+    body.append(raw("<script>document.querySelectorAll('[data-pump] .wheel[data-d]').forEach(w => { if (w.firstChild) return; const s = document.createElement('div'); s.className = 'strip'; s.dataset.d = w.dataset.d; s.innerHTML = Array.from({ length: 30 }, (_, i) => '<span>' + (i % 10) + '</span>').join(''); w.appendChild(s); });</script>\n"))
     body.append(raw('<script src="{{ \'ap.js\' | asset_url }}" defer></script>\n'))
     out = unraw(liquidify(str(soup))).replace('&amp;', '&').replace('data-zero=""', '{% if cart.item_count == 0 %}data-zero{% endif %}')
     open(os.path.join(OUT, 'layout', 'theme.liquid'), 'w', encoding='utf-8').write(out)
