@@ -5,10 +5,6 @@ import Title from '../components/Title.astro';
 import Photo from '../components/Photo.astro';
 const ARROW = '<svg class="ico" style="width:18px;height:18px" aria-hidden="true"><use href="#i-arrow"/></svg>';
 const FACTS = [['200', 'Cards in the deck'], ['3', 'Questions per card'], ['1908–2024', 'Model T to Cybertruck']];
-const CREW = [
-  { ix: 'JM', name: 'Josh Martin', role: 'Founder' },
-  { ix: 'TM', name: 'Trevor Martin', role: 'COO' },
-];
 ---
 <Base title="About | AUTOPHILES™" description="Built by car people. Checked like it matters." nav="about">
 
@@ -18,10 +14,8 @@ const CREW = [
       <div><p class="dl"><b>01</b> About AUTOPHILES</p><Title tag="h1" lines={['Built by car people.', 'Checked like it matters.']} /></div>
       <div class="dhead-r"><p class="lead">AUTOPHILES started the way every car argument starts: somebody at the table insisting they were right.</p></div>
     </div>
-  </div></section>
 
-  <!-- The game: photo and story as one card -->
-  <section class="dk-sec dk-paper" style="padding-top:0"><div class="wrap">
+    <!-- The game: photo and story as one card, same section as the hero so no seam shows -->
     <div class="ab-story" data-rise>
       <div class="ab-story-ph"><Photo k="r-garage-table" alt="A round of AUTOPHILES in the garage" label="Photo slot: founder story" /></div>
       <div class="ab-story-b">
@@ -55,26 +49,6 @@ const CREW = [
     </div>
   </section>
 
-  <!-- The crew -->
-  <section class="dk-sec dk-ink">
-    <span class="ghost" aria-hidden="true">Analog</span><div class="wrap">
-    <div class="dhead">
-      <div><p class="dl"><b>04</b> The crew</p><Title lines={['The people', 'behind the deck.']} /></div>
-      <div class="dhead-r"><p class="lead">The people checking the cards.</p></div>
-    </div>
-    <div class="ab-crew">
-      {CREW.map((c, i) => (
-        <article class="pc ab-card" data-rise>
-          <span class="pc-ix tl" aria-hidden="true"><b>{c.ix}</b><i>{String(i + 1).padStart(2, '0')}</i></span>
-          <div class="ab-mono" aria-hidden="true"><img src="/media/brand/ap-badge.png" alt="" width="200" height="157" loading="lazy" decoding="async" /><b>{c.ix}</b></div>
-          <p class="ab-role">{c.role}</p>
-          <h3>{c.name}</h3>
-          <span class="pc-ix br" aria-hidden="true"><b>{c.ix}</b><i>{String(i + 1).padStart(2, '0')}</i></span>
-        </article>
-      ))}
-    </div>
-  </div></section>
-
   <!-- Final -->
   <section class="dk-sec dk-paper ab-final"><div class="wrap">
     <Title lines={['Pull up a chair.']} />
@@ -83,7 +57,7 @@ const CREW = [
 </Base>
 
 <style>
-  .ab-story { display: grid; background: var(--card); border: var(--line); border-radius: 18px; box-shadow: var(--hard); overflow: hidden; }
+  .ab-story { margin-top: clamp(48px, 6vw, 88px); display: grid; background: var(--card); border: var(--line); border-radius: 18px; box-shadow: var(--hard); overflow: hidden; }
   .ab-story-ph { position: relative; min-height: 320px; border-bottom: var(--line); }
   .ab-story-ph :global(.slot) { position: absolute; inset: 0; padding: 0; margin: 0; width: 100%; height: 100%; border: 0; border-radius: 0; box-shadow: none; aspect-ratio: auto; }
   .ab-story-ph :global(.slot img) { width: 100%; height: 100%; object-fit: cover; }
@@ -96,16 +70,6 @@ const CREW = [
   .ab-facts dd { margin: 6px 0 0; font: 500 .6875rem/1.3 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
   .dk-inspect :global(.slot) { aspect-ratio: 4 / 5; }
   .inspect-stamp { display: inline-grid; gap: 2px; text-align: center; }
-  .ab-crew { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 340px)); }
-  .ab-card { aspect-ratio: auto; overflow: visible; display: flex; flex-direction: column; padding: 54px 22px 54px; background: var(--card); color: var(--ink); border: var(--line); border-radius: 18px; box-shadow: 6px 6px 0 var(--red); transition: transform .45s cubic-bezier(.34,1.56,.64,1); }
-  .ab-card:nth-child(2) { transform: translateY(28px) rotate(1.2deg); }
-  .ab-card:hover { transform: translateY(-6px) rotate(-1deg); }
-  .ab-mono { aspect-ratio: 4 / 5; border: var(--line); border-radius: 10px; background: radial-gradient(120% 90% at 50% 35%, #2a2a2a, #141414); display: grid; place-items: center; align-content: center; gap: 18px; }
-  .ab-mono img { width: 58%; height: auto; }
-  .ab-mono b { font: 700 clamp(3rem, 2rem + 3vw, 4.5rem)/1 var(--f-head); color: var(--paper, #F3EBDD); letter-spacing: .02em; }
-  .ab-card-ph :global(.slot) { aspect-ratio: 4 / 5; border: var(--line); border-radius: 10px; box-shadow: none; overflow: hidden; }
-  .ab-role { margin: 18px 0 0; font: 600 .6875rem/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--red); }
-  .ab-card h3 { margin: 8px 0 0; font: 700 2rem/1 var(--f-head); text-transform: uppercase; }
   .ab-final { text-align: center; }
   .ab-final :global(.h2) { margin: 0 auto; }
   .ab-final-cta { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
@@ -113,5 +77,5 @@ const CREW = [
     .ab-story { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
     .ab-story-ph { border-bottom: 0; border-right: var(--line); min-height: 520px; }
   }
-  @media (max-width: 640px) { .ab-card:nth-child(2) { transform: none; } .ab-facts { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .ab-facts { grid-template-columns: 1fr; } }
 </style>
