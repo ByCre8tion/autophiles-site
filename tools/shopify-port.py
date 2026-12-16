@@ -72,9 +72,12 @@ def asset_for(src):
 FILES = {'r-bp-f40.jpg', 'r-bp-f40b.jpg', 'r-bp-f40c.jpg', 'r-bp-f40d.jpg', 'r-bp-ae86.jpg', 'r-bp-lincoln.jpg', 'r-gt-history.jpg'}
 
 
+FILE_ALIAS = {'r-bp-f40.jpg': 'r-bp-f40d.jpg'}  # the Files copy that is current in the store
+
+
 def liquid_asset(name):
     if name in FILES:
-        return "{{ '%s' | file_url }}" % name
+        return "{{ '%s' | file_url }}" % FILE_ALIAS.get(name, name)
     return "{{ '%s' | asset_url }}" % name
 
 
