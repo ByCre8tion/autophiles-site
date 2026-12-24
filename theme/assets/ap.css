@@ -147,3 +147,8 @@
 .ab-final-photo:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,20,20,.55),rgba(20,20,20,.8))}
 .ab-final-photo .lead,.ab-final-photo .dl{color:#DED6C6}
 .ab-final-photo .btn-line{border-color:var(--ivory);color:var(--ivory)}
+/* phones: photo frames sized by padding so every browser (Safari included) gives them real height */
+@media(max-width:760px){
+  .sb-build-ph,.dk-step-ph,.gm-ph{position:relative!important;display:block!important;height:0!important;min-height:0!important;max-height:none!important;padding-top:62.5%!important;aspect-ratio:auto!important;overflow:hidden;flex:0 0 auto!important;width:100%}
+  .sb-build-ph img,.dk-step-ph img,.gm-ph img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+}
