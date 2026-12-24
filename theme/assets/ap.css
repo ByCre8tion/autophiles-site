@@ -70,3 +70,7 @@
 .lost .tow .hook{animation:none;color:var(--red)}
 .lost-under{text-align:center;margin:28px 0 0;font:500 .75rem/1.6 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:#9A968C}
 .lost .tow .h1{font-size:clamp(2rem,1rem + 3vw,3.25rem);line-height:.95}
+
+/* social icons: square tiles, icon only */
+.ftr .socials2 a{width:44px;height:44px;padding:0;border-radius:6px;justify-content:center;gap:0;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.04)}
+.ftr .socials2 svg{width:18px;height:18px}
