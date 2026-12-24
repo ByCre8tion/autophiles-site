@@ -2,7 +2,47 @@
   "sections": {
     "notfound-1": {
       "type": "notfound-1",
-      "settings": {}
+      "settings": {},
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "label": "Back to the lot",
+            "link": "/",
+            "note": "Home"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "label": "Read the manual",
+            "link": "/pages/how-to-play",
+            "note": "How to Play"
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "label": "Ask the shop",
+            "link": "/pages/faq",
+            "note": "FAQ"
+          }
+        },
+        "r4": {
+          "type": "row",
+          "settings": {
+            "label": "Pre-order the Starter Deck",
+            "link": "/products/general-starter-deck",
+            "note": "$29.99"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
     }
   },
   "order": [
