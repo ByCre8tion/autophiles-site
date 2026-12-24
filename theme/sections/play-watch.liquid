@@ -1,4 +1,4 @@
-<section class="dk-sec dk-ink" id="watch"> <span aria-hidden="true" class="ghost">Watch</span><div class="wrap"> <div class="dhead"> <div>{% if section.settings.show_kicker %}<p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p>{% endif %}<h2 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h2></div> <div class="dhead-r"><p class="lead">{{ section.settings.lead }}</p></div> </div> <div class="htp-video"> <img alt="" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-group-night.jpg' | asset_url }}{% endif %}"/> <button aria-label="Play: How to play AUTOPHILES, the demo round" class="htp-play" data-video=""><svg aria-hidden="true" class="ico lg" data-draw="" data-i="play"><use href="#i-play"></use></svg></button> <span class="htp-vlabel">Demo round · about 3 min</span> </div> <ul class="htp-chapters"><li><svg aria-hidden="true" class="ico" data-draw="" data-i="deck"><use href="#i-deck"></use></svg>{{ section.settings.item }}</li><li><svg aria-hidden="true" class="ico" data-draw="" data-i="die"><use href="#i-die"></use></svg>{{ section.settings.item_2 }}</li><li><svg aria-hidden="true" class="ico" data-draw="" data-i="tally"><use href="#i-tally"></use></svg>{{ section.settings.item_3 }}</li></ul> </div></section>
+<section class="dk-sec dk-ink" id="watch"> <span aria-hidden="true" class="ghost">{{ section.settings.ghost }}</span><div class="wrap"> <div class="dhead"> <div>{% if section.settings.show_kicker %}<p class="dl">{% if section.settings.kicker_number != blank %}<b>{{ section.settings.kicker_number }}</b>{% endif %} {{ section.settings.kicker }}</p>{% endif %}<h2 class="h2">{% assign hl = section.settings.heading | strip | newline_to_br | split: "<br />" %}{% for l in hl %}{% if l != blank %}<span class="mask"><span>{{ l | strip }}</span></span>{% endif %}{% endfor %}</h2></div> <div class="dhead-r">{% if section.settings.lead != blank %}<p class="lead">{{ section.settings.lead }}</p>{% endif %}</div> </div> <div class="htp-video"> <img alt="" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-group-night.jpg' | asset_url }}{% endif %}"/> <button aria-label="Play: How to play AUTOPHILES, the demo round" class="htp-play" data-video=""><svg aria-hidden="true" class="ico lg" data-draw="" data-i="play"><use href="#i-play"></use></svg></button> <span class="htp-vlabel">Demo round · about 3 min</span> </div> <ul class="htp-chapters"><li><svg aria-hidden="true" class="ico" data-draw="" data-i="deck"><use href="#i-deck"></use></svg>{{ section.settings.item }}</li><li><svg aria-hidden="true" class="ico" data-draw="" data-i="die"><use href="#i-die"></use></svg>{{ section.settings.item_2 }}</li><li><svg aria-hidden="true" class="ico" data-draw="" data-i="tally"><use href="#i-tally"></use></svg>{{ section.settings.item_3 }}</li></ul> </div></section>
 
 {% schema %}
 {
@@ -28,21 +28,11 @@
       "default": "Now showing"
     },
     {
-      "type": "text",
-      "id": "heading_line_1",
-      "label": "Heading line 1",
-      "default": "Watch a round."
-    },
-    {
-      "type": "text",
-      "id": "heading_line_2",
-      "label": "Heading line 2",
-      "default": "Then play one."
-    },
-    {
-      "type": "text",
-      "id": "heading_line_3",
-      "label": "Heading line 3 (optional)"
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Watch a round.\nThen play one.",
+      "info": "One line per row."
     },
     {
       "type": "text",
@@ -67,6 +57,12 @@
       "id": "item_3",
       "label": "List item 3",
       "default": "Scoring on a receipt"
+    },
+    {
+      "type": "text",
+      "id": "ghost",
+      "label": "Big faded word behind the section",
+      "default": "Watch"
     }
   ],
   "presets": [

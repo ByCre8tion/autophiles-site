@@ -1,19 +1,15 @@
-<section class="dk-sec dk-paper ab-final"><div class="wrap"> <h2 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}</h2> <div class="ab-final-cta"><a class="btn btn-primary" href='{{ section.settings.button_link | default: "/products/general-starter-deck" }}'> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></a><a class="btn btn-line" href='{{ section.settings.button_2_link | default: "/pages/how-to-play" }}'> {{ section.settings.button_2_label }} </a></div> </div></section>
+<section class="dk-sec dk-paper ab-final"><div class="wrap"> <h2 class="h2">{% assign hl = section.settings.heading | strip | newline_to_br | split: "<br />" %}{% for l in hl %}{% if l != blank %}<span class="mask"><span>{{ l | strip }}</span></span>{% endif %}{% endfor %}</h2> <div class="ab-final-cta">{% if section.settings.button_label != blank %}<a class="btn btn-primary" href='{{ section.settings.button_link | default: "/products/general-starter-deck" }}'> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></a>{% endif %}<a class="btn btn-line" href='{{ section.settings.button_2_link | default: "/pages/how-to-play" }}'> {{ section.settings.button_2_label }} </a></div> </div></section>
 
 {% schema %}
 {
   "name": "Final call",
   "settings": [
     {
-      "type": "text",
-      "id": "heading_line_1",
-      "label": "Heading line 1",
-      "default": "Pull up a chair."
-    },
-    {
-      "type": "text",
-      "id": "heading_line_2",
-      "label": "Heading line 2 (optional)"
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Pull up a chair.",
+      "info": "One line per row."
     },
     {
       "type": "text",

@@ -20,15 +20,15 @@
       {%- assign price_str = v.price | money_without_currency | prepend: '$' -%}
       <div class="pump lg" data-pump role="img" aria-label="This sale {{ price_str }}"><div class="lb">THIS SALE</div><div class="win" aria-hidden="true">{% assign chars = price_str | split: '' %}{% for c in chars %}{% assign digit = c | plus: 0 %}{% if c == '0' or digit > 0 %}<div class="wheel" data-d="{{ c }}"></div>{% else %}<div class="wheel sep">{{ c }}</div>{% endif %}{% endfor %}</div><div class="sub" aria-hidden="true"><span>DOLLARS</span><span>CENTS</span></div></div>
       {%- if section.settings.lead != blank -%}
-      <p class="lead" style="margin:0">{{ section.settings.lead }}</p>
+      {% if section.settings.lead != blank %}<p class="lead" style="margin:0">{{ section.settings.lead }}</p>{% endif %}
       {%- else -%}
       <p class="lead" style="margin:0">{{ product.description | strip_html | truncate: 160 }}</p>
       {%- endif -%}
-      {% if section.settings.show_gift %}<div class="free"><span class="ic" aria-hidden="true">+</span><div><b>{{ section.settings.gift_title }}</b><small>{{ settings.gift_line }}</small></div></div>{% endif %}
+      {% if section.settings.show_gift %}<div class="free"><span class="ic" aria-hidden="true">+</span><div>{% if section.settings.gift_title != blank %}<b>{{ section.settings.gift_title }}</b>{% endif %}<small>{{ settings.gift_line }}</small></div></div>{% endif %}
       {% if gate %}
         <div class="form notify" id="notify">
-          <p class="h3" style="margin:0">{{ section.settings.gate_title }}</p>
-          <p style="margin:0">{{ section.settings.gate_text }}</p>
+          {% if section.settings.gate_title != blank %}<p class="h3" style="margin:0">{{ section.settings.gate_title }}</p>{% endif %}
+          {% if section.settings.gate_text != blank %}<p style="margin:0">{{ section.settings.gate_text }}</p>{% endif %}
           {% form 'contact', id: 'notify-form' %}<input type="hidden" name="contact[product]" value="{{ product.title | escape }}"><div class="inline"><label class="sr" for="ne">Email</label><input id="ne" class="inp" type="email" name="contact[email]" required placeholder="Email" autocomplete="email"><button class="btn btn-ink" type="submit">{{ section.settings.gate_button }}</button></div>{% if form.posted_successfully? %}<p class="ok">You’re on the list for this one.</p>{% endif %}{{ form.errors | default_errors }}{% endform %}
         </div>
       {% else %}

@@ -93,7 +93,7 @@ def main():
         ids = [x.get('id') for x in sch.get('settings', [])]
         for nid, tid, sid, lab in KICKERS:
             if nid not in ids or tid not in ids or sid in ids: continue
-            pat = re.compile(r'<p class="dl"><b>{{ section\.settings\.' + nid + r' }}</b> {{ section\.settings\.' + tid + r' }}</p>')
+            pat = re.compile(r'<p class="dl"[^>]*><b>{{ section\.settings\.' + nid + r' }}</b> {{ section\.settings\.' + tid + r' }}</p>')
             if not pat.search(body): continue
             body = pat.sub(lambda mm: '{% if section.settings.' + sid + ' %}' + mm.group(0) + '{% endif %}', body)
             i = ids.index(nid)

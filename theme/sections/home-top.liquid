@@ -1,4 +1,4 @@
-<section class="dk-hero" id="top"> <div aria-hidden="true" class="dk-hero-ph"><img alt="" decoding="async" fetchpriority="high" loading="eager" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-garage-table.jpg' | asset_url }}{% endif %}"/></div> <span aria-hidden="true" class="ghost gh-hero">Prove it</span> <div class="wrap dk-hero-in"> <div class="dk-hero-copy"> <p class="dl" data-hero=""><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p> <h1 class="dk-display">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span class="red">{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h1> <p class="lead" data-hero="">{{ section.settings.lead }}</p> <div class="dk-ctas" data-hero=""> <a class="btn btn-primary" href='{{ section.settings.button_link | default: "/products/general-starter-deck" }}'> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></a> <a class="btn btn-line" href='{{ section.settings.button_2_link | default: "/pages/how-to-play" }}'> {{ section.settings.button_2_label }} </a> </div> <p class="dk-perk" data-hero=""><b>{{ section.settings.perk_bold }}</b>{{ section.settings.perk }}</p> </div> <div aria-hidden="true" class="dk-hand"> <div class="dk-hand-cards" data-hand=""> <div class="pc h1c pc-art-full">    <span aria-hidden="true" class="pc-ix tl"><b></b><i>A</i></span> <span class="pc-ph"><img alt="" decoding="async" loading="lazy" src="{% if section.settings.image_2 %}{{ section.settings.image_2 | image_url: width: 1800 }}{% else %}{{ 'r-bp-f40d.jpg' | file_url }}{% endif %}"/></span><span aria-hidden="true" class="pc-ix br"><b></b><i>A</i></span>  </div> <div class="pc h2c pc-art-full">    <span aria-hidden="true" class="pc-ix tl"><b></b><i>A</i></span> <span class="pc-ph"><img alt="" decoding="async" loading="lazy" src="{% if section.settings.image_3 %}{{ section.settings.image_3 | image_url: width: 1800 }}{% else %}{{ 'r-bp-ae86.jpg' | file_url }}{% endif %}"/></span><span aria-hidden="true" class="pc-ix br"><b></b><i>A</i></span>  </div> <div class="pc h3c pc-art-full">    <span aria-hidden="true" class="pc-ix tl"><b></b><i>A</i></span> <span class="pc-ph"><img alt="" decoding="async" loading="lazy" src="{% if section.settings.image_4 %}{{ section.settings.image_4 | image_url: width: 1800 }}{% else %}{{ 'r-bp-lincoln.jpg' | file_url }}{% endif %}"/></span><span aria-hidden="true" class="pc-ix br"><b></b><i>A</i></span>  </div> </div> </div> </div> <div class="wrap dk-hero-foot" data-hero=""> <span>Est. ship spring 2027</span><span>200 cards</span><span>Three ways to play</span><span>No app, no screen</span> </div> </section>
+<section class="dk-hero" id="top"> <div aria-hidden="true" class="dk-hero-ph"><img alt="" decoding="async" fetchpriority="high" loading="eager" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-garage-table.jpg' | asset_url }}{% endif %}"/></div> <span aria-hidden="true" class="ghost gh-hero">{{ section.settings.ghost }}</span> <div class="wrap dk-hero-in"> <div class="dk-hero-copy"> {% if section.settings.show_kicker %}<p class="dl" data-hero="">{% if section.settings.kicker_number != blank %}<b>{{ section.settings.kicker_number }}</b>{% endif %} {{ section.settings.kicker }}</p>{% endif %} <h1 class="dk-display">{% assign hl = section.settings.heading | strip | newline_to_br | split: "<br />" %}{% for l in hl %}{% if l != blank %}<span class="mask"><span>{{ l | strip }}</span></span>{% endif %}{% endfor %}{% if section.settings.heading_red != blank %}<span class="mask"><span class="red">{{ section.settings.heading_red }}</span></span>{% endif %}</h1> {% if section.settings.lead != blank %}<p class="lead" data-hero="">{{ section.settings.lead }}</p>{% endif %} <div class="dk-ctas" data-hero=""> {% if section.settings.button_label != blank %}<a class="btn btn-primary" href='{{ section.settings.button_link | default: "/products/general-starter-deck" }}'> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></a>{% endif %} <a class="btn btn-line" href='{{ section.settings.button_2_link | default: "/pages/how-to-play" }}'> {{ section.settings.button_2_label }} </a> </div> <p class="dk-perk" data-hero="">{% if section.settings.perk_bold != blank %}<b>{{ section.settings.perk_bold }}</b>{% endif %}{{ section.settings.perk }}</p> </div> <div aria-hidden="true" class="dk-hand"> <div class="dk-hand-cards" data-hand=""> <div class="pc h1c pc-art-full">    <span aria-hidden="true" class="pc-ix tl"><b></b><i>A</i></span> <span class="pc-ph"><img alt="" decoding="async" loading="lazy" src="{% if section.settings.image_2 %}{{ section.settings.image_2 | image_url: width: 1800 }}{% else %}{{ 'r-bp-f40d.jpg' | file_url }}{% endif %}"/></span><span aria-hidden="true" class="pc-ix br"><b></b><i>A</i></span>  </div> <div class="pc h2c pc-art-full">    <span aria-hidden="true" class="pc-ix tl"><b></b><i>A</i></span> <span class="pc-ph"><img alt="" decoding="async" loading="lazy" src="{% if section.settings.image_3 %}{{ section.settings.image_3 | image_url: width: 1800 }}{% else %}{{ 'r-bp-ae86.jpg' | file_url }}{% endif %}"/></span><span aria-hidden="true" class="pc-ix br"><b></b><i>A</i></span>  </div> <div class="pc h3c pc-art-full">    <span aria-hidden="true" class="pc-ix tl"><b></b><i>A</i></span> <span class="pc-ph"><img alt="" decoding="async" loading="lazy" src="{% if section.settings.image_4 %}{{ section.settings.image_4 | image_url: width: 1800 }}{% else %}{{ 'r-bp-lincoln.jpg' | file_url }}{% endif %}"/></span><span aria-hidden="true" class="pc-ix br"><b></b><i>A</i></span>  </div> </div> </div> </div> <div class="wrap dk-hero-foot" data-hero=""> <span>Est. ship spring 2027</span><span>200 cards</span><span>Three ways to play</span><span>No app, no screen</span> </div> </section>
 
 {% schema %}
 {
@@ -7,22 +7,13 @@
     {
       "type": "image_picker",
       "id": "image",
-      "label": "Image 1"
+      "label": "Background photo"
     },
     {
-      "type": "image_picker",
-      "id": "image_2",
-      "label": "Image 2"
-    },
-    {
-      "type": "image_picker",
-      "id": "image_3",
-      "label": "Image 3"
-    },
-    {
-      "type": "image_picker",
-      "id": "image_4",
-      "label": "Image 4"
+      "type": "checkbox",
+      "id": "show_kicker",
+      "label": "Show subheading",
+      "default": true
     },
     {
       "type": "text",
@@ -37,21 +28,16 @@
       "default": "Automotive trivia cards · No app, no screen"
     },
     {
-      "type": "text",
-      "id": "heading_line_1",
-      "label": "Heading line 1",
-      "default": "Know your"
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Know your\ncars?",
+      "info": "One line per row."
     },
     {
       "type": "text",
-      "id": "heading_line_2",
-      "label": "Heading line 2",
-      "default": "cars?"
-    },
-    {
-      "type": "text",
-      "id": "heading_line_3",
-      "label": "Heading line 3",
+      "id": "heading_red",
+      "label": "Heading, red line",
       "default": "Prove it."
     },
     {
@@ -93,6 +79,12 @@
       "id": "perk",
       "label": "Perk text",
       "default": "Squarebody Syndicate Expansion with every Starter Deck pre-order. $14.99 value."
+    },
+    {
+      "type": "text",
+      "id": "ghost",
+      "label": "Big faded word behind the section",
+      "default": "Prove it"
     }
   ],
   "presets": [

@@ -1,16 +1,16 @@
 <section class="dk-sec dk-paper sub-hero"><div class="wrap">
   <div class="dhead">
     <div><p class="dl"><b>01</b> {{ section.settings.kicker }}</p><h1 class="h1 title">{{ section.settings.heading }}</h1></div>
-    <div class="dhead-r"><p class="lead">{{ section.settings.lead }}</p></div>
+    <div class="dhead-r">{% if section.settings.lead != blank %}<p class="lead">{{ section.settings.lead }}</p>{% endif %}</div>
   </div>
 </div></section>
 <section class="dk-sec dk-cream2"><div class="wrap">
   {%- assign now_list = '' -%}
-  <div class="sub-row"><p class="dl"><b>02</b> {{ section.settings.now_kicker }}</p><h2>{{ section.settings.now_heading }}</h2></div>
+  <div class="sub-row"><p class="dl"><b>02</b> {{ section.settings.now_kicker }}</p>{% if section.settings.now_heading != blank %}<h2>{{ section.settings.now_heading }}</h2>{% endif %}</div>
   <div class="pgrid">{% for product in collection.products %}{% unless product.tags contains settings.gate_tag %}{% render 'product-card', product: product %}{% endunless %}{% endfor %}</div>
   {%- assign later = collection.products | where: 'tags', settings.gate_tag -%}
   {% if later.size > 0 %}
-  <div class="sub-row"><p class="dl"><b>03</b> {{ section.settings.later_kicker }}</p><h2>{{ section.settings.later_heading }}</h2></div>
+  <div class="sub-row"><p class="dl"><b>03</b> {{ section.settings.later_kicker }}</p>{% if section.settings.later_heading != blank %}<h2>{{ section.settings.later_heading }}</h2>{% endif %}</div>
   <div class="pgrid">{% for product in later %}{% render 'product-card', product: product %}{% endfor %}</div>
   {% endif %}
 </div></section>

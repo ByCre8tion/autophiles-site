@@ -1,4 +1,4 @@
-<section class="dk-sec sb-blue" id="builds"> <span aria-hidden="true" class="ghost">1973</span><div class="wrap"> <div class="dhead"> <div>{% if section.settings.show_kicker %}<p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p>{% endif %}<h2 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}</h2></div> <div class="dhead-r"><p class="lead">{{ section.settings.lead }}</p></div> </div> <div class="sb-builds"> <article class="pc sb-build" data-rise=""> <span aria-hidden="true" class="pc-ix tl"><b>SS01</b><i>01</i></span> <span class="sb-build-ph"><img alt="" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-sb-twotone.jpg' | asset_url }}{% endif %}"/></span> <h3>{{ section.settings.subheading }}</h3> <p>{{ section.settings.paragraph }}</p> <span aria-hidden="true" class="pc-ix br"><b>SS01</b><i>01</i></span> </article><article class="pc sb-build" data-rise=""> <span aria-hidden="true" class="pc-ix tl"><b>SS02</b><i>02</i></span> <span class="sb-build-ph"><img alt="" loading="lazy" src="{% if section.settings.image_2 %}{{ section.settings.image_2 | image_url: width: 1800 }}{% else %}{{ 'r-sb-hood.jpg' | asset_url }}{% endif %}"/></span> <h3>{{ section.settings.subheading_2 }}</h3> <p>{{ section.settings.paragraph_2 }}</p> <span aria-hidden="true" class="pc-ix br"><b>SS02</b><i>02</i></span> </article><article class="pc sb-build" data-rise=""> <span aria-hidden="true" class="pc-ix tl"><b>C30</b><i>03</i></span> <span class="sb-build-ph"><img alt="" loading="lazy" src="{% if section.settings.image_3 %}{{ section.settings.image_3 | image_url: width: 1800 }}{% else %}{{ 'r-sb-rally.jpg' | asset_url }}{% endif %}"/></span> <h3>{{ section.settings.subheading_3 }}</h3> <p>{{ section.settings.paragraph_3 }}</p> <span aria-hidden="true" class="pc-ix br"><b>C30</b><i>03</i></span> </article> </div> </div></section>
+<section class="dk-sec sb-blue" id="builds"> <span aria-hidden="true" class="ghost">{{ section.settings.ghost }}</span><div class="wrap"> <div class="dhead"> <div>{% if section.settings.show_kicker %}<p class="dl">{% if section.settings.kicker_number != blank %}<b>{{ section.settings.kicker_number }}</b>{% endif %} {{ section.settings.kicker }}</p>{% endif %}<h2 class="h2">{% assign hl = section.settings.heading | strip | newline_to_br | split: "<br />" %}{% for l in hl %}{% if l != blank %}<span class="mask"><span>{{ l | strip }}</span></span>{% endif %}{% endfor %}</h2></div> <div class="dhead-r">{% if section.settings.lead != blank %}<p class="lead">{{ section.settings.lead }}</p>{% endif %}</div> </div> <div class="sb-builds"> <article class="pc sb-build" data-rise=""> <span aria-hidden="true" class="pc-ix tl"><b>SS01</b><i>01</i></span> <span class="sb-build-ph"><img alt="" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-sb-twotone.jpg' | asset_url }}{% endif %}"/></span> {% if section.settings.subheading != blank %}<h3>{{ section.settings.subheading }}</h3>{% endif %} {% if section.settings.paragraph != blank %}<p>{{ section.settings.paragraph }}</p>{% endif %} <span aria-hidden="true" class="pc-ix br"><b>SS01</b><i>01</i></span> </article><article class="pc sb-build" data-rise=""> <span aria-hidden="true" class="pc-ix tl"><b>SS02</b><i>02</i></span> <span class="sb-build-ph"><img alt="" loading="lazy" src="{% if section.settings.image_2 %}{{ section.settings.image_2 | image_url: width: 1800 }}{% else %}{{ 'r-sb-hood.jpg' | asset_url }}{% endif %}"/></span> {% if section.settings.subheading_2 != blank %}<h3>{{ section.settings.subheading_2 }}</h3>{% endif %} {% if section.settings.paragraph_2 != blank %}<p>{{ section.settings.paragraph_2 }}</p>{% endif %} <span aria-hidden="true" class="pc-ix br"><b>SS02</b><i>02</i></span> </article><article class="pc sb-build" data-rise=""> <span aria-hidden="true" class="pc-ix tl"><b>C30</b><i>03</i></span> <span class="sb-build-ph"><img alt="" loading="lazy" src="{% if section.settings.image_3 %}{{ section.settings.image_3 | image_url: width: 1800 }}{% else %}{{ 'r-sb-rally.jpg' | asset_url }}{% endif %}"/></span> {% if section.settings.subheading_3 != blank %}<h3>{{ section.settings.subheading_3 }}</h3>{% endif %} {% if section.settings.paragraph_3 != blank %}<p>{{ section.settings.paragraph_3 }}</p>{% endif %} <span aria-hidden="true" class="pc-ix br"><b>C30</b><i>03</i></span> </article> </div> </div></section>
 
 {% schema %}
 {
@@ -38,15 +38,11 @@
       "default": "Syndicate Series"
     },
     {
-      "type": "text",
-      "id": "heading_line_1",
-      "label": "Heading line 1",
-      "default": "The builds."
-    },
-    {
-      "type": "text",
-      "id": "heading_line_2",
-      "label": "Heading line 2 (optional)"
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The builds.",
+      "info": "One line per row."
     },
     {
       "type": "textarea",
@@ -89,6 +85,12 @@
       "id": "paragraph_3",
       "label": "Paragraph 3",
       "default": "Bought to tow, so it got a Cummins diesel. Then it was too long, so it was cut down to roughly the setup of a 2019 crew cab."
+    },
+    {
+      "type": "text",
+      "id": "ghost",
+      "label": "Big faded word behind the section",
+      "default": "1973"
     }
   ],
   "presets": [

@@ -1,8 +1,8 @@
 <section class="dk-sec dk-cream2 pdp-sec">
   <div class="wrap aik" style="align-items:start">
     <div>
-      {% if section.settings.show_kicker %}<p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p>{% endif %}
-      {% if section.settings.heading != blank %}<h2 class="h2"><span class="mask"><span>{{ section.settings.heading }}</span></span></h2>{% endif %}
+      {% if section.settings.show_kicker %}<p class="dl">{% if section.settings.kicker_number != blank %}<b>{{ section.settings.kicker_number }}</b>{% endif %} {{ section.settings.kicker }}</p>{% endif %}
+      {% if section.settings.heading != blank %}<h2 class="h2"><span class="mask">{% if section.settings.heading != blank %}<span>{{ section.settings.heading }}</span>{% endif %}</span></h2>{% endif %}
       {%- for block in section.blocks -%}
         {%- if block.type == 'paragraph' -%}<p class="lead" style="margin-top:16px" {{ block.shopify_attributes }}>{{ block.settings.text }}</p>{%- endif -%}
       {%- endfor -%}
@@ -11,7 +11,7 @@
     {%- assign inside = section.blocks | where: 'type', 'inside' -%}
     {%- if inside.size > 0 -%}
     <div class="dk-card pdp-in">
-      <p class="dl"><b>{{ section.settings.inside_number }}</b> {{ section.settings.inside_kicker }}</p>
+      <p class="dl">{% if section.settings.inside_number != blank %}<b>{{ section.settings.inside_number }}</b>{% endif %} {{ section.settings.inside_kicker }}</p>
       <ul class="callouts">{% for block in inside %}<li {{ block.shopify_attributes }}><span class="num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><span><b>{{ block.settings.name }}</b></span><span class="q">{{ block.settings.qty }}</span></li>{% endfor %}</ul>
     </div>
     {%- endif -%}

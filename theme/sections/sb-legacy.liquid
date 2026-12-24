@@ -1,4 +1,4 @@
-<section class="dk-sec dk-paper" id="legacy"><div class="wrap sb-legacy"> <div class="sb-legacy-ph" data-rise=""> <figure class="polaroid tacked" style="--tilt:-3deg"> <span class="ph"><img alt="" data-gen="r-sb-jacket" decoding="async" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-sb-jacket.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption }}</span><span class="dymo">{{ section.settings.caption_tag }}</span></figcaption> </figure> </div> <div> <div class="dhead-l">{% if section.settings.show_kicker %}<p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p>{% endif %}<h2 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h2></div> <p class="lead">{{ section.settings.lead }}</p> <div class="sb-points"> <div><b>A tribute to nostalgia</b><p>{{ section.settings.paragraph }}</p></div> <div><b>Built for the community</b><p>{{ section.settings.paragraph_2 }}</p></div> </div> <div class="sb-cta"><a class="btn btn-line" href='{{ section.settings.button_link | default: "https://squarebodysyndicate.com" }}' rel="noopener" target="_blank"> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></a><a class="btn btn-line" href='{{ section.settings.button_2_link | default: "https://www.instagram.com/squarebodysyndicate/" }}' rel="noopener" target="_blank"> {{ section.settings.button_2_label }} </a></div> </div> </div></section>
+<section class="dk-sec dk-paper" id="legacy"><div class="wrap sb-legacy"> <div class="sb-legacy-ph" data-rise=""> <figure class="polaroid tacked" style="--tilt:-3deg"> <span class="ph"><img alt="" data-gen="r-sb-jacket" decoding="async" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-sb-jacket.jpg' | asset_url }}{% endif %}"/></span> <figcaption>{% if section.settings.caption != blank %}<span>{{ section.settings.caption }}</span>{% endif %}{% if section.settings.caption_tag != blank %}<span class="dymo">{{ section.settings.caption_tag }}</span>{% endif %}</figcaption> </figure> </div> <div> <div class="dhead-l">{% if section.settings.show_kicker %}<p class="dl">{% if section.settings.kicker_number != blank %}<b>{{ section.settings.kicker_number }}</b>{% endif %} {{ section.settings.kicker }}</p>{% endif %}<h2 class="h2">{% assign hl = section.settings.heading | strip | newline_to_br | split: "<br />" %}{% for l in hl %}{% if l != blank %}<span class="mask"><span>{{ l | strip }}</span></span>{% endif %}{% endfor %}</h2></div> {% if section.settings.lead != blank %}<p class="lead">{{ section.settings.lead }}</p>{% endif %} <div class="sb-points"> <div><b>A tribute to nostalgia</b>{% if section.settings.paragraph != blank %}<p>{{ section.settings.paragraph }}</p>{% endif %}</div> <div><b>Built for the community</b>{% if section.settings.paragraph_2 != blank %}<p>{{ section.settings.paragraph_2 }}</p>{% endif %}</div> </div> <div class="sb-cta">{% if section.settings.button_label != blank %}<a class="btn btn-line" href='{{ section.settings.button_link | default: "https://squarebodysyndicate.com" }}' rel="noopener" target="_blank"> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></a>{% endif %}<a class="btn btn-line" href='{{ section.settings.button_2_link | default: "https://www.instagram.com/squarebodysyndicate/" }}' rel="noopener" target="_blank"> {{ section.settings.button_2_label }} </a></div> </div> </div></section>
 
 {% schema %}
 {
@@ -40,21 +40,11 @@
       "default": "Reviving the legacy"
     },
     {
-      "type": "text",
-      "id": "heading_line_1",
-      "label": "Heading line 1",
-      "default": "A passion for"
-    },
-    {
-      "type": "text",
-      "id": "heading_line_2",
-      "label": "Heading line 2",
-      "default": "classic GM trucks."
-    },
-    {
-      "type": "text",
-      "id": "heading_line_3",
-      "label": "Heading line 3 (optional)"
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A passion for\nclassic GM trucks.",
+      "info": "One line per row."
     },
     {
       "type": "textarea",

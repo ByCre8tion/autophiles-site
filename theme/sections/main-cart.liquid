@@ -3,13 +3,13 @@
 <section class="dk-sec dk-cream2" style="border-top:0"><div class="wrap">
   <div class="invoice">
     <header class="inv-head">
-      <div><p class="label">{{ section.settings.kicker }}</p><h1 class="h1" style="margin-top:6px">{{ section.settings.heading }}</h1></div>
+      <div>{% if section.settings.kicker != blank %}<p class="label">{{ section.settings.kicker }}</p>{% endif %}<h1 class="h1" style="margin-top:6px">{{ section.settings.heading }}</h1></div>
       <div class="inv-meta"><span class="rstamp sm ink">{{ 'now' | date: "%b %Y" }}</span><span class="label">Order no. <b>AP {{ cart.item_count | prepend: '000' | slice: -4, 4 }}</b></span></div>
     </header>
     {% if cart.item_count == 0 %}
     <div id="cart-empty" class="inv-empty">
-      <div><p class="hand">{{ section.settings.empty }}</p><a class="btn btn-primary" href="{{ settings.cta_url | default: '/products/general-starter-deck' }}">{{ settings.cta_label_long }}</a></div>
-      <figure class="polaroid tacked" style="--tilt:3deg"><span class="ph">{% if section.settings.empty_image %}<img src="{{ section.settings.empty_image | image_url: width: 900 }}" alt="" loading="lazy" decoding="async">{% else %}<img src="{{ 'r-overhead.jpg' | asset_url }}" alt="" loading="lazy" decoding="async">{% endif %}</span><figcaption><span>{{ section.settings.empty_caption }}</span><span class="dymo">{{ section.settings.empty_dymo }}</span></figcaption></figure>
+      <div>{% if section.settings.empty != blank %}<p class="hand">{{ section.settings.empty }}</p>{% endif %}<a class="btn btn-primary" href="{{ settings.cta_url | default: '/products/general-starter-deck' }}">{{ settings.cta_label_long }}</a></div>
+      <figure class="polaroid tacked" style="--tilt:3deg"><span class="ph">{% if section.settings.empty_image %}<img src="{{ section.settings.empty_image | image_url: width: 900 }}" alt="" loading="lazy" decoding="async">{% else %}<img src="{{ 'r-overhead.jpg' | asset_url }}" alt="" loading="lazy" decoding="async">{% endif %}</span><figcaption>{% if section.settings.empty_caption != blank %}<span>{{ section.settings.empty_caption }}</span>{% endif %}{% if section.settings.empty_dymo != blank %}<span class="dymo">{{ section.settings.empty_dymo }}</span>{% endif %}</figcaption></figure>
     </div>
     {% else %}
     <form action="{{ routes.cart_url }}" method="post" class="cart-grid inv-grid" id="cart-full">
@@ -31,11 +31,11 @@
       <aside class="summary stub2" aria-label="Order summary">
         <p class="label">Tear here</p>
         <div class="ln"><span>Subtotal</span><span class="tnum">{{ cart.original_total_price | money }}</span></div>
-        {% if cart.total_discount > 0 %}<div class="ln"><span>{{ section.settings.discount_label }}</span><span class="tnum">{{ cart.total_discount | money }}</span></div>{% endif %}
+        {% if cart.total_discount > 0 %}<div class="ln">{% if section.settings.discount_label != blank %}<span>{{ section.settings.discount_label }}</span>{% endif %}<span class="tnum">{{ cart.total_discount | money }}</span></div>{% endif %}
         <div class="ln"><span>Shipping</span><span>At checkout</span></div>
         <div class="tot"><span>Total</span><span class="tnum">{{ cart.total_price | money }}</span></div>
         <button class="btn btn-primary" type="submit" name="checkout">Check out <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <p class="hand" style="margin:0;font-size:1.2rem;color:#3A3733">{{ section.settings.note }}</p>
+        {% if section.settings.note != blank %}<p class="hand" style="margin:0;font-size:1.2rem;color:#3A3733">{{ section.settings.note }}</p>{% endif %}
         <p class="label" style="margin:0"><a class="link" href="{{ section.settings.terms_url | default: '/pages/pre-order-shipping' }}">{{ section.settings.terms_label }}</a></p>
       </aside>
     </form>

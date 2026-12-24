@@ -1,4 +1,4 @@
-<section class="dk-sec dk-paper" id="tag"><div class="wrap sb-swag"> <div> <div class="dhead-l">{% if section.settings.show_kicker %}<p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p>{% endif %}<h2 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h2></div> <p class="lead">{{ section.settings.lead }}</p> <div class="sb-cta"><a class="btn btn-primary" href='{{ section.settings.button_link | default: "/products/general-starter-deck" }}'> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></a><a class="btn btn-line" href='{{ section.settings.button_2_link | default: "/pages/how-to-play#modes" }}'> {{ section.settings.button_2_label }} </a></div> <p class="sb-legal">{{ section.settings.paragraph }}</p> </div> <div class="sb-swag-ph"> <div class="sb-swag-a" data-rise=""><img alt="The Starter Deck on a Squarebody tailgate" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-tailgate-farm.jpg' | asset_url }}{% endif %}"/></div> <div class="sb-swag-b" data-rise=""><img alt="" loading="lazy" src="{% if section.settings.image_2 %}{{ section.settings.image_2 | image_url: width: 1800 }}{% else %}{{ 'r-red-truck.jpg' | asset_url }}{% endif %}"/></div> </div> </div></section>
+<section class="dk-sec dk-paper" id="tag"><div class="wrap sb-swag"> <div> <div class="dhead-l">{% if section.settings.show_kicker %}<p class="dl">{% if section.settings.kicker_number != blank %}<b>{{ section.settings.kicker_number }}</b>{% endif %} {{ section.settings.kicker }}</p>{% endif %}<h2 class="h2">{% assign hl = section.settings.heading | strip | newline_to_br | split: "<br />" %}{% for l in hl %}{% if l != blank %}<span class="mask"><span>{{ l | strip }}</span></span>{% endif %}{% endfor %}</h2></div> {% if section.settings.lead != blank %}<p class="lead">{{ section.settings.lead }}</p>{% endif %} <div class="sb-cta">{% if section.settings.button_label != blank %}<a class="btn btn-primary" href='{{ section.settings.button_link | default: "/products/general-starter-deck" }}'> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></a>{% endif %}<a class="btn btn-line" href='{{ section.settings.button_2_link | default: "/pages/how-to-play#modes" }}'> {{ section.settings.button_2_label }} </a></div> {% if section.settings.paragraph != blank %}<p class="sb-legal">{{ section.settings.paragraph }}</p>{% endif %} </div> <div class="sb-swag-ph"> <div class="sb-swag-a" data-rise=""><img alt="The Starter Deck on a Squarebody tailgate" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-tailgate-farm.jpg' | asset_url }}{% endif %}"/></div> <div class="sb-swag-b" data-rise=""><img alt="" loading="lazy" src="{% if section.settings.image_2 %}{{ section.settings.image_2 | image_url: width: 1800 }}{% else %}{{ 'r-red-truck.jpg' | asset_url }}{% endif %}"/></div> </div> </div></section>
 
 {% schema %}
 {
@@ -33,21 +33,11 @@
       "default": "Show off your swag"
     },
     {
-      "type": "text",
-      "id": "heading_line_1",
-      "label": "Heading line 1",
-      "default": "Deal a round"
-    },
-    {
-      "type": "text",
-      "id": "heading_line_2",
-      "label": "Heading line 2",
-      "default": "on the tailgate."
-    },
-    {
-      "type": "text",
-      "id": "heading_line_3",
-      "label": "Heading line 3 (optional)"
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Deal a round\non the tailgate.",
+      "info": "One line per row."
     },
     {
       "type": "inline_richtext",

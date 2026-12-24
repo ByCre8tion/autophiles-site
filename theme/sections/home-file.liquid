@@ -1,4 +1,4 @@
-<section class="dk-sec dk-ink file-sec" id="file"> <div class="wrap"> <div class="dhead"> <div>{% if section.settings.show_kicker %}<p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p>{% endif %}<h2 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h2></div> <div class="dhead-r"><p class="lead">{{ section.settings.lead }}</p><a class="btn btn-ivory" href='{{ section.settings.button_link | default: "/pages/nominate-your-ride" }}'> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></a></div> </div> </div> {%- assign tilts = "-3deg,2deg,-1.5deg,3deg,-2deg,1.5deg,-2.5deg" | split: "," -%}{%- assign tapes = "taped,tacked,taped,taped,tacked,taped,taped" | split: "," -%}
+<section class="dk-sec dk-ink file-sec" id="file"> <div class="wrap"> <div class="dhead"> <div>{% if section.settings.show_kicker %}<p class="dl">{% if section.settings.kicker_number != blank %}<b>{{ section.settings.kicker_number }}</b>{% endif %} {{ section.settings.kicker }}</p>{% endif %}<h2 class="h2">{% assign hl = section.settings.heading | strip | newline_to_br | split: "<br />" %}{% for l in hl %}{% if l != blank %}<span class="mask"><span>{{ l | strip }}</span></span>{% endif %}{% endfor %}</h2></div> <div class="dhead-r">{% if section.settings.lead != blank %}<p class="lead">{{ section.settings.lead }}</p>{% endif %}<a class="btn btn-ivory" href='{{ section.settings.button_link | default: "/pages/nominate-your-ride" }}'> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></a></div> </div> </div> {%- assign tilts = "-3deg,2deg,-1.5deg,3deg,-2deg,1.5deg,-2.5deg" | split: "," -%}{%- assign tapes = "taped,tacked,taped,taped,tacked,taped,taped" | split: "," -%}
 {%- capture row1 -%}{%- for block in section.blocks -%}{%- if block.settings.row == '1' -%}{%- assign i = forloop.index0 | modulo: 7 -%}<figure class="polaroid {{ tapes[i] }}" style="--tilt:{{ tilts[i] }}" {{ block.shopify_attributes }}> <span class="ph"><img alt="{{ block.settings.caption | escape }}" decoding="async" loading="lazy" src="{% if block.settings.image %}{{ block.settings.image | image_url: width: 1800 }}{% elsif block.settings.fallback != blank %}{{ block.settings.fallback | asset_url }}{% else %}{{ 'r-red-truck.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ block.settings.caption }}</span></figcaption> </figure>{%- endif -%}{%- endfor -%}{%- endcapture -%}
 {%- capture row2 -%}{%- for block in section.blocks -%}{%- if block.settings.row == '2' -%}{%- assign i = forloop.index0 | modulo: 7 -%}<figure class="polaroid {{ tapes[i] }}" style="--tilt:{{ tilts[i] }}" {{ block.shopify_attributes }}> <span class="ph"><img alt="{{ block.settings.caption | escape }}" decoding="async" loading="lazy" src="{% if block.settings.image %}{{ block.settings.image | image_url: width: 1800 }}{% elsif block.settings.fallback != blank %}{{ block.settings.fallback | asset_url }}{% else %}{{ 'r-red-truck.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ block.settings.caption }}</span></figcaption> </figure>{%- endif -%}{%- endfor -%}{%- endcapture -%}
 <div aria-label="Cars and trucks from the shoot, on Polaroids" class="pmq">{% if row1 != blank %} <div class="pmq-row"><div class="pmq-track"><div class="pmq-set">{{ row1 }}</div><div aria-hidden="true" class="pmq-set">{{ row1 }}</div></div></div>{% endif %}{% if row2 != blank %} <div class="pmq-row pmq-rev"><div class="pmq-track"><div class="pmq-set">{{ row2 }}</div><div aria-hidden="true" class="pmq-set">{{ row2 }}</div></div></div>{% endif %} </div> </section>
@@ -25,21 +25,11 @@
       "default": "Put your car on a card"
     },
     {
-      "type": "text",
-      "id": "heading_line_1",
-      "label": "Heading line 1",
-      "default": "Think your car"
-    },
-    {
-      "type": "text",
-      "id": "heading_line_2",
-      "label": "Heading line 2",
-      "default": "deserves a card?"
-    },
-    {
-      "type": "text",
-      "id": "heading_line_3",
-      "label": "Heading line 3 (optional)"
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Think your car\ndeserves a card?",
+      "info": "One line per row."
     },
     {
       "type": "textarea",

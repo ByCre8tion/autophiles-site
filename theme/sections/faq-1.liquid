@@ -1,4 +1,4 @@
-<section class="dk-sec dk-paper sub-hero" data-rhero=""><div class="wrap faq-hero"> <div> <p class="dl" data-r=""><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p> <h1 class="h2" data-r="">{{ section.settings.heading }}</h1> <p class="lead" data-r="">{{ section.settings.lead }}</p> <label class="lookup" data-r=""><svg aria-hidden="true" class="ico" data-draw="" data-i="search"><use href="#i-search"></use></svg><input aria-label="Search the questions" data-ticket-search="" placeholder="Ticket no. or keyword" type="search"/></label> </div> <div class="faq-pics" data-r=""><figure class="polaroid taped" style="--tilt:-3deg"> <span class="ph"><img alt="" data-gen="r-box-open" decoding="async" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-box-open.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption }}</span><span class="dymo">{{ section.settings.caption_tag }}</span></figcaption> </figure><figure class="polaroid tacked" style="--tilt:2deg"> <span class="ph"><img alt="" data-gen="r-table-top" decoding="async" loading="lazy" src="{% if section.settings.image_2 %}{{ section.settings.image_2 | image_url: width: 1800 }}{% else %}{{ 'r-table-top.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption_2 }}</span><span class="dymo">{{ section.settings.caption_2_tag }}</span></figcaption> </figure></div> </div></section>
+<section class="dk-sec dk-paper sub-hero" data-rhero=""><div class="wrap faq-hero"> <div> {% if section.settings.show_kicker %}<p class="dl" data-r="">{% if section.settings.kicker_number != blank %}<b>{{ section.settings.kicker_number }}</b>{% endif %} {{ section.settings.kicker }}</p>{% endif %} <h1 class="h2" data-r="">{{ section.settings.heading }}</h1> {% if section.settings.lead != blank %}<p class="lead" data-r="">{{ section.settings.lead }}</p>{% endif %} <label class="lookup" data-r=""><svg aria-hidden="true" class="ico" data-draw="" data-i="search"><use href="#i-search"></use></svg><input aria-label="Search the questions" data-ticket-search="" placeholder="Ticket no. or keyword" type="search"/></label> </div> <div class="faq-pics" data-r=""><figure class="polaroid taped" style="--tilt:-3deg"> <span class="ph"><img alt="" data-gen="r-box-open" decoding="async" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-box-open.jpg' | asset_url }}{% endif %}"/></span> <figcaption>{% if section.settings.caption != blank %}<span>{{ section.settings.caption }}</span>{% endif %}{% if section.settings.caption_tag != blank %}<span class="dymo">{{ section.settings.caption_tag }}</span>{% endif %}</figcaption> </figure><figure class="polaroid tacked" style="--tilt:2deg"> <span class="ph"><img alt="" data-gen="r-table-top" decoding="async" loading="lazy" src="{% if section.settings.image_2 %}{{ section.settings.image_2 | image_url: width: 1800 }}{% else %}{{ 'r-table-top.jpg' | asset_url }}{% endif %}"/></span> <figcaption>{% if section.settings.caption_2 != blank %}<span>{{ section.settings.caption_2 }}</span>{% endif %}{% if section.settings.caption_2_tag != blank %}<span class="dymo">{{ section.settings.caption_2_tag }}</span>{% endif %}</figcaption> </figure></div> </div></section>
 
 {% schema %}
 {
@@ -13,6 +13,12 @@
       "type": "image_picker",
       "id": "image_2",
       "label": "Image 2"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_kicker",
+      "label": "Show subheading",
+      "default": true
     },
     {
       "type": "text",

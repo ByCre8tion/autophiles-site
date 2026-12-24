@@ -1,49 +1,53 @@
-<section class="dk-sec dk-paper sub-reg"><div class="wrap">{% form 'contact', class: 'warranty', id: 'form-warranty' %}<input name="contact[form]" type="hidden" value="warranty"/> <div class="wh"> <div><p class="label">{{ section.settings.paragraph }}</p><h2 class="h2" style="margin-top:8px">{{ section.settings.heading }}</h2><p class="muted" style="margin:10px 0 0;max-width:46ch">{{ section.settings.paragraph_2 }}</p></div> <div aria-hidden="true" class="box">Stamp<br/>here<span class="rstamp sm">Registered</span></div> </div> <div class="lines"> <div class="ln"><label for="faq-e">{{ section.settings.field_label }}</label><input autocomplete="email" id="faq-e" name="contact[email]" placeholder="you@garage.com" required="" type="email"/></div> <div class="ln"><label for="faq-p">{{ section.settings.field_label_2 }}</label><input autocomplete="tel" id="faq-p" inputmode="tel" name="contact[phone]" placeholder="(555) 555 0199" type="tel"/></div> </div> <label class="consent"><input name="contact[sms]" type="checkbox"/><span>Text me too. Ship date alerts and launch day drops only. Message and data rates may apply. Reply STOP to quit.</span></label> <div class="wf"><small>{{ section.settings.note }}</small><button class="btn btn-primary" type="submit"> {{ section.settings.button_label }} <svg class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></button></div> {% if form.posted_successfully? %}<p class="ok" tabindex="-1">Sent. We will be in touch.</p>{% endif %}{{ form.errors | default_errors }} {% endform %}</div></section>
+<section class="dk-sec dk-paper sub-reg"><div class="wrap">{% form 'contact', class: 'warranty', id: 'form-warranty' %}<input name="contact[form]" type="hidden" value="warranty"/> <div class="wh"> <div>{% if section.settings.paragraph != blank %}<p class="label">{{ section.settings.paragraph }}</p>{% endif %}{% if section.settings.heading != blank %}<h2 class="h2" style="margin-top:8px">{{ section.settings.heading }}</h2>{% endif %}{% if section.settings.paragraph_2 != blank %}<p class="muted" style="margin:10px 0 0;max-width:46ch">{{ section.settings.paragraph_2 }}</p>{% endif %}</div> <div aria-hidden="true" class="box">Stamp<br/>here<span class="rstamp sm">Registered</span></div> </div> <div class="lines"> <div class="ln"><label for="faq-e">{{ section.settings.field_label }}</label><input autocomplete="email" id="faq-e" name="contact[email]" placeholder="you@garage.com" required="" type="email"/></div> <div class="ln"><label for="faq-p">{{ section.settings.field_label_2 }}</label><input autocomplete="tel" id="faq-p" inputmode="tel" name="contact[phone]" placeholder="(555) 555 0199" type="tel"/></div> </div> <label class="consent"><input name="contact[sms]" type="checkbox"/><span>Text me too. Ship date alerts and launch day drops only. Message and data rates may apply. Reply STOP to quit.</span></label> <div class="wf">{% if section.settings.note != blank %}<small>{{ section.settings.note }}</small>{% endif %}<button class="btn btn-primary" type="submit"> {{ section.settings.button_label }} <svg class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></button></div> {% if form.posted_successfully? %}<p class="ok" tabindex="-1">Sent. We will be in touch.</p>{% endif %}{{ form.errors | default_errors }} {% endform %}</div></section>
 
 {% schema %}
 {
   "name": "Register your deck",
   "settings": [
     {
+      "type": "header",
+      "content": "Registration form"
+    },
+    {
       "type": "text",
       "id": "paragraph",
-      "label": "Paragraph 1",
+      "label": "Form subheading",
       "default": "Owner registration card"
     },
     {
       "type": "text",
       "id": "heading",
-      "label": "Heading",
+      "label": "Form heading",
       "default": "Register your deck"
     },
     {
       "type": "text",
       "id": "paragraph_2",
-      "label": "Paragraph 2",
+      "label": "Form text",
       "default": "The shop bulletin: new decks, ship dates and a weekly trivia question. One email a week at most."
     },
     {
       "type": "text",
       "id": "field_label",
-      "label": "Field label",
+      "label": "Email field label",
       "default": "Email"
     },
     {
       "type": "text",
       "id": "field_label_2",
-      "label": "Field label 2",
+      "label": "Phone field label",
       "default": "Mobile (optional)"
     },
     {
       "type": "text",
       "id": "note",
-      "label": "Small print",
+      "label": "Form number (small print)",
       "default": "Form no. AP 1973"
     },
     {
       "type": "text",
       "id": "button_label",
-      "label": "Button label",
+      "label": "Submit button label",
       "default": "Mail it"
     }
   ],

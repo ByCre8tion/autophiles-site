@@ -1,17 +1,50 @@
 {%- if section.settings.show and section.settings.text != blank -%}
-<div class="announce" data-short="{{ section.settings.text_short | default: section.settings.text }}" style="--ann-bg:{{ section.settings.bg }};--ann-fg:{{ section.settings.fg }}">{% if section.settings.link != blank %}<a class="l" href="{{ section.settings.link }}">{{ section.settings.text }}</a>{% else %}<span class="l">{{ section.settings.text }}</span>{% endif %}</div>
+<div class="announce" data-short="{{ section.settings.text_short | default: section.settings.text }}" style="--ann-bg:{{ section.settings.bg }};--ann-fg:{{ section.settings.fg }}">{% if section.settings.link != blank %}<a class="l" href="{{ section.settings.link }}">{{ section.settings.text }}</a>{% else %}{% if section.settings.text != blank %}<span class="l">{{ section.settings.text }}</span>{% endif %}{% endif %}</div>
 {%- endif -%}
 {% schema %}
 {
   "name": "Announcement bar",
   "settings": [
-    { "type": "checkbox", "id": "show", "label": "Show announcement bar", "default": true },
-    { "type": "text", "id": "text", "label": "Text", "default": "No app, no screen. Pre-orders are open. Free Squarebody Syndicate Expansion with every Starter Deck. Est. ship spring 2027." },
-    { "type": "text", "id": "text_short", "label": "Short text for phones", "default": "No app, no screen. Pre-orders open. Free expansion with every Starter Deck." },
-    { "type": "url", "id": "link", "label": "Link (optional)" },
-    { "type": "color", "id": "bg", "label": "Background color", "default": "#C60000" },
-    { "type": "color", "id": "fg", "label": "Text color", "default": "#FFFFFF" }
+    {
+      "type": "checkbox",
+      "id": "show",
+      "label": "Show announcement bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "No app, no screen. Pre-orders are open. Free Squarebody Syndicate Expansion with every Starter Deck. Est. ship spring 2027."
+    },
+    {
+      "type": "text",
+      "id": "text_short",
+      "label": "Short text for phones",
+      "default": "No app, no screen. Pre-orders open. Free expansion with every Starter Deck."
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link (optional)"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background color",
+      "default": "#C60000"
+    },
+    {
+      "type": "color",
+      "id": "fg",
+      "label": "Text color",
+      "default": "#FFFFFF"
+    }
   ],
-  "enabled_on": { "groups": ["header"] }
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  }
 }
 {% endschema %}

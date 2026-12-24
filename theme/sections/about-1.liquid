@@ -1,4 +1,4 @@
-<section class="dk-sec dk-paper sub-hero ab-hero"><div class="wrap"> <div class="dhead"> <div>{% if section.settings.show_kicker %}<p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p>{% endif %}<h1 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h1></div> <div class="dhead-r"><p class="lead">{{ section.settings.lead }}</p></div> </div> <!-- The game: photo and story as one card, same section as the hero so no seam shows --> <div class="ab-story" data-rise=""> <div class="ab-story-ph"><div class="slot film" data-slot="r-garage-table"> <img alt="A round of AUTOPHILES in the garage" data-gen="r-garage-table" decoding="async" fetchpriority="auto" height="2000" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-garage-table.jpg' | asset_url }}{% endif %}" width="1600"/>  </div></div> <div class="ab-story-b"> {% if section.settings.show_kicker_2 %}<p class="dl"><b>{{ section.settings.kicker_2_number }}</b> {{ section.settings.kicker_2 }}</p>{% endif %} <h2 class="ab-h">{{ section.settings.heading }}</h2> <p>{{ section.settings.paragraph }}</p> <dl class="ab-facts"><div><dt>{{ section.settings.stat_1 }}</dt><dd>{{ section.settings.stat_1_label }}</dd></div><div><dt>{{ section.settings.stat_2 }}</dt><dd>{{ section.settings.stat_2_label }}</dd></div><div><dt>{{ section.settings.stat_3 }}</dt><dd>{{ section.settings.stat_3_label }}</dd></div></dl> </div> </div> </div></section>
+<section class="dk-sec dk-paper sub-hero ab-hero"><div class="wrap"> <div class="dhead"> <div>{% if section.settings.show_kicker %}<p class="dl">{% if section.settings.kicker_number != blank %}<b>{{ section.settings.kicker_number }}</b>{% endif %} {{ section.settings.kicker }}</p>{% endif %}<h1 class="h2">{% assign hl = section.settings.heading_main | strip | newline_to_br | split: "<br />" %}{% for l in hl %}{% if l != blank %}<span class="mask"><span>{{ l | strip }}</span></span>{% endif %}{% endfor %}</h1></div> <div class="dhead-r">{% if section.settings.lead != blank %}<p class="lead">{{ section.settings.lead }}</p>{% endif %}</div> </div> <!-- The game: photo and story as one card, same section as the hero so no seam shows --> <div class="ab-story" data-rise=""> <div class="ab-story-ph"><div class="slot film" data-slot="r-garage-table"> <img alt="A round of AUTOPHILES in the garage" data-gen="r-garage-table" decoding="async" fetchpriority="auto" height="2000" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-garage-table.jpg' | asset_url }}{% endif %}" width="1600"/>  </div></div> <div class="ab-story-b"> {% if section.settings.show_kicker_2 %}<p class="dl">{% if section.settings.kicker_2_number != blank %}<b>{{ section.settings.kicker_2_number }}</b>{% endif %} {{ section.settings.kicker_2 }}</p>{% endif %} {% if section.settings.heading != blank %}<h2 class="ab-h">{{ section.settings.heading }}</h2>{% endif %} {% if section.settings.paragraph != blank %}<p>{{ section.settings.paragraph }}</p>{% endif %} <dl class="ab-facts"><div>{% if section.settings.stat_1 != blank %}<dt>{{ section.settings.stat_1 }}</dt>{% endif %}{% if section.settings.stat_1_label != blank %}<dd>{{ section.settings.stat_1_label }}</dd>{% endif %}</div><div>{% if section.settings.stat_2 != blank %}<dt>{{ section.settings.stat_2 }}</dt>{% endif %}{% if section.settings.stat_2_label != blank %}<dd>{{ section.settings.stat_2_label }}</dd>{% endif %}</div><div>{% if section.settings.stat_3 != blank %}<dt>{{ section.settings.stat_3 }}</dt>{% endif %}{% if section.settings.stat_3_label != blank %}<dd>{{ section.settings.stat_3_label }}</dd>{% endif %}</div></dl> </div> </div> </div></section>
 
 {% schema %}
 {
@@ -28,21 +28,11 @@
       "default": "About AUTOPHILES"
     },
     {
-      "type": "text",
-      "id": "heading_line_1",
-      "label": "Heading line 1",
-      "default": "Built by car people."
-    },
-    {
-      "type": "text",
-      "id": "heading_line_2",
-      "label": "Heading line 2",
-      "default": "Checked like it matters."
-    },
-    {
-      "type": "text",
-      "id": "heading_line_3",
-      "label": "Heading line 3 (optional)"
+      "type": "textarea",
+      "id": "heading_main",
+      "label": "Heading",
+      "default": "Built by car people.\nChecked like it matters.",
+      "info": "One line per row."
     },
     {
       "type": "text",
