@@ -1,9 +1,26 @@
+{%- unless section.settings.show_desktop -%}<style>@media(min-width:761px){#shopify-section-{{ section.id }}{display:none!important}}</style>{%- endunless -%}{%- unless section.settings.show_mobile -%}<style>@media(max-width:760px){#shopify-section-{{ section.id }}{display:none!important}}</style>{%- endunless -%}
 <section class="dk-sec dk-cream2"><div class="wrap sub-split"> <aside class="sub-aside"> {% if section.settings.show_kicker %}<p class="dl">{% if section.settings.kicker_number != blank %}<b>{{ section.settings.kicker_number }}</b>{% endif %} {{ section.settings.kicker }}</p>{% endif %} {% if section.settings.heading != blank %}<h2 class="sub-h">{{ section.settings.heading }}</h2>{% endif %} <ul class="sub-list"> <li>{% if section.settings.item_1_number != blank %}<i>{{ section.settings.item_1_number }}</i>{% endif %}{% if section.settings.item_1_title != blank %}<b>{{ section.settings.item_1_title }}</b>{% endif %}{% if section.settings.item_1_text != blank %}<span>{{ section.settings.item_1_text }}</span>{% endif %}</li> <li>{% if section.settings.item_2_number != blank %}<i>{{ section.settings.item_2_number }}</i>{% endif %}{% if section.settings.item_2_title != blank %}<b>{{ section.settings.item_2_title }}</b>{% endif %}{% if section.settings.item_2_text != blank %}<span>{{ section.settings.item_2_text }}</span>{% endif %}</li> <li>{% if section.settings.item_3_number != blank %}<i>{{ section.settings.item_3_number }}</i>{% endif %}{% if section.settings.item_3_title != blank %}<b>{{ section.settings.item_3_title }}</b>{% endif %}{% if section.settings.item_3_text != blank %}<span>{{ section.settings.item_3_text }}</span>{% endif %}</li> <li>{% if section.settings.item_4_number != blank %}<i>{{ section.settings.item_4_number }}</i>{% endif %}{% if section.settings.item_4_title != blank %}<b>{{ section.settings.item_4_title }}</b>{% endif %}{% if section.settings.item_4_text != blank %}<span>{{ section.settings.item_4_text }}</span>{% endif %}</li> </ul> </aside> {% form 'contact', class: 'form dk-form dk-card', id: 'form-contact' %}<input name="contact[form]" type="hidden" value="contact"/> <div class="fh"><b>{{ section.settings.form_title }}</b>{% if section.settings.note != blank %}<small>{{ section.settings.note }}</small>{% endif %}</div> <div class="two"><label class="f">Name<input autocomplete="name" name="contact[name]" required=""/></label><label class="f">Email<input autocomplete="email" name="contact[email]" placeholder="you@garage.com" required="" type="email"/></label></div> <label class="f">Order number (optional)<input autocapitalize="characters" autocorrect="off" name="contact[order]" placeholder="AP 0000"/></label> <label class="f">Message<textarea name="contact[msg]" required=""></textarea></label> {% if form.posted_successfully? %}<p class="ok" tabindex="-1">Sent. We will be in touch.</p>{% endif %}{{ form.errors | default_errors }} <div class="ff">{% if section.settings.note_2 != blank %}<small>{{ section.settings.note_2 }}</small>{% endif %}<button class="btn btn-primary" type="submit"> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></button></div> {% endform %} </div></section>
 
 {% schema %}
 {
   "name": "Contact form",
   "settings": [
+    {
+      "type": "header",
+      "content": "Where this section shows"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_desktop",
+      "label": "Show on desktop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mobile",
+      "label": "Show on phones",
+      "default": true
+    },
     {
       "type": "checkbox",
       "id": "show_kicker",

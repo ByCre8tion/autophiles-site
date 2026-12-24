@@ -1,9 +1,26 @@
+{%- unless section.settings.show_desktop -%}<style>@media(min-width:761px){#shopify-section-{{ section.id }}{display:none!important}}</style>{%- endunless -%}{%- unless section.settings.show_mobile -%}<style>@media(max-width:760px){#shopify-section-{{ section.id }}{display:none!important}}</style>{%- endunless -%}
 <section class="dk-sec dk-paper" id="setup"><div class="wrap"> <div class="dhead"><div>{% if section.settings.show_kicker %}<p class="dl">{% if section.settings.kicker_number != blank %}<b>{{ section.settings.kicker_number }}</b>{% endif %} {{ section.settings.kicker }}</p>{% endif %}<h2 class="h2">{% assign hl = section.settings.heading | strip | newline_to_br | split: "<br />" %}{% for l in hl %}{% if l != blank %}<span class="mask"><span>{{ l | strip }}</span></span>{% endif %}{% endfor %}</h2></div></div> <div class="dk-steps"> <article class="dk-step" style="--i:0"> <header class="dk-step-h">{% if section.settings.subheading != blank %}<h3>{{ section.settings.subheading }}</h3>{% endif %}<span>Step 01 / 04</span></header> <div class="dk-step-body"> <div class="dk-step-c"><div class="dk-step-n">01</div>{% if section.settings.paragraph != blank %}<p>{{ section.settings.paragraph }}</p>{% endif %}</div> <div class="dk-step-ph"><img alt="" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-hand-gt.jpg' | asset_url }}{% endif %}"/></div> </div> </article><article class="dk-step" style="--i:1"> <header class="dk-step-h">{% if section.settings.subheading_2 != blank %}<h3>{{ section.settings.subheading_2 }}</h3>{% endif %}<span>Step 02 / 04</span></header> <div class="dk-step-body"> <div class="dk-step-c"><div class="dk-step-n">02</div>{% if section.settings.paragraph_2 != blank %}<p>{{ section.settings.paragraph_2 }}</p>{% endif %}</div> <div class="dk-step-ph"><img alt="" loading="lazy" src="{% if section.settings.image_2 %}{{ section.settings.image_2 | image_url: width: 1800 }}{% else %}{{ 'r-dice.jpg' | asset_url }}{% endif %}"/></div> </div> </article><article class="dk-step" style="--i:2"> <header class="dk-step-h">{% if section.settings.subheading_3 != blank %}<h3>{{ section.settings.subheading_3 }}</h3>{% endif %}<span>Step 03 / 04</span></header> <div class="dk-step-body"> <div class="dk-step-c"><div class="dk-step-n">03</div>{% if section.settings.paragraph_3 != blank %}<p>{{ section.settings.paragraph_3 }}</p>{% endif %}</div> <div class="dk-step-ph"><img alt="" loading="lazy" src="{% if section.settings.image_3 %}{{ section.settings.image_3 | image_url: width: 1800 }}{% else %}{{ 'r-bar-hands.jpg' | asset_url }}{% endif %}"/></div> </div> </article><article class="dk-step" style="--i:3"> <header class="dk-step-h">{% if section.settings.subheading_4 != blank %}<h3>{{ section.settings.subheading_4 }}</h3>{% endif %}<span>Step 04 / 04</span></header> <div class="dk-step-body"> <div class="dk-step-c"><div class="dk-step-n">04</div>{% if section.settings.paragraph_4 != blank %}<p>{{ section.settings.paragraph_4 }}</p>{% endif %}</div> <div class="dk-step-ph"><img alt="" loading="lazy" src="{% if section.settings.image_4 %}{{ section.settings.image_4 | image_url: width: 1800 }}{% else %}{{ 'r-two-play.jpg' | asset_url }}{% endif %}"/></div> </div> </article> </div> </div></section>
 
 {% schema %}
 {
   "name": "Setup",
   "settings": [
+    {
+      "type": "header",
+      "content": "Where this section shows"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_desktop",
+      "label": "Show on desktop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mobile",
+      "label": "Show on phones",
+      "default": true
+    },
     {
       "type": "image_picker",
       "id": "image",

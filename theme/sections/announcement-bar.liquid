@@ -1,5 +1,5 @@
 {%- if section.settings.show and section.settings.text != blank -%}
-<div class="announce" data-short="{{ section.settings.text_short | default: section.settings.text }}" style="--ann-bg:{{ section.settings.bg }};--ann-fg:{{ section.settings.fg }}">{% if section.settings.link != blank %}<a class="l" href="{{ section.settings.link }}">{{ section.settings.text }}</a>{% else %}{% if section.settings.text != blank %}<span class="l">{{ section.settings.text }}</span>{% endif %}{% endif %}</div>
+<div class="announce" style="--ann-bg:{{ section.settings.bg }};--ann-fg:{{ section.settings.fg }}">{% if section.settings.link != blank %}<a class="l" href="{{ section.settings.link }}">{{ section.settings.text }}</a><a class="s" href="{{ section.settings.link }}">{{ section.settings.text_short | default: section.settings.text }}</a>{% else %}<span class="l">{{ section.settings.text }}</span><span class="s">{{ section.settings.text_short | default: section.settings.text }}</span>{% endif %}</div>
 {%- endif -%}
 {% schema %}
 {
@@ -20,7 +20,7 @@
     {
       "type": "text",
       "id": "text_short",
-      "label": "Short text for phones",
+      "label": "Short text for phones (scrolls on one line)",
       "default": "No app, no screen. Pre-orders open. Free expansion with every Starter Deck."
     },
     {

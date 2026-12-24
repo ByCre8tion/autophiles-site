@@ -1,9 +1,26 @@
+{%- unless section.settings.show_desktop -%}<style>@media(min-width:761px){#shopify-section-{{ section.id }}{display:none!important}}</style>{%- endunless -%}{%- unless section.settings.show_mobile -%}<style>@media(max-width:760px){#shopify-section-{{ section.id }}{display:none!important}}</style>{%- endunless -%}
 <section class="dk-sec dk-cream2"><div class="wrap" style="max-width:1080px"> <div class="sub-row">{% if section.settings.show_kicker %}<p class="dl">{% if section.settings.kicker_number != blank %}<b>{{ section.settings.kicker_number }}</b>{% endif %} {{ section.settings.kicker }}</p>{% endif %}{% if section.settings.heading != blank %}<h2>{{ section.settings.heading }}</h2>{% endif %}</div> <div class="sub-table dk-card"><table class="table"><thead><tr><th>{{ section.settings.column }}</th><th>{{ section.settings.column_2 }}</th><th>{{ section.settings.column_3 }}</th></tr></thead><tbody><tr><td>{{ section.settings.cell }}</td><td>{{ section.settings.cell_2 }}</td><td>{{ section.settings.cell_3 }}</td></tr></tbody></table></div> {% if section.settings.paragraph != blank %}<p class="sub-note">{{ section.settings.paragraph }}</p>{% endif %} </div></section>
 
 {% schema %}
 {
   "name": "Rarity odds",
   "settings": [
+    {
+      "type": "header",
+      "content": "Where this section shows"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_desktop",
+      "label": "Show on desktop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mobile",
+      "label": "Show on phones",
+      "default": true
+    },
     {
       "type": "checkbox",
       "id": "show_kicker",

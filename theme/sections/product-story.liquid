@@ -1,3 +1,4 @@
+{%- unless section.settings.show_desktop -%}<style>@media(min-width:761px){#shopify-section-{{ section.id }}{display:none!important}}</style>{%- endunless -%}{%- unless section.settings.show_mobile -%}<style>@media(max-width:760px){#shopify-section-{{ section.id }}{display:none!important}}</style>{%- endunless -%}
 <section class="dk-sec dk-cream2 pdp-sec">
   <div class="wrap aik" style="align-items:start">
     <div>
@@ -21,6 +22,22 @@
 {
   "name": "Product story",
   "settings": [
+    {
+      "type": "header",
+      "content": "Where this section shows"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_desktop",
+      "label": "Show on desktop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mobile",
+      "label": "Show on phones",
+      "default": true
+    },
     {
       "type": "checkbox",
       "id": "show_kicker",

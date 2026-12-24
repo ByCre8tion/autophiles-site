@@ -74,3 +74,76 @@
 /* social icons: square tiles, icon only */
 .ftr .socials2 a{width:44px;height:44px;padding:0;border-radius:6px;justify-content:center;gap:0;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.04)}
 .ftr .socials2 svg{width:18px;height:18px}
+
+/* ===== mobile pass (Dec 2026) ===== */
+.hide-mobile{}
+@media(max-width:760px){
+  .hide-mobile{display:none!important}
+  /* announcement bar: one skinny scrolling line */
+  .announce{padding:5px 0;font-size:.625rem;letter-spacing:.08em;overflow:hidden;white-space:nowrap;text-align:left;line-height:1.3}
+  .announce:before{content:none}
+  .announce .l{display:none}
+  .announce .s{display:inline-block;padding-left:100%;animation:ann-marq 16s linear infinite;text-decoration:none;color:inherit}
+  /* sticky bar and phone menu: same paper as the page */
+  .mbar{background:var(--ivory);border-top:1px solid var(--hair);box-shadow:0 -10px 30px -22px rgba(0,0,0,.35)}
+  .mbar .cart-btn{background:var(--ivory)}
+  .sheet{background:var(--ivory)}
+  /* deal yourself in: cards keep the desktop face proportions */
+  .dk-deal .dk-stats{max-width:320px;gap:14px}
+  .dk-deal .pc-stat.pc-face{padding:8px;border-radius:12px}
+  .dk-deal .pc-stat.pc-face .pc-face-in{padding:30px 8px 26px;border-radius:8px}
+  .dk-deal .pc-stat .pc-big{font-size:2.6rem}
+  .dk-deal .pc-stat .pc-s{font-size:.625rem}
+  /* polaroid rows: no clipped cards at the edges */
+  .pmq{overflow:hidden}
+  .pmq-row{padding:14px 0}
+  /* footer: badge block, then two clean columns, Company below */
+  .ftr-top{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 20px!important}
+  .ftr-top>div:first-child{grid-column:1 / -1}
+  .ftr-top>div:last-child{grid-column:1 / -1}
+  .ftr-top>div:last-child ul{display:grid!important;gap:12px!important}
+  .ftr .socials2{justify-content:center}
+  .ftr .cut-mark{margin-top:40px;font-size:clamp(2.6rem,13vw,4.5rem)}
+  .ftr .legal{text-align:center}
+  .ftr .legal nav{justify-content:center}
+  /* how to play: step and mode photos show on phones */
+  .dk-step-ph,.gm-ph{display:block!important;aspect-ratio:16 / 10!important;height:auto!important;min-height:0!important;margin-top:16px}
+  .dk-step-body{display:grid;grid-template-rows:auto auto}
+  .gm-card{padding-top:40px!important}
+  /* squarebody builds: photo as a real photo, not a strip */
+  .sb-build-ph{aspect-ratio:16 / 10!important;height:auto!important;min-height:0!important;width:100%}
+  .sb-build-ph img{position:static!important;width:100%!important;height:100%!important}
+  /* image under the heading on phones: expansion, tailgate, legacy, about accuracy */
+  .sb-split>div:first-child,.sb-split .dhead-l,
+  .sb-swag>div:first-child,.sb-swag .dhead-l,
+  .sb-legacy>div:last-child,.sb-legacy .dhead-l,
+  .dk-acc>div:first-child{display:contents}
+  .sb-split,.sb-swag,.sb-legacy,.dk-acc{gap:22px!important}
+  .sb-split .dl,.sb-swag .dl,.sb-legacy .dl,.dk-acc .dl{order:-3;margin:0}
+  .sb-split .h2,.sb-swag .h2,.sb-legacy .h2,.dk-acc .h2{order:-2;margin:0}
+  .sb-split-ph,.sb-swag-ph,.sb-legacy-ph,.dk-inspect{order:-1;margin:4px 0 6px;width:100%;max-width:none}
+  .sb-split .lead,.sb-swag .lead,.sb-legacy .lead,.dk-acc .lead{margin:0!important}
+  .sb-cta{margin-top:8px}
+  .sb-swag .sb-legal{margin-top:10px}
+  /* tailgate photos: two tidy frames instead of a loose overlap */
+  .sb-swag-ph{min-height:0!important;display:grid;grid-template-columns:1.4fr 1fr;gap:12px;align-items:stretch}
+  .sb-swag-ph>div{position:static!important;transform:none!important;width:auto!important;aspect-ratio:auto!important;height:200px}
+  /* about accuracy stamp stays inside the photo */
+  .dk-inspect .inspect-stamp{left:12px;bottom:12px;font-size:1.3rem}
+  /* FAQ filter tabs: one scrolling row */
+  .ftabs{display:flex;flex-wrap:nowrap;gap:0;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);border-bottom:1px solid var(--hair)}
+  .ftabs::-webkit-scrollbar{display:none}
+  .ftabs button{flex:0 0 auto;white-space:nowrap;padding:12px 14px 11px;margin-bottom:-1px}
+  .ftabs button:first-child{padding-left:0}
+}
+@keyframes ann-marq{to{transform:translateX(-100%)}}
+@media(min-width:761px){.announce .s{display:none}.hide-desktop{display:none!important}}
+/* final call: optional photo band */
+.ab-final{text-align:center}
+.ab-final .dl{justify-content:center}
+.ab-final-lead{margin:14px auto 0;text-align:center}
+.ab-final-photo{position:relative;isolation:isolate;color:var(--ivory);padding:clamp(80px,12vw,160px) 0}
+.ab-final-photo .ab-final-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:saturate(.9)}
+.ab-final-photo:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,20,20,.55),rgba(20,20,20,.8))}
+.ab-final-photo .lead,.ab-final-photo .dl{color:#DED6C6}
+.ab-final-photo .btn-line{border-color:var(--ivory);color:var(--ivory)}

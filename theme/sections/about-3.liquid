@@ -1,15 +1,62 @@
-<section class="dk-sec dk-paper ab-final"><div class="wrap"> <h2 class="h2">{% assign hl = section.settings.heading | strip | newline_to_br | split: "<br />" %}{% for l in hl %}{% if l != blank %}<span class="mask"><span>{{ l | strip }}</span></span>{% endif %}{% endfor %}</h2> <div class="ab-final-cta">{% if section.settings.button_label != blank %}<a class="btn btn-primary" href='{{ section.settings.button_link | default: "/products/general-starter-deck" }}'> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></a>{% endif %}<a class="btn btn-line" href='{{ section.settings.button_2_link | default: "/pages/how-to-play" }}'> {{ section.settings.button_2_label }} </a></div> </div></section>
+{%- unless section.settings.show_desktop -%}<style>@media(min-width:761px){#shopify-section-{{ section.id }}{display:none!important}}</style>{%- endunless -%}{%- unless section.settings.show_mobile -%}<style>@media(max-width:760px){#shopify-section-{{ section.id }}{display:none!important}}</style>{%- endunless -%}
+<section class="dk-sec dk-paper ab-final{% if section.settings.image %} ab-final-photo{% endif %}">{% if section.settings.image %}<img alt="" class="ab-final-bg" decoding="async" loading="lazy" src="{{ section.settings.image | image_url: width: 2000 }}"/>{% endif %}<div class="wrap"> {% if section.settings.show_kicker and section.settings.kicker != blank %}<p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p>{% endif %}{% if section.settings.lead != blank %}{% endif %}<h2 class="h2">{% assign hl = section.settings.heading | strip | newline_to_br | split: "<br />" %}{% for l in hl %}{% if l != blank %}<span class="mask"><span>{{ l | strip }}</span></span>{% endif %}{% endfor %}</h2> {% if section.settings.lead != blank %}<p class="lead ab-final-lead">{{ section.settings.lead }}</p>{% endif %}<div class="ab-final-cta">{% if section.settings.button_label != blank %}<a class="btn btn-primary" href='{{ section.settings.button_link | default: "/products/general-starter-deck" }}'> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></a>{% endif %}<a class="btn btn-line" href='{{ section.settings.button_2_link | default: "/pages/how-to-play" }}'> {{ section.settings.button_2_label }} </a></div> </div></section>
 
 {% schema %}
 {
   "name": "Final call",
   "settings": [
     {
+      "type": "header",
+      "content": "Where this section shows"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_desktop",
+      "label": "Show on desktop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mobile",
+      "label": "Show on phones",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background photo (optional)",
+      "info": "Adds a dark photo behind the headline."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_kicker",
+      "label": "Show subheading",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "kicker_number",
+      "label": "Subheading number",
+      "default": "04"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Subheading",
+      "default": "Last call"
+    },
+    {
       "type": "textarea",
       "id": "heading",
       "label": "Heading",
       "default": "Pull up a chair.",
       "info": "One line per row."
+    },
+    {
+      "type": "textarea",
+      "id": "lead",
+      "label": "Body text",
+      "default": ""
     },
     {
       "type": "text",

@@ -1,9 +1,26 @@
+{%- unless section.settings.show_desktop -%}<style>@media(min-width:761px){#shopify-section-{{ section.id }}{display:none!important}}</style>{%- endunless -%}{%- unless section.settings.show_mobile -%}<style>@media(max-width:760px){#shopify-section-{{ section.id }}{display:none!important}}</style>{%- endunless -%}
 <section class="dk-sec dk-paper" id="expansion"><div class="wrap sb-split"> <div> <div class="dhead-l">{% if section.settings.show_kicker %}<p class="dl">{% if section.settings.kicker_number != blank %}<b>{{ section.settings.kicker_number }}</b>{% endif %} {{ section.settings.kicker }}</p>{% endif %}<h2 class="h2">{% assign hl = section.settings.heading | strip | newline_to_br | split: "<br />" %}{% for l in hl %}{% if l != blank %}<span class="mask"><span>{{ l | strip }}</span></span>{% endif %}{% endfor %}</h2></div> {% if section.settings.lead != blank %}<p class="lead">{{ section.settings.lead }}</p>{% endif %} <dl class="dk-rows sb-rows"><div>{% if section.settings.stat_1 != blank %}<dt>{{ section.settings.stat_1 }}</dt>{% endif %}{% if section.settings.stat_1_label != blank %}<dd>{{ section.settings.stat_1_label }}</dd>{% endif %}</div><div>{% if section.settings.stat_2 != blank %}<dt>{{ section.settings.stat_2 }}</dt>{% endif %}{% if section.settings.stat_2_label != blank %}<dd>{{ section.settings.stat_2_label }}</dd>{% endif %}</div><div>{% if section.settings.stat_3 != blank %}<dt>{{ section.settings.stat_3 }}</dt>{% endif %}{% if section.settings.stat_3_label != blank %}<dd>{{ section.settings.stat_3_label }}</dd>{% endif %}</div><div>{% if section.settings.stat_4 != blank %}<dt>{{ section.settings.stat_4 }}</dt>{% endif %}{% if section.settings.stat_4_label != blank %}<dd class="red">{{ section.settings.stat_4_label }}</dd>{% endif %}</div></dl> <div class="sb-cta"><a class="btn btn-primary" data-add="starter" href='{{ section.settings.button_link | default: "/products/general-starter-deck" }}'> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></a><a class="btn btn-line" data-add="expansion" href='{{ section.settings.button_2_link | default: "/products/squarebody-syndicate-expansion" }}'> {{ section.settings.button_2_label }} </a></div> </div> <div class="sb-split-ph" data-rise=""> <img alt="The Squarebody Syndicate expansion box next to the Starter Deck" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-pk-duo.jpg' | asset_url }}{% endif %}"/> <span class="sb-free">Free</span> <span class="sb-cap">Concept art. Final packaging may vary.</span> </div> </div></section>
 
 {% schema %}
 {
   "name": "Squarebody expansion",
   "settings": [
+    {
+      "type": "header",
+      "content": "Where this section shows"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_desktop",
+      "label": "Show on desktop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mobile",
+      "label": "Show on phones",
+      "default": true
+    },
     {
       "type": "image_picker",
       "id": "image",

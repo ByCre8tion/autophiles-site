@@ -1,9 +1,26 @@
+{%- unless section.settings.show_desktop -%}<style>@media(min-width:761px){#shopify-section-{{ section.id }}{display:none!important}}</style>{%- endunless -%}{%- unless section.settings.show_mobile -%}<style>@media(max-width:760px){#shopify-section-{{ section.id }}{display:none!important}}</style>{%- endunless -%}
 <section class="dk-sec sb-blue" id="builds"> <span aria-hidden="true" class="ghost">{{ section.settings.ghost }}</span><div class="wrap"> <div class="dhead"> <div>{% if section.settings.show_kicker %}<p class="dl">{% if section.settings.kicker_number != blank %}<b>{{ section.settings.kicker_number }}</b>{% endif %} {{ section.settings.kicker }}</p>{% endif %}<h2 class="h2">{% assign hl = section.settings.heading | strip | newline_to_br | split: "<br />" %}{% for l in hl %}{% if l != blank %}<span class="mask"><span>{{ l | strip }}</span></span>{% endif %}{% endfor %}</h2></div> <div class="dhead-r">{% if section.settings.lead != blank %}<p class="lead">{{ section.settings.lead }}</p>{% endif %}</div> </div> <div class="sb-builds"> <article class="pc sb-build" data-rise=""> <span aria-hidden="true" class="pc-ix tl"><b>SS01</b><i>01</i></span> <span class="sb-build-ph"><img alt="" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-sb-twotone.jpg' | asset_url }}{% endif %}"/></span> {% if section.settings.subheading != blank %}<h3>{{ section.settings.subheading }}</h3>{% endif %} {% if section.settings.paragraph != blank %}<p>{{ section.settings.paragraph }}</p>{% endif %} <span aria-hidden="true" class="pc-ix br"><b>SS01</b><i>01</i></span> </article><article class="pc sb-build" data-rise=""> <span aria-hidden="true" class="pc-ix tl"><b>SS02</b><i>02</i></span> <span class="sb-build-ph"><img alt="" loading="lazy" src="{% if section.settings.image_2 %}{{ section.settings.image_2 | image_url: width: 1800 }}{% else %}{{ 'r-sb-hood.jpg' | asset_url }}{% endif %}"/></span> {% if section.settings.subheading_2 != blank %}<h3>{{ section.settings.subheading_2 }}</h3>{% endif %} {% if section.settings.paragraph_2 != blank %}<p>{{ section.settings.paragraph_2 }}</p>{% endif %} <span aria-hidden="true" class="pc-ix br"><b>SS02</b><i>02</i></span> </article><article class="pc sb-build" data-rise=""> <span aria-hidden="true" class="pc-ix tl"><b>C30</b><i>03</i></span> <span class="sb-build-ph"><img alt="" loading="lazy" src="{% if section.settings.image_3 %}{{ section.settings.image_3 | image_url: width: 1800 }}{% else %}{{ 'r-sb-rally.jpg' | asset_url }}{% endif %}"/></span> {% if section.settings.subheading_3 != blank %}<h3>{{ section.settings.subheading_3 }}</h3>{% endif %} {% if section.settings.paragraph_3 != blank %}<p>{{ section.settings.paragraph_3 }}</p>{% endif %} <span aria-hidden="true" class="pc-ix br"><b>C30</b><i>03</i></span> </article> </div> </div></section>
 
 {% schema %}
 {
   "name": "Squarebody builds",
   "settings": [
+    {
+      "type": "header",
+      "content": "Where this section shows"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_desktop",
+      "label": "Show on desktop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mobile",
+      "label": "Show on phones",
+      "default": true
+    },
     {
       "type": "image_picker",
       "id": "image",

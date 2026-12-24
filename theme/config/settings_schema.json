@@ -27,13 +27,13 @@
         "type": "color",
         "id": "paper_color",
         "label": "Paper (page background)",
-        "default": "#F2EBDD"
+        "default": "#FFFFFF"
       },
       {
         "type": "color",
         "id": "paper_2_color",
         "label": "Paper, darker (alternate sections)",
-        "default": "#E9E0CE"
+        "default": "#F0F0F0"
       },
       {
         "type": "color",
