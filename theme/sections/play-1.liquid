@@ -1,19 +1,25 @@
-<section class="dk-sec dk-paper sub-hero htp-hero"><div class="wrap"> <div class="dhead"> <div><p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p><h1 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h1></div> <div class="dhead-r"><p class="lead">{{ section.settings.lead }}</p></div> </div> </div></section>
+<section class="dk-sec dk-paper sub-hero htp-hero"><div class="wrap"> <div class="dhead"> <div>{% if section.settings.show_kicker %}<p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p>{% endif %}<h1 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h1></div> <div class="dhead-r"><p class="lead">{{ section.settings.lead }}</p></div> </div> </div></section>
 
 {% schema %}
 {
-  "name": "How to play · Hero",
+  "name": "How to play hero",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_kicker",
+      "label": "Show subheading",
+      "default": true
+    },
     {
       "type": "text",
       "id": "kicker_number",
-      "label": "Kicker number",
+      "label": "Subheading number",
       "default": "01"
     },
     {
       "type": "text",
       "id": "kicker",
-      "label": "Kicker",
+      "label": "Subheading",
       "default": "Service manual · Playbook v2.1"
     },
     {
@@ -36,13 +42,13 @@
     {
       "type": "textarea",
       "id": "lead",
-      "label": "Lead text",
+      "label": "Body text",
       "default": "Three modes, one deck, no screen. One player drives and answers, the player next to them reads. Every card has three questions that get harder as you go. You’re rolling in about 30 seconds."
     }
   ],
   "presets": [
     {
-      "name": "How to play · Hero"
+      "name": "How to play hero"
     }
   ]
 }

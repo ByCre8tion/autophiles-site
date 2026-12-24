@@ -1,13 +1,13 @@
-<section class="dk-sec dk-paper" id="tag"><div class="wrap sb-swag"> <div> <div class="dhead-l"><p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p><h2 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h2></div> <p class="lead">{{ section.settings.lead }}</p> <div class="sb-cta"><a class="btn btn-primary" href='{{ section.settings.button_link | default: "/products/general-starter-deck" }}'> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></a><a class="btn btn-line" href='{{ section.settings.button_2_link | default: "/pages/how-to-play#modes" }}'> {{ section.settings.button_2_label }} </a></div> <p class="sb-legal">{{ section.settings.paragraph }}</p> </div> <div class="sb-swag-ph"> <div class="sb-swag-a" data-rise=""><img alt="The Starter Deck on a Squarebody tailgate" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-tailgate-farm.jpg' | asset_url }}{% endif %}"/></div> <div class="sb-swag-b" data-rise=""><img alt="" loading="lazy" src="{% if section.settings.image_2 %}{{ section.settings.image_2 | image_url: width: 1800 }}{% else %}{{ 'r-red-truck.jpg' | asset_url }}{% endif %}"/></div> </div> </div></section>
+<section class="dk-sec dk-paper" id="tag"><div class="wrap sb-swag"> <div> <div class="dhead-l">{% if section.settings.show_kicker %}<p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p>{% endif %}<h2 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h2></div> <p class="lead">{{ section.settings.lead }}</p> <div class="sb-cta"><a class="btn btn-primary" href='{{ section.settings.button_link | default: "/products/general-starter-deck" }}'> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></a><a class="btn btn-line" href='{{ section.settings.button_2_link | default: "/pages/how-to-play#modes" }}'> {{ section.settings.button_2_label }} </a></div> <p class="sb-legal">{{ section.settings.paragraph }}</p> </div> <div class="sb-swag-ph"> <div class="sb-swag-a" data-rise=""><img alt="The Starter Deck on a Squarebody tailgate" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-tailgate-farm.jpg' | asset_url }}{% endif %}"/></div> <div class="sb-swag-b" data-rise=""><img alt="" loading="lazy" src="{% if section.settings.image_2 %}{{ section.settings.image_2 | image_url: width: 1800 }}{% else %}{{ 'r-red-truck.jpg' | asset_url }}{% endif %}"/></div> </div> </div></section>
 
 {% schema %}
 {
-  "name": "Squarebody · Tailgate",
+  "name": "Squarebody tailgate",
   "settings": [
     {
       "type": "image_picker",
       "id": "image",
-      "label": "Image"
+      "label": "Image 1"
     },
     {
       "type": "image_picker",
@@ -15,15 +15,21 @@
       "label": "Image 2"
     },
     {
+      "type": "checkbox",
+      "id": "show_kicker",
+      "label": "Show subheading",
+      "default": true
+    },
+    {
       "type": "text",
       "id": "kicker_number",
-      "label": "Kicker number",
+      "label": "Subheading number",
       "default": "05"
     },
     {
       "type": "text",
       "id": "kicker",
-      "label": "Kicker",
+      "label": "Subheading",
       "default": "Show off your swag"
     },
     {
@@ -46,19 +52,19 @@
     {
       "type": "inline_richtext",
       "id": "lead",
-      "label": "Lead text",
+      "label": "Body text",
       "default": "Garage Talk was made for truck meets: no table, no die, just the deck. Tag <strong>@squarebodysyndicate</strong> and <strong>@autophilesgame</strong> and you may end up here."
     },
     {
       "type": "text",
       "id": "button_label",
-      "label": "Button label",
+      "label": "Button 1 label",
       "default": "Pre-order · $29.99"
     },
     {
       "type": "url",
       "id": "button_link",
-      "label": "Button link"
+      "label": "Button 1 link"
     },
     {
       "type": "text",
@@ -80,7 +86,7 @@
   ],
   "presets": [
     {
-      "name": "Squarebody · Tailgate"
+      "name": "Squarebody tailgate"
     }
   ]
 }

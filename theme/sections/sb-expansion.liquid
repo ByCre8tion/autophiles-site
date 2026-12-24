@@ -1,8 +1,8 @@
-<section class="dk-sec dk-paper" id="expansion"><div class="wrap sb-split"> <div> <div class="dhead-l"><p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p><h2 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h2></div> <p class="lead">{{ section.settings.lead }}</p> <dl class="dk-rows sb-rows"><div><dt>{{ section.settings.stat_1 }}</dt><dd>{{ section.settings.stat_1_label }}</dd></div><div><dt>{{ section.settings.stat_2 }}</dt><dd>{{ section.settings.stat_2_label }}</dd></div><div><dt>{{ section.settings.stat_3 }}</dt><dd>{{ section.settings.stat_3_label }}</dd></div><div><dt>{{ section.settings.stat_4 }}</dt><dd class="red">{{ section.settings.stat_4_label }}</dd></div></dl> <div class="sb-cta"><a class="btn btn-primary" data-add="starter" href='{{ section.settings.button_link | default: "/products/general-starter-deck" }}'> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></a><a class="btn btn-line" data-add="expansion" href='{{ section.settings.button_2_link | default: "/products/squarebody-syndicate-expansion" }}'> {{ section.settings.button_2_label }} </a></div> </div> <div class="sb-split-ph" data-rise=""> <img alt="The Squarebody Syndicate expansion box next to the Starter Deck" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-pk-duo.jpg' | asset_url }}{% endif %}"/> <span class="sb-free">Free</span> <span class="sb-cap">Concept art. Final packaging may vary.</span> </div> </div></section>
+<section class="dk-sec dk-paper" id="expansion"><div class="wrap sb-split"> <div> <div class="dhead-l">{% if section.settings.show_kicker %}<p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p>{% endif %}<h2 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h2></div> <p class="lead">{{ section.settings.lead }}</p> <dl class="dk-rows sb-rows"><div><dt>{{ section.settings.stat_1 }}</dt><dd>{{ section.settings.stat_1_label }}</dd></div><div><dt>{{ section.settings.stat_2 }}</dt><dd>{{ section.settings.stat_2_label }}</dd></div><div><dt>{{ section.settings.stat_3 }}</dt><dd>{{ section.settings.stat_3_label }}</dd></div><div><dt>{{ section.settings.stat_4 }}</dt><dd class="red">{{ section.settings.stat_4_label }}</dd></div></dl> <div class="sb-cta"><a class="btn btn-primary" data-add="starter" href='{{ section.settings.button_link | default: "/products/general-starter-deck" }}'> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></a><a class="btn btn-line" data-add="expansion" href='{{ section.settings.button_2_link | default: "/products/squarebody-syndicate-expansion" }}'> {{ section.settings.button_2_label }} </a></div> </div> <div class="sb-split-ph" data-rise=""> <img alt="The Squarebody Syndicate expansion box next to the Starter Deck" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-pk-duo.jpg' | asset_url }}{% endif %}"/> <span class="sb-free">Free</span> <span class="sb-cap">Concept art. Final packaging may vary.</span> </div> </div></section>
 
 {% schema %}
 {
-  "name": "Squarebody · Expansion",
+  "name": "Squarebody expansion",
   "settings": [
     {
       "type": "image_picker",
@@ -10,15 +10,21 @@
       "label": "Image"
     },
     {
+      "type": "checkbox",
+      "id": "show_kicker",
+      "label": "Show subheading",
+      "default": true
+    },
+    {
       "type": "text",
       "id": "kicker_number",
-      "label": "Kicker number",
+      "label": "Subheading number",
       "default": "01"
     },
     {
       "type": "text",
       "id": "kicker",
-      "label": "Kicker",
+      "label": "Subheading",
       "default": "Join the Syndicate family"
     },
     {
@@ -41,7 +47,7 @@
     {
       "type": "textarea",
       "id": "lead",
-      "label": "Lead text",
+      "label": "Body text",
       "default": "Every AUTOPHILES Starter Deck pre-order comes with the Squarebody Syndicate Expansion: 52 cards built around the trucks you know by the sound of the door shutting. Paper banded, in a factory parts style box. Shuffles into any Starter Deck."
     },
     {
@@ -95,13 +101,13 @@
     {
       "type": "text",
       "id": "button_label",
-      "label": "Button label",
+      "label": "Button 1 label",
       "default": "Pre-order · $29.99"
     },
     {
       "type": "url",
       "id": "button_link",
-      "label": "Button link"
+      "label": "Button 1 link"
     },
     {
       "type": "text",
@@ -117,7 +123,7 @@
   ],
   "presets": [
     {
-      "name": "Squarebody · Expansion"
+      "name": "Squarebody expansion"
     }
   ]
 }

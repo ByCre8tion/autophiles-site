@@ -1,13 +1,13 @@
-<section class="dk-sec dk-ink" id="box"> <span aria-hidden="true" class="ghost">52 cards</span><div class="wrap"> <div class="dhead"> <div><p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p><h2 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h2></div> <div class="dhead-r"><p class="lead">{{ section.settings.lead }}</p></div> </div> <div class="sb-tiles"> <article class="sb-tile" data-rise="" style="--i:0"> <img alt="" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-bp-1977.jpg' | asset_url }}{% endif %}"/> <span class="sb-tile-n">25</span> <div class="sb-tile-b"><h3>{{ section.settings.subheading }}</h3><p>{{ section.settings.paragraph }}</p></div> </article><article class="sb-tile" data-rise="" style="--i:1"> <img alt="" loading="lazy" src="{% if section.settings.image_2 %}{{ section.settings.image_2 | image_url: width: 1800 }}{% else %}{{ 'r-card-modelt.jpg' | asset_url }}{% endif %}"/> <span class="sb-tile-n">25</span> <div class="sb-tile-b"><h3>{{ section.settings.subheading_2 }}</h3><p>{{ section.settings.paragraph_2 }}</p></div> </article><article class="sb-tile" data-rise="" style="--i:2"> <img alt="" loading="lazy" src="{% if section.settings.image_3 %}{{ section.settings.image_3 | image_url: width: 1800 }}{% else %}{{ 'r-sb-shop.jpg' | asset_url }}{% endif %}"/> <span class="sb-tile-n">1</span> <div class="sb-tile-b"><h3>{{ section.settings.subheading_3 }}</h3><p>{{ section.settings.paragraph_3 }}</p></div> </article><article class="sb-tile" data-rise="" style="--i:3"> <img alt="" loading="lazy" src="{% if section.settings.image_4 %}{{ section.settings.image_4 | image_url: width: 1800 }}{% else %}{{ 'r-sb-toolbox.jpg' | asset_url }}{% endif %}"/> <span class="sb-tile-n">1</span> <div class="sb-tile-b"><h3>{{ section.settings.subheading_4 }}</h3><p>{{ section.settings.paragraph_4 }}</p></div> </article> </div> <div aria-label="Vehicle Trivia cards from the expansion" class="sb-cards"> <p class="dl"><b>{{ section.settings.kicker_2_number }}</b> {{ section.settings.kicker_2 }}</p> <div class="sb-cards-row" data-rise=""><img alt="1973 Vehicle Trivia card" decoding="async" height="1147" loading="lazy" src="{% if section.settings.image_5 %}{{ section.settings.image_5 | image_url: width: 1800 }}{% else %}{{ 'r-bp-1973.jpg' | asset_url }}{% endif %}" width="792"/><img alt="1974 Vehicle Trivia card" decoding="async" height="1147" loading="lazy" src="{% if section.settings.image_6 %}{{ section.settings.image_6 | image_url: width: 1800 }}{% else %}{{ 'r-bp-1974.jpg' | asset_url }}{% endif %}" width="792"/><img alt="1975 Vehicle Trivia card" decoding="async" height="1147" loading="lazy" src="{% if section.settings.image_7 %}{{ section.settings.image_7 | image_url: width: 1800 }}{% else %}{{ 'r-bp-1975.jpg' | asset_url }}{% endif %}" width="792"/><img alt="1976 Vehicle Trivia card" decoding="async" height="1147" loading="lazy" src="{% if section.settings.image_8 %}{{ section.settings.image_8 | image_url: width: 1800 }}{% else %}{{ 'r-bp-1976.jpg' | asset_url }}{% endif %}" width="792"/><img alt="1977 Vehicle Trivia card" decoding="async" height="1147" loading="lazy" src="{% if section.settings.image_9 %}{{ section.settings.image_9 | image_url: width: 1800 }}{% else %}{{ 'r-bp-1977.jpg' | asset_url }}{% endif %}" width="792"/><img alt="1978 Vehicle Trivia card" decoding="async" height="1147" loading="lazy" src="{% if section.settings.image_10 %}{{ section.settings.image_10 | image_url: width: 1800 }}{% else %}{{ 'r-bp-1978.jpg' | asset_url }}{% endif %}" width="792"/><img alt="1979 Vehicle Trivia card" decoding="async" height="1147" loading="lazy" src="{% if section.settings.image_11 %}{{ section.settings.image_11 | image_url: width: 1800 }}{% else %}{{ 'r-bp-1979.jpg' | asset_url }}{% endif %}" width="792"/><img alt="1980 Vehicle Trivia card" decoding="async" height="1147" loading="lazy" src="{% if section.settings.image_12 %}{{ section.settings.image_12 | image_url: width: 1800 }}{% else %}{{ 'r-bp-1980.jpg' | asset_url }}{% endif %}" width="792"/><img alt="1981 Vehicle Trivia card" decoding="async" height="1147" loading="lazy" src="{% if section.settings.image_13 %}{{ section.settings.image_13 | image_url: width: 1800 }}{% else %}{{ 'r-bp-1981.jpg' | asset_url }}{% endif %}" width="792"/></div> </div> <p class="sb-sample">{{ section.settings.paragraph_5 }}</p> </div></section>
+<section class="dk-sec dk-ink" id="box"> <span aria-hidden="true" class="ghost">52 cards</span><div class="wrap"> <div class="dhead"> <div>{% if section.settings.show_kicker %}<p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p>{% endif %}<h2 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h2></div> <div class="dhead-r"><p class="lead">{{ section.settings.lead }}</p></div> </div> <div class="sb-tiles"> <article class="sb-tile" data-rise="" style="--i:0"> <img alt="" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-bp-1977.jpg' | asset_url }}{% endif %}"/> <span class="sb-tile-n">25</span> <div class="sb-tile-b"><h3>{{ section.settings.subheading }}</h3><p>{{ section.settings.paragraph }}</p></div> </article><article class="sb-tile" data-rise="" style="--i:1"> <img alt="" loading="lazy" src="{% if section.settings.image_2 %}{{ section.settings.image_2 | image_url: width: 1800 }}{% else %}{{ 'r-card-modelt.jpg' | asset_url }}{% endif %}"/> <span class="sb-tile-n">25</span> <div class="sb-tile-b"><h3>{{ section.settings.subheading_2 }}</h3><p>{{ section.settings.paragraph_2 }}</p></div> </article><article class="sb-tile" data-rise="" style="--i:2"> <img alt="" loading="lazy" src="{% if section.settings.image_3 %}{{ section.settings.image_3 | image_url: width: 1800 }}{% else %}{{ 'r-sb-shop.jpg' | asset_url }}{% endif %}"/> <span class="sb-tile-n">1</span> <div class="sb-tile-b"><h3>{{ section.settings.subheading_3 }}</h3><p>{{ section.settings.paragraph_3 }}</p></div> </article><article class="sb-tile" data-rise="" style="--i:3"> <img alt="" loading="lazy" src="{% if section.settings.image_4 %}{{ section.settings.image_4 | image_url: width: 1800 }}{% else %}{{ 'r-sb-toolbox.jpg' | asset_url }}{% endif %}"/> <span class="sb-tile-n">1</span> <div class="sb-tile-b"><h3>{{ section.settings.subheading_4 }}</h3><p>{{ section.settings.paragraph_4 }}</p></div> </article> </div> <div aria-label="Vehicle Trivia cards from the expansion" class="sb-cards"> {% if section.settings.show_kicker_2 %}<p class="dl"><b>{{ section.settings.kicker_2_number }}</b> {{ section.settings.kicker_2 }}</p>{% endif %} <div class="sb-cards-row" data-rise=""><img alt="1973 Vehicle Trivia card" decoding="async" height="1147" loading="lazy" src="{% if section.settings.image_5 %}{{ section.settings.image_5 | image_url: width: 1800 }}{% else %}{{ 'r-bp-1973.jpg' | asset_url }}{% endif %}" width="792"/><img alt="1974 Vehicle Trivia card" decoding="async" height="1147" loading="lazy" src="{% if section.settings.image_6 %}{{ section.settings.image_6 | image_url: width: 1800 }}{% else %}{{ 'r-bp-1974.jpg' | asset_url }}{% endif %}" width="792"/><img alt="1975 Vehicle Trivia card" decoding="async" height="1147" loading="lazy" src="{% if section.settings.image_7 %}{{ section.settings.image_7 | image_url: width: 1800 }}{% else %}{{ 'r-bp-1975.jpg' | asset_url }}{% endif %}" width="792"/><img alt="1976 Vehicle Trivia card" decoding="async" height="1147" loading="lazy" src="{% if section.settings.image_8 %}{{ section.settings.image_8 | image_url: width: 1800 }}{% else %}{{ 'r-bp-1976.jpg' | asset_url }}{% endif %}" width="792"/><img alt="1977 Vehicle Trivia card" decoding="async" height="1147" loading="lazy" src="{% if section.settings.image_9 %}{{ section.settings.image_9 | image_url: width: 1800 }}{% else %}{{ 'r-bp-1977.jpg' | asset_url }}{% endif %}" width="792"/><img alt="1978 Vehicle Trivia card" decoding="async" height="1147" loading="lazy" src="{% if section.settings.image_10 %}{{ section.settings.image_10 | image_url: width: 1800 }}{% else %}{{ 'r-bp-1978.jpg' | asset_url }}{% endif %}" width="792"/><img alt="1979 Vehicle Trivia card" decoding="async" height="1147" loading="lazy" src="{% if section.settings.image_11 %}{{ section.settings.image_11 | image_url: width: 1800 }}{% else %}{{ 'r-bp-1979.jpg' | asset_url }}{% endif %}" width="792"/><img alt="1980 Vehicle Trivia card" decoding="async" height="1147" loading="lazy" src="{% if section.settings.image_12 %}{{ section.settings.image_12 | image_url: width: 1800 }}{% else %}{{ 'r-bp-1980.jpg' | asset_url }}{% endif %}" width="792"/><img alt="1981 Vehicle Trivia card" decoding="async" height="1147" loading="lazy" src="{% if section.settings.image_13 %}{{ section.settings.image_13 | image_url: width: 1800 }}{% else %}{{ 'r-bp-1981.jpg' | asset_url }}{% endif %}" width="792"/></div> </div> <p class="sb-sample">{{ section.settings.paragraph_5 }}</p> </div></section>
 
 {% schema %}
 {
-  "name": "Squarebody · Booster",
+  "name": "Squarebody booster",
   "settings": [
     {
       "type": "image_picker",
       "id": "image",
-      "label": "Image"
+      "label": "Image 1"
     },
     {
       "type": "image_picker",
@@ -70,15 +70,21 @@
       "label": "Image 13"
     },
     {
+      "type": "checkbox",
+      "id": "show_kicker",
+      "label": "Show subheading",
+      "default": true
+    },
+    {
       "type": "text",
       "id": "kicker_number",
-      "label": "Kicker number",
+      "label": "Subheading number",
       "default": "02"
     },
     {
       "type": "text",
       "id": "kicker",
-      "label": "Kicker",
+      "label": "Subheading",
       "default": "Select a card"
     },
     {
@@ -101,7 +107,7 @@
     {
       "type": "text",
       "id": "lead",
-      "label": "Lead text",
+      "label": "Body text",
       "default": "Fifty two cards, one subject. Exact truck list and facts are checked against the Playbook before print."
     },
     {
@@ -113,7 +119,7 @@
     {
       "type": "text",
       "id": "paragraph",
-      "label": "Paragraph",
+      "label": "Paragraph 1",
       "default": "One Squarebody on the back of every card. Win the truck for your Garage."
     },
     {
@@ -153,15 +159,21 @@
       "default": "For the toolbox, the back glass or the shop fridge."
     },
     {
+      "type": "checkbox",
+      "id": "show_kicker_2",
+      "label": "Show subheading 2",
+      "default": true
+    },
+    {
       "type": "text",
       "id": "kicker_2_number",
-      "label": "Kicker 2 number",
+      "label": "Subheading 2 number",
       "default": "VT"
     },
     {
       "type": "text",
       "id": "kicker_2",
-      "label": "Kicker 2",
+      "label": "Subheading 2",
       "default": "Nine of the trucks in the deck"
     },
     {
@@ -173,7 +185,7 @@
   ],
   "presets": [
     {
-      "name": "Squarebody · Booster"
+      "name": "Squarebody booster"
     }
   ]
 }

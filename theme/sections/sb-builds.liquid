@@ -1,13 +1,13 @@
-<section class="dk-sec sb-blue" id="builds"> <span aria-hidden="true" class="ghost">1973</span><div class="wrap"> <div class="dhead"> <div><p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p><h2 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}</h2></div> <div class="dhead-r"><p class="lead">{{ section.settings.lead }}</p></div> </div> <div class="sb-builds"> <article class="pc sb-build" data-rise=""> <span aria-hidden="true" class="pc-ix tl"><b>SS01</b><i>01</i></span> <span class="sb-build-ph"><img alt="" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-sb-twotone.jpg' | asset_url }}{% endif %}"/></span> <h3>{{ section.settings.subheading }}</h3> <p>{{ section.settings.paragraph }}</p> <span aria-hidden="true" class="pc-ix br"><b>SS01</b><i>01</i></span> </article><article class="pc sb-build" data-rise=""> <span aria-hidden="true" class="pc-ix tl"><b>SS02</b><i>02</i></span> <span class="sb-build-ph"><img alt="" loading="lazy" src="{% if section.settings.image_2 %}{{ section.settings.image_2 | image_url: width: 1800 }}{% else %}{{ 'r-sb-hood.jpg' | asset_url }}{% endif %}"/></span> <h3>{{ section.settings.subheading_2 }}</h3> <p>{{ section.settings.paragraph_2 }}</p> <span aria-hidden="true" class="pc-ix br"><b>SS02</b><i>02</i></span> </article><article class="pc sb-build" data-rise=""> <span aria-hidden="true" class="pc-ix tl"><b>C30</b><i>03</i></span> <span class="sb-build-ph"><img alt="" loading="lazy" src="{% if section.settings.image_3 %}{{ section.settings.image_3 | image_url: width: 1800 }}{% else %}{{ 'r-sb-rally.jpg' | asset_url }}{% endif %}"/></span> <h3>{{ section.settings.subheading_3 }}</h3> <p>{{ section.settings.paragraph_3 }}</p> <span aria-hidden="true" class="pc-ix br"><b>C30</b><i>03</i></span> </article> </div> </div></section>
+<section class="dk-sec sb-blue" id="builds"> <span aria-hidden="true" class="ghost">1973</span><div class="wrap"> <div class="dhead"> <div>{% if section.settings.show_kicker %}<p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p>{% endif %}<h2 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}</h2></div> <div class="dhead-r"><p class="lead">{{ section.settings.lead }}</p></div> </div> <div class="sb-builds"> <article class="pc sb-build" data-rise=""> <span aria-hidden="true" class="pc-ix tl"><b>SS01</b><i>01</i></span> <span class="sb-build-ph"><img alt="" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-sb-twotone.jpg' | asset_url }}{% endif %}"/></span> <h3>{{ section.settings.subheading }}</h3> <p>{{ section.settings.paragraph }}</p> <span aria-hidden="true" class="pc-ix br"><b>SS01</b><i>01</i></span> </article><article class="pc sb-build" data-rise=""> <span aria-hidden="true" class="pc-ix tl"><b>SS02</b><i>02</i></span> <span class="sb-build-ph"><img alt="" loading="lazy" src="{% if section.settings.image_2 %}{{ section.settings.image_2 | image_url: width: 1800 }}{% else %}{{ 'r-sb-hood.jpg' | asset_url }}{% endif %}"/></span> <h3>{{ section.settings.subheading_2 }}</h3> <p>{{ section.settings.paragraph_2 }}</p> <span aria-hidden="true" class="pc-ix br"><b>SS02</b><i>02</i></span> </article><article class="pc sb-build" data-rise=""> <span aria-hidden="true" class="pc-ix tl"><b>C30</b><i>03</i></span> <span class="sb-build-ph"><img alt="" loading="lazy" src="{% if section.settings.image_3 %}{{ section.settings.image_3 | image_url: width: 1800 }}{% else %}{{ 'r-sb-rally.jpg' | asset_url }}{% endif %}"/></span> <h3>{{ section.settings.subheading_3 }}</h3> <p>{{ section.settings.paragraph_3 }}</p> <span aria-hidden="true" class="pc-ix br"><b>C30</b><i>03</i></span> </article> </div> </div></section>
 
 {% schema %}
 {
-  "name": "Squarebody · Builds",
+  "name": "Squarebody builds",
   "settings": [
     {
       "type": "image_picker",
       "id": "image",
-      "label": "Image"
+      "label": "Image 1"
     },
     {
       "type": "image_picker",
@@ -20,15 +20,21 @@
       "label": "Image 3"
     },
     {
+      "type": "checkbox",
+      "id": "show_kicker",
+      "label": "Show subheading",
+      "default": true
+    },
+    {
       "type": "text",
       "id": "kicker_number",
-      "label": "Kicker number",
+      "label": "Subheading number",
       "default": "04"
     },
     {
       "type": "text",
       "id": "kicker",
-      "label": "Kicker",
+      "label": "Subheading",
       "default": "Syndicate Series"
     },
     {
@@ -45,7 +51,7 @@
     {
       "type": "textarea",
       "id": "lead",
-      "label": "Lead text",
+      "label": "Body text",
       "default": "If you haven’t noticed, they really love Squarebody trucks. Three builds from the Syndicate shop. Stand in photos until theirs arrive."
     },
     {
@@ -57,7 +63,7 @@
     {
       "type": "textarea",
       "id": "paragraph",
-      "label": "Paragraph",
+      "label": "Paragraph 1",
       "default": "A 1974 Chevrolet Cheyenne Super 10, built by Joe Yezzi and his cousin Rob in Joe’s backyard shop. It put the Syndicate on the map and took awards across the country."
     },
     {
@@ -87,7 +93,7 @@
   ],
   "presets": [
     {
-      "name": "Squarebody · Builds"
+      "name": "Squarebody builds"
     }
   ]
 }

@@ -1,31 +1,21 @@
+{%- comment -%} Statement: one big sentence with three small photo chips inline. Text and images are editable; the word by word animation stays in the code. {%- endcomment -%}
 <section class="dk-sec dk-state"> <div class="wrap"> <p class="dk-statement" data-words="">
-200 cards <span class="dk-chip"><img alt="" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-bp-1973.jpg' | asset_url }}{% endif %}"/></span> from a 1908 Model T to a 2024 Cybertruck <span class="dk-chip r"><img alt="" loading="lazy" src="{% if section.settings.image_2 %}{{ section.settings.image_2 | image_url: width: 1800 }}{% else %}{{ 'r-hand-gt.jpg' | asset_url }}{% endif %}"/></span> three ways to play, and one table <span class="dk-chip"><img alt="" loading="lazy" src="{% if section.settings.image_3 %}{{ section.settings.image_3 | image_url: width: 1800 }}{% else %}{{ 'r-group-table.jpg' | asset_url }}{% endif %}"/></span> full of arguments.
+{{ section.settings.text_1 }} <span class="dk-chip"><img alt="" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-bp-1973.jpg' | asset_url }}{% endif %}"/></span> {{ section.settings.text_2 }} <span class="dk-chip r"><img alt="" loading="lazy" src="{% if section.settings.image_2 %}{{ section.settings.image_2 | image_url: width: 1800 }}{% else %}{{ 'r-hand-gt.jpg' | asset_url }}{% endif %}"/></span> {{ section.settings.text_3 }} <span class="dk-chip"><img alt="" loading="lazy" src="{% if section.settings.image_3 %}{{ section.settings.image_3 | image_url: width: 1800 }}{% else %}{{ 'r-group-table.jpg' | asset_url }}{% endif %}"/></span> {{ section.settings.text_4 }}
 </p> </div> </section>
 
 {% schema %}
 {
-  "name": "Home · Intro marquee",
+  "name": "Statement",
   "settings": [
-    {
-      "type": "image_picker",
-      "id": "image",
-      "label": "Chip image 1 (Model T)"
-    },
-    {
-      "type": "image_picker",
-      "id": "image_2",
-      "label": "Chip image 2 (Cybertruck)"
-    },
-    {
-      "type": "image_picker",
-      "id": "image_3",
-      "label": "Chip image 3 (table)"
-    }
+    { "type": "paragraph", "content": "One big sentence. The three images sit inline between the four pieces of text." },
+    { "type": "text", "id": "text_1", "label": "Text before image 1", "default": "200 cards" },
+    { "type": "image_picker", "id": "image", "label": "Image 1" },
+    { "type": "text", "id": "text_2", "label": "Text before image 2", "default": "from a 1908 Model T to a 2024 Cybertruck" },
+    { "type": "image_picker", "id": "image_2", "label": "Image 2" },
+    { "type": "text", "id": "text_3", "label": "Text before image 3", "default": "three ways to play, and one table" },
+    { "type": "image_picker", "id": "image_3", "label": "Image 3" },
+    { "type": "text", "id": "text_4", "label": "Text after image 3", "default": "full of arguments." }
   ],
-  "presets": [
-    {
-      "name": "Home · Intro marquee"
-    }
-  ]
+  "presets": [ { "name": "Statement" } ]
 }
 {% endschema %}

@@ -1,19 +1,25 @@
-<section class="dk-sec dk-paper sub-hero"><div class="wrap"> <div class="dhead"> <div><p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p><h1 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h1></div> <div class="dhead-r"><p class="lead">{{ section.settings.lead }}</p></div> </div> </div></section>
+<section class="dk-sec dk-paper sub-hero"><div class="wrap"> <div class="dhead"> <div>{% if section.settings.show_kicker %}<p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p>{% endif %}<h1 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h1></div> <div class="dhead-r"><p class="lead">{{ section.settings.lead }}</p></div> </div> </div></section>
 
 {% schema %}
 {
-  "name": "Nominate · Hero",
+  "name": "Nominate hero",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_kicker",
+      "label": "Show subheading",
+      "default": true
+    },
     {
       "type": "text",
       "id": "kicker_number",
-      "label": "Kicker number",
+      "label": "Subheading number",
       "default": "01"
     },
     {
       "type": "text",
       "id": "kicker",
-      "label": "Kicker",
+      "label": "Subheading",
       "default": "Put your car on a card"
     },
     {
@@ -36,13 +42,13 @@
     {
       "type": "textarea",
       "id": "lead",
-      "label": "Lead text",
+      "label": "Body text",
       "default": "We’re picking the trucks, cars and builds for future decks, and we want to hear from the people who actually drive them. No promises, but we read every one."
     }
   ],
   "presets": [
     {
-      "name": "Nominate · Hero"
+      "name": "Nominate hero"
     }
   ]
 }

@@ -1,19 +1,25 @@
-<section class="dk-sec dk-cream2"><div class="wrap" style="max-width:1080px"> <div class="sub-row"><p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p><h2>{{ section.settings.heading }}</h2></div> <dl class="sub-terms dk-card"><div><dt>{{ section.settings.stat_1 }}</dt><dd>{{ section.settings.stat_1_label }}</dd></div><div><dt>{{ section.settings.stat_2 }}</dt><dd>{{ section.settings.stat_2_label }}</dd></div><div><dt>{{ section.settings.stat_3 }}</dt><dd>{{ section.settings.stat_3_label }}</dd></div><div><dt>{{ section.settings.stat_4 }}</dt><dd>{{ section.settings.stat_4_label }}</dd></div><div><dt>{{ section.settings.stat_5 }}</dt><dd>{{ section.settings.stat_5_label }}</dd></div><div><dt>{{ section.settings.stat_6 }}</dt><dd>{{ section.settings.stat_6_label }}</dd></div><div><dt>{{ section.settings.stat_7 }}</dt><dd>{{ section.settings.stat_7_label }}</dd></div><div><dt>{{ section.settings.stat_8 }}</dt><dd>{{ section.settings.stat_8_label }}</dd></div></dl> <p class="sub-note">{{ section.settings.paragraph }}</p> </div></section>
+<section class="dk-sec dk-cream2"><div class="wrap" style="max-width:1080px"> <div class="sub-row">{% if section.settings.show_kicker %}<p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p>{% endif %}<h2>{{ section.settings.heading }}</h2></div> <dl class="sub-terms dk-card"><div><dt>{{ section.settings.stat_1 }}</dt><dd>{{ section.settings.stat_1_label }}</dd></div><div><dt>{{ section.settings.stat_2 }}</dt><dd>{{ section.settings.stat_2_label }}</dd></div><div><dt>{{ section.settings.stat_3 }}</dt><dd>{{ section.settings.stat_3_label }}</dd></div><div><dt>{{ section.settings.stat_4 }}</dt><dd>{{ section.settings.stat_4_label }}</dd></div><div><dt>{{ section.settings.stat_5 }}</dt><dd>{{ section.settings.stat_5_label }}</dd></div><div><dt>{{ section.settings.stat_6 }}</dt><dd>{{ section.settings.stat_6_label }}</dd></div><div><dt>{{ section.settings.stat_7 }}</dt><dd>{{ section.settings.stat_7_label }}</dd></div><div><dt>{{ section.settings.stat_8 }}</dt><dd>{{ section.settings.stat_8_label }}</dd></div></dl> <p class="sub-note">{{ section.settings.paragraph }}</p> </div></section>
 
 {% schema %}
 {
-  "name": "Shipping · Details",
+  "name": "Shipping details",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_kicker",
+      "label": "Show subheading",
+      "default": true
+    },
     {
       "type": "text",
       "id": "kicker_number",
-      "label": "Kicker number",
+      "label": "Subheading number",
       "default": "02"
     },
     {
       "type": "text",
       "id": "kicker",
-      "label": "Kicker",
+      "label": "Subheading",
       "default": "The terms"
     },
     {
@@ -127,7 +133,7 @@
   ],
   "presets": [
     {
-      "name": "Shipping · Details"
+      "name": "Shipping details"
     }
   ]
 }

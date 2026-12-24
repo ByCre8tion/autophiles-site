@@ -192,3 +192,5 @@ if (lu && luData) {
     if (lu.getBoundingClientRect().top < 0) { if (window.lenis) window.lenis.scrollTo(lu, { offset: -96, duration: 1 }); else lu.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   }));
 }
+// Product grid on its own (no spotlight on the page): cards link to the product
+if (!lu) document.querySelectorAll('[data-pick][data-href]').forEach(t => t.addEventListener('click', () => { location.href = t.dataset.href; }));

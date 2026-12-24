@@ -17,3 +17,15 @@
 .announce a{color:inherit}
 .logo .mark-img{height:35px;width:auto}
 .ftr-badge img{height:auto;max-width:200px}
+
+/* ---- customizer pass: colors, footer, product grid ---- */
+.btn-primary{color:var(--btn-fg,#fff)}
+.ftr-blurb{color:#C9C1B2;margin:14px 0 0;max-width:38ch;font:500 .8125rem/1.6 var(--f-mono)}
+.socials2{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.socials2 a{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 14px 0 11px;border:1.5px solid rgba(255,255,255,.28);border-radius:999px;color:var(--ivory);text-decoration:none;font:500 .75rem/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;transition:background-color .2s,border-color .2s,color .2s,transform .16s var(--ease)}
+.socials2 svg{width:16px;height:16px;fill:currentColor;flex:0 0 auto}
+.socials2 a:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.socials2 a:hover{background:var(--ivory);border-color:var(--ivory);color:var(--ink);text-decoration:none}}
+.dk-grid-sec:not(:has(.dhead)){padding-top:0}
+.dk-grid-sec .dk-line{margin-top:0}
+.shopify-section:has(#box):has(+ .shopify-section .dk-grid-sec) #box{padding-bottom:40px}

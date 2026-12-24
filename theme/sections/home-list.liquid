@@ -1,13 +1,13 @@
-<section class="dk-cut dk-deal" data-shuffle="" id="list"> <span aria-hidden="true" class="ghost">Deal</span> <div class="wrap"> <div class="dk-cut-head"> <p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p> <h2 class="dk-h2">{{ section.settings.heading }}</h2> <p class="lead dk-deal-lead">{{ section.settings.lead }}</p> </div> <div class="dk-cut-in"> <div class="dk-deal-l"> <div class="dk-table"> <div aria-hidden="true" class="dk-pile"><div class="pc pc-art-full">    <span aria-hidden="true" class="pc-ix tl"><b></b><i>A</i></span> <span class="pc-ph"><img alt="" decoding="async" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-gt-history.jpg' | file_url }}{% endif %}"/></span><span aria-hidden="true" class="pc-ix br"><b></b><i>A</i></span>  </div><div class="pc pc-art-full">    <span aria-hidden="true" class="pc-ix tl"><b></b><i>A</i></span> <span class="pc-ph"><img alt="" decoding="async" loading="lazy" src="{% if section.settings.image_2 %}{{ section.settings.image_2 | image_url: width: 1800 }}{% else %}{{ 'r-bp-lincoln.jpg' | file_url }}{% endif %}"/></span><span aria-hidden="true" class="pc-ix br"><b></b><i>A</i></span>  </div><div class="pc pc-art-full">    <span aria-hidden="true" class="pc-ix tl"><b></b><i>A</i></span> <span class="pc-ph"><img alt="" decoding="async" loading="lazy" src="{% if section.settings.image_3 %}{{ section.settings.image_3 | image_url: width: 1800 }}{% else %}{{ 'r-gt-history.jpg' | file_url }}{% endif %}"/></span><span aria-hidden="true" class="pc-ix br"><b></b><i>A</i></span>  </div><div class="pc pc-art-full">    <span aria-hidden="true" class="pc-ix tl"><b></b><i>A</i></span> <span class="pc-ph"><img alt="" decoding="async" loading="lazy" src="{% if section.settings.image_4 %}{{ section.settings.image_4 | image_url: width: 1800 }}{% else %}{{ 'r-bp-ae86.jpg' | file_url }}{% endif %}"/></span><span aria-hidden="true" class="pc-ix br"><b></b><i>A</i></span>  </div><div class="pc pc-art-full">    <span aria-hidden="true" class="pc-ix tl"><b></b><i>A</i></span> <span class="pc-ph"><img alt="" decoding="async" loading="lazy" src="{% if section.settings.image_5 %}{{ section.settings.image_5 | image_url: width: 1800 }}{% else %}{{ 'r-gt-history.jpg' | file_url }}{% endif %}"/></span><span aria-hidden="true" class="pc-ix br"><b></b><i>A</i></span>  </div><div class="pc pc-art-full">    <span aria-hidden="true" class="pc-ix tl"><b></b><i>A</i></span> <span class="pc-ph"><img alt="" decoding="async" loading="lazy" src="{% if section.settings.image_6 %}{{ section.settings.image_6 | image_url: width: 1800 }}{% else %}{{ 'r-bp-f40d.jpg' | file_url }}{% endif %}"/></span><span aria-hidden="true" class="pc-ix br"><b></b><i>A</i></span>  </div></div> <div class="dk-stats"> <div class="pc pc-stat pc-face" style="--i:0"> <span class="pc-face-in"> <span class="pc-face-hd">General trivia</span> <span class="pc-big">200</span><span class="pc-s">Cards in the deck</span> <span aria-hidden="true" class="pc-face-ap">AP</span> </span> </div><div class="pc pc-stat pc-face" style="--i:1"> <span class="pc-face-in"> <span class="pc-face-hd">General trivia</span> <span class="pc-big">3</span><span class="pc-s">Ways to play</span> <span aria-hidden="true" class="pc-face-ap">AP</span> </span> </div><div class="pc pc-stat pc-face" style="--i:2"> <span class="pc-face-in"> <span class="pc-face-hd">General trivia</span> <span class="pc-big">1</span><span class="pc-s">Die</span> <span aria-hidden="true" class="pc-face-ap">AP</span> </span> </div><div class="pc pc-stat pc-face" style="--i:3"> <span class="pc-face-in"> <span class="pc-face-hd">General trivia</span> <span class="pc-big">116</span><span class="pc-s">Years of cars, 1908 to 2024</span> <span aria-hidden="true" class="pc-face-ap">AP</span> </span> </div> </div> </div> </div> <div class="dk-cut-copy">{% form 'contact', class: 'warranty', id: 'form-warranty' %}<input name="contact[form]" type="hidden" value="warranty"/> <div class="wh"> <div><p class="label">{{ section.settings.paragraph }}</p><h2 class="h2" style="margin-top:8px">{{ section.settings.heading_2 }}</h2><p class="muted" style="margin:10px 0 0;max-width:46ch">{{ section.settings.paragraph_2 }}</p></div> <div aria-hidden="true" class="box">Stamp<br/>here<span class="rstamp sm">Registered</span></div> </div> <div class="lines"> <div class="ln"><label for="home-e">{{ section.settings.field_label }}</label><input autocomplete="email" id="home-e" name="contact[email]" placeholder="you@garage.com" required="" type="email"/></div> <div class="ln"><label for="home-p">{{ section.settings.field_label_2 }}</label><input autocomplete="tel" id="home-p" inputmode="tel" name="contact[phone]" placeholder="(555) 555 0199" type="tel"/></div> </div> <label class="consent"><input name="contact[sms]" type="checkbox"/><span>Text me too. Ship date alerts and launch day drops only. Message and data rates may apply. Reply STOP to quit.</span></label> <div class="wf"><small>{{ section.settings.note }}</small><button class="btn btn-primary" type="submit"> {{ section.settings.button_label }} <svg class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></button></div> {% if form.posted_successfully? %}<p class="ok" tabindex="-1">Sent. We will be in touch.</p>{% endif %}{{ form.errors | default_errors }} {% endform %}</div> </div> </div> </section>
+<section class="dk-cut dk-deal" data-shuffle="" id="list"> <span aria-hidden="true" class="ghost">Deal</span> <div class="wrap"> <div class="dk-cut-head"> {% if section.settings.show_kicker %}<p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p>{% endif %} <h2 class="dk-h2">{{ section.settings.heading }}</h2> <p class="lead dk-deal-lead">{{ section.settings.lead }}</p> </div> <div class="dk-cut-in"> <div class="dk-deal-l"> <div class="dk-table"> <div aria-hidden="true" class="dk-pile"><div class="pc pc-art-full">    <span aria-hidden="true" class="pc-ix tl"><b></b><i>A</i></span> <span class="pc-ph"><img alt="" decoding="async" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-gt-history.jpg' | file_url }}{% endif %}"/></span><span aria-hidden="true" class="pc-ix br"><b></b><i>A</i></span>  </div><div class="pc pc-art-full">    <span aria-hidden="true" class="pc-ix tl"><b></b><i>A</i></span> <span class="pc-ph"><img alt="" decoding="async" loading="lazy" src="{% if section.settings.image_2 %}{{ section.settings.image_2 | image_url: width: 1800 }}{% else %}{{ 'r-bp-lincoln.jpg' | file_url }}{% endif %}"/></span><span aria-hidden="true" class="pc-ix br"><b></b><i>A</i></span>  </div><div class="pc pc-art-full">    <span aria-hidden="true" class="pc-ix tl"><b></b><i>A</i></span> <span class="pc-ph"><img alt="" decoding="async" loading="lazy" src="{% if section.settings.image_3 %}{{ section.settings.image_3 | image_url: width: 1800 }}{% else %}{{ 'r-gt-history.jpg' | file_url }}{% endif %}"/></span><span aria-hidden="true" class="pc-ix br"><b></b><i>A</i></span>  </div><div class="pc pc-art-full">    <span aria-hidden="true" class="pc-ix tl"><b></b><i>A</i></span> <span class="pc-ph"><img alt="" decoding="async" loading="lazy" src="{% if section.settings.image_4 %}{{ section.settings.image_4 | image_url: width: 1800 }}{% else %}{{ 'r-bp-ae86.jpg' | file_url }}{% endif %}"/></span><span aria-hidden="true" class="pc-ix br"><b></b><i>A</i></span>  </div><div class="pc pc-art-full">    <span aria-hidden="true" class="pc-ix tl"><b></b><i>A</i></span> <span class="pc-ph"><img alt="" decoding="async" loading="lazy" src="{% if section.settings.image_5 %}{{ section.settings.image_5 | image_url: width: 1800 }}{% else %}{{ 'r-gt-history.jpg' | file_url }}{% endif %}"/></span><span aria-hidden="true" class="pc-ix br"><b></b><i>A</i></span>  </div><div class="pc pc-art-full">    <span aria-hidden="true" class="pc-ix tl"><b></b><i>A</i></span> <span class="pc-ph"><img alt="" decoding="async" loading="lazy" src="{% if section.settings.image_6 %}{{ section.settings.image_6 | image_url: width: 1800 }}{% else %}{{ 'r-bp-f40d.jpg' | file_url }}{% endif %}"/></span><span aria-hidden="true" class="pc-ix br"><b></b><i>A</i></span>  </div></div> <div class="dk-stats"> <div class="pc pc-stat pc-face" style="--i:0"> <span class="pc-face-in"> <span class="pc-face-hd">General trivia</span> <span class="pc-big">200</span><span class="pc-s">Cards in the deck</span> <span aria-hidden="true" class="pc-face-ap">AP</span> </span> </div><div class="pc pc-stat pc-face" style="--i:1"> <span class="pc-face-in"> <span class="pc-face-hd">General trivia</span> <span class="pc-big">3</span><span class="pc-s">Ways to play</span> <span aria-hidden="true" class="pc-face-ap">AP</span> </span> </div><div class="pc pc-stat pc-face" style="--i:2"> <span class="pc-face-in"> <span class="pc-face-hd">General trivia</span> <span class="pc-big">1</span><span class="pc-s">Die</span> <span aria-hidden="true" class="pc-face-ap">AP</span> </span> </div><div class="pc pc-stat pc-face" style="--i:3"> <span class="pc-face-in"> <span class="pc-face-hd">General trivia</span> <span class="pc-big">116</span><span class="pc-s">Years of cars, 1908 to 2024</span> <span aria-hidden="true" class="pc-face-ap">AP</span> </span> </div> </div> </div> </div> <div class="dk-cut-copy">{% form 'contact', class: 'warranty', id: 'form-warranty' %}<input name="contact[form]" type="hidden" value="warranty"/> <div class="wh"> <div><p class="label">{{ section.settings.paragraph }}</p><h2 class="h2" style="margin-top:8px">{{ section.settings.heading_2 }}</h2><p class="muted" style="margin:10px 0 0;max-width:46ch">{{ section.settings.paragraph_2 }}</p></div> <div aria-hidden="true" class="box">Stamp<br/>here<span class="rstamp sm">Registered</span></div> </div> <div class="lines"> <div class="ln"><label for="home-e">{{ section.settings.field_label }}</label><input autocomplete="email" id="home-e" name="contact[email]" placeholder="you@garage.com" required="" type="email"/></div> <div class="ln"><label for="home-p">{{ section.settings.field_label_2 }}</label><input autocomplete="tel" id="home-p" inputmode="tel" name="contact[phone]" placeholder="(555) 555 0199" type="tel"/></div> </div> <label class="consent"><input name="contact[sms]" type="checkbox"/><span>Text me too. Ship date alerts and launch day drops only. Message and data rates may apply. Reply STOP to quit.</span></label> <div class="wf"><small>{{ section.settings.note }}</small><button class="btn btn-primary" type="submit"> {{ section.settings.button_label }} <svg class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></button></div> {% if form.posted_successfully? %}<p class="ok" tabindex="-1">Sent. We will be in touch.</p>{% endif %}{{ form.errors | default_errors }} {% endform %}</div> </div> </div> </section>
 
 {% schema %}
 {
-  "name": "Home · Deal and register",
+  "name": "Deal yourself in",
   "settings": [
     {
       "type": "image_picker",
       "id": "image",
-      "label": "Image"
+      "label": "Image 1"
     },
     {
       "type": "image_picker",
@@ -35,15 +35,21 @@
       "label": "Image 6"
     },
     {
+      "type": "checkbox",
+      "id": "show_kicker",
+      "label": "Show subheading",
+      "default": true
+    },
+    {
       "type": "text",
       "id": "kicker_number",
-      "label": "Kicker number",
+      "label": "Subheading number",
       "default": "04"
     },
     {
       "type": "text",
       "id": "kicker",
-      "label": "Kicker",
+      "label": "Subheading",
       "default": "Shuffle and cut"
     },
     {
@@ -55,13 +61,13 @@
     {
       "type": "text",
       "id": "lead",
-      "label": "Lead text",
+      "label": "Body text",
       "default": "Every card is a car, a question set and an argument waiting to happen."
     },
     {
       "type": "text",
       "id": "paragraph",
-      "label": "Paragraph",
+      "label": "Paragraph 1",
       "default": "Owner registration card"
     },
     {
@@ -103,7 +109,7 @@
   ],
   "presets": [
     {
-      "name": "Home · Deal and register"
+      "name": "Deal yourself in"
     }
   ]
 }

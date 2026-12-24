@@ -1,0 +1,42 @@
+{%- comment -%} Product spotlight: one featured product with price, specs and a buy button. Pick the product below. If a Product grid section sits on the same page, clicking a product in the grid swaps this spotlight. {%- endcomment -%}
+{%- assign F = section.settings.product -%}
+{%- if F == blank -%}{%- assign col = collections[section.settings.collection] | default: collections.all -%}{%- assign F = col.products.first -%}{%- endif -%}
+{%- assign fv = F.selected_or_first_available_variant -%}
+<section class="dk-sec dk-paper" id="box">
+  <div class="wrap">
+    <div class="dhead">
+      <div>{% if section.settings.show_kicker %}<p class="dl"><b>{{ section.settings.num }}</b> {{ section.settings.kicker }}</p>{% endif %}<h2 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}</h2></div>
+      <div class="dhead-r"><p class="lead">{{ section.settings.lead }}</p><a class="btn btn-line" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></a></div>
+    </div>
+    {% if F %}
+    <div class="dk-buy" data-lineup>
+      <div class="dk-buy-art" data-rise><div class="slot film" data-f="ph">{% if F.featured_image %}<img src="{{ F.featured_image | image_url: width: 1400 }}" alt="{{ F.title | escape }}" data-fit="cover" loading="lazy" decoding="async">{% else %}<div class="ph">Product image<br/>{{ F.title }}</div>{% endif %}</div></div>
+      <div class="dk-spec" data-rise>
+        <span class="pc-ix tl" aria-hidden="true"><b>$</b><i data-f="ix">{{ fv.price | divided_by: 100 }}</i></span>
+        <p class="dl">Part no. <span data-f="sku">{{ fv.sku | default: F.handle | upcase }}</span></p>
+        <p class="dk-fname" data-f="name">{{ F.title }}</p>
+        <p class="dk-price" data-f="price">{{ fv.price | money }}</p>
+        <dl class="dk-rows" data-f="rows">{% for r in F.metafields.custom.rows.value %}{% assign kv = r | split: ':' %}<div><dt>{{ kv[0] | strip }}</dt><dd>{{ kv[1] | strip }}</dd></div>{% else %}<div><dt>Ships</dt><dd>{{ settings.ship_line | remove: 'Est. ship ' }}</dd></div>{% endfor %}</dl>
+        <a class="btn btn-primary" data-f="cta" href="{{ F.url }}"{% if F.available %} data-add="{{ fv.id }}" data-name="{{ F.title | escape }}"{% endif %}><span data-f="ctat">{% if F.available %}{{ section.settings.cta }}{% else %}{{ settings.gate_badge }}{% endif %}</span> <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></a>
+        <p class="dk-gift" data-f="note"><b>{{ F.metafields.custom.note_label | default: 'Free' }}</b> {{ F.metafields.custom.note | default: settings.gift_line }}</p>
+      </div>
+    </div>
+    
+    {% else %}<p class="lead">Pick a product for this section.</p>{% endif %}
+  </div>
+</section>
+{% schema %}
+{ "name": "Product spotlight", "settings": [
+  { "type": "product", "id": "product", "label": "Product to feature", "info": "Leave empty to use the first product of the collection below." },
+  { "type": "collection", "id": "collection", "label": "Fallback collection" },
+  { "type": "checkbox", "id": "show_kicker", "label": "Show subheading", "default": true },
+  { "type": "text", "id": "num", "label": "Subheading number", "default": "02" },
+  { "type": "text", "id": "kicker", "label": "Subheading", "default": "The lineup" },
+  { "type": "text", "id": "heading_line_1", "label": "Heading line 1", "default": "Every deck" },
+  { "type": "text", "id": "heading_line_2", "label": "Heading line 2", "default": "on the table." },
+  { "type": "textarea", "id": "lead", "label": "Body text", "default": "Start with the General Starter Deck: the full game in one fuel pump box. Then shuffle in expansions and boosters." },
+  { "type": "text", "id": "button_label", "label": "Button label", "default": "See the shop" },
+  { "type": "url", "id": "button_link", "label": "Button link" },
+  { "type": "text", "id": "cta", "label": "Buy button label", "default": "Pre-order" }
+], "presets": [ { "name": "Product spotlight" } ] }
+{% endschema %}

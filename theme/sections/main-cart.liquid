@@ -43,16 +43,67 @@
   </div>
 </div></section>
 {% schema %}
-{ "name": "Cart", "settings": [
-  { "type": "text", "id": "kicker", "label": "Kicker", "default": "Autophiles parts counter" },
-  { "type": "text", "id": "heading", "label": "Heading", "default": "Invoice" },
-  { "type": "text", "id": "empty", "label": "Empty cart line", "default": "Nothing on the ticket yet." },
-  { "type": "image_picker", "id": "empty_image", "label": "Empty cart photo" },
-  { "type": "text", "id": "empty_caption", "label": "Empty cart photo caption", "default": "The General Starter Deck, $29.99" },
-  { "type": "text", "id": "empty_dymo", "label": "Empty cart photo label", "default": "Start here" },
-  { "type": "text", "id": "discount_label", "label": "Discount row label", "default": "Free expansion value" },
-  { "type": "textarea", "id": "note", "label": "Note under checkout", "default": "Charged in full at checkout. Ships spring 2027. Cancel any time before shipping for a full refund." },
-  { "type": "text", "id": "terms_label", "label": "Terms link label", "default": "Pre-order and shipping terms" },
-  { "type": "url", "id": "terms_url", "label": "Terms link" }
-] }
+{
+  "name": "Cart",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Subheading",
+      "default": "Autophiles parts counter"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Invoice"
+    },
+    {
+      "type": "text",
+      "id": "empty",
+      "label": "Empty cart line",
+      "default": "Nothing on the ticket yet."
+    },
+    {
+      "type": "image_picker",
+      "id": "empty_image",
+      "label": "Empty cart photo"
+    },
+    {
+      "type": "text",
+      "id": "empty_caption",
+      "label": "Empty cart photo caption",
+      "default": "The General Starter Deck, $29.99"
+    },
+    {
+      "type": "text",
+      "id": "empty_dymo",
+      "label": "Empty cart photo label",
+      "default": "Start here"
+    },
+    {
+      "type": "text",
+      "id": "discount_label",
+      "label": "Discount row label",
+      "default": "Free expansion value"
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "Note under checkout",
+      "default": "Charged in full at checkout. Ships spring 2027. Cancel any time before shipping for a full refund."
+    },
+    {
+      "type": "text",
+      "id": "terms_label",
+      "label": "Terms link label",
+      "default": "Pre-order and shipping terms"
+    },
+    {
+      "type": "url",
+      "id": "terms_url",
+      "label": "Terms link"
+    }
+  ]
+}
 {% endschema %}

@@ -8,9 +8,24 @@
 </section>
 {% schema %}
 {
-  "name": "Apps",
-  "settings": [ { "type": "checkbox", "id": "compact", "label": "Less space above", "default": false } ],
-  "blocks": [ { "type": "@app" } ],
-  "presets": [ { "name": "Apps" } ]
+  "name": "App blocks",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "compact",
+      "label": "Less space above",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "App blocks"
+    }
+  ]
 }
 {% endschema %}

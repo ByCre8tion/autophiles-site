@@ -1,0 +1,21 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": {}
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu": "ap-main",
+        "menu_more": "ap-footer"
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

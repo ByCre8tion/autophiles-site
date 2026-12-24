@@ -14,15 +14,149 @@
         "image_2": "shopify://shop_images/2024-Tesla-Cybertruck.avif"
       }
     },
-    "home-box": {
-      "type": "home-box",
+    "spotlight": {
+      "type": "home-spotlight",
+      "settings": {}
+    },
+    "grid": {
+      "type": "home-grid",
       "settings": {}
     },
     "home-file": {
       "type": "home-file",
       "settings": {
         "button_link": "/pages/nominate-your-ride"
-      }
+      },
+      "blocks": {
+        "polaroid_1": {
+          "type": "polaroid",
+          "settings": {
+            "row": "1",
+            "caption": "Q3 settled, barely",
+            "fallback": "r-red-truck.jpg"
+          }
+        },
+        "polaroid_2": {
+          "type": "polaroid",
+          "settings": {
+            "row": "1",
+            "caption": "Dust and a light bar",
+            "fallback": "r-sb-rally.jpg"
+          }
+        },
+        "polaroid_3": {
+          "type": "polaroid",
+          "settings": {
+            "row": "1",
+            "caption": "Tailgate, two boxes",
+            "fallback": "r-tailgate-blue.jpg"
+          }
+        },
+        "polaroid_4": {
+          "type": "polaroid",
+          "settings": {
+            "row": "1",
+            "caption": "Syndicate shop, trike parked",
+            "fallback": "r-sb-shop.jpg"
+          }
+        },
+        "polaroid_5": {
+          "type": "polaroid",
+          "settings": {
+            "row": "1",
+            "caption": "Lunch on the decklid",
+            "fallback": "r-hood-food.jpg"
+          }
+        },
+        "polaroid_6": {
+          "type": "polaroid",
+          "settings": {
+            "row": "1",
+            "caption": "Number 20, after hours",
+            "fallback": "r-sb-twotone.jpg"
+          }
+        },
+        "polaroid_7": {
+          "type": "polaroid",
+          "settings": {
+            "row": "1",
+            "caption": "The bay, late, nobody leaving",
+            "fallback": "r-group-night.jpg"
+          }
+        },
+        "polaroid_8": {
+          "type": "polaroid",
+          "settings": {
+            "row": "2",
+            "caption": "Two tone, headlights on",
+            "fallback": "r-sb-hood.jpg"
+          }
+        },
+        "polaroid_9": {
+          "type": "polaroid",
+          "settings": {
+            "row": "2",
+            "caption": "Farm road, cards out",
+            "fallback": "r-tailgate-farm.jpg"
+          }
+        },
+        "polaroid_10": {
+          "type": "polaroid",
+          "settings": {
+            "row": "2",
+            "caption": "Toolbox and a fresh deck",
+            "fallback": "r-sb-toolbox.jpg"
+          }
+        },
+        "polaroid_11": {
+          "type": "polaroid",
+          "settings": {
+            "row": "2",
+            "caption": "Six players, one die",
+            "fallback": "r-garage-table.jpg"
+          }
+        },
+        "polaroid_12": {
+          "type": "polaroid",
+          "settings": {
+            "row": "2",
+            "caption": "Diner counter, Sunday Drive",
+            "fallback": "r-diner.jpg"
+          }
+        },
+        "polaroid_13": {
+          "type": "polaroid",
+          "settings": {
+            "row": "2",
+            "caption": "The 1977 Big 10 card",
+            "fallback": "r-card-c10-photo.jpg"
+          }
+        },
+        "polaroid_14": {
+          "type": "polaroid",
+          "settings": {
+            "row": "2",
+            "caption": "Two up, Q2 pending",
+            "fallback": "r-two-play.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "polaroid_1",
+        "polaroid_2",
+        "polaroid_3",
+        "polaroid_4",
+        "polaroid_5",
+        "polaroid_6",
+        "polaroid_7",
+        "polaroid_8",
+        "polaroid_9",
+        "polaroid_10",
+        "polaroid_11",
+        "polaroid_12",
+        "polaroid_13",
+        "polaroid_14"
+      ]
     },
     "home-list": {
       "type": "home-list",
@@ -32,7 +166,8 @@
   "order": [
     "home-top",
     "home-2",
-    "home-box",
+    "spotlight",
+    "grid",
     "home-file",
     "home-list"
   ]

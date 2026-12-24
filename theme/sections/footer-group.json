@@ -1,0 +1,43 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "menu": "ap-footer"
+      },
+      "blocks": {
+        "ig": {
+          "type": "social",
+          "settings": {
+            "platform": "instagram",
+            "url": ""
+          }
+        },
+        "tt": {
+          "type": "social",
+          "settings": {
+            "platform": "tiktok",
+            "url": ""
+          }
+        },
+        "yt": {
+          "type": "social",
+          "settings": {
+            "platform": "youtube",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "ig",
+        "tt",
+        "yt"
+      ]
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

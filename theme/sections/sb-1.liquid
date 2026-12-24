@@ -1,8 +1,8 @@
-<section class="sb-hero"> <img alt="" class="sb-hero-bg" fetchpriority="high" loading="eager" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-tailgate-blue.jpg' | asset_url }}{% endif %}"/> <div class="wrap sb-hero-in"> <p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p> <h1 class="sb-h1">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h1> <div class="sb-hero-row"> <p class="sb-tag">{{ section.settings.paragraph }}</p> <div class="sb-hero-cta"><a class="btn btn-primary" href='{{ section.settings.button_link | default: "/products/general-starter-deck" }}'> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></a><a class="btn btn-ivory" href='{{ section.settings.button_2_link | default: "#expansion" }}'> {{ section.settings.button_2_label }} </a></div> </div> <p class="sb-lock">{{ section.settings.paragraph_2 }}</p> </div> <div aria-hidden="true" class="sb-stripe"><span></span><span></span></div> </section>
+<section class="sb-hero"> <img alt="" class="sb-hero-bg" fetchpriority="high" loading="eager" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-tailgate-blue.jpg' | asset_url }}{% endif %}"/> <div class="wrap sb-hero-in"> {% if section.settings.show_kicker %}<p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p>{% endif %} <h1 class="sb-h1">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h1> <div class="sb-hero-row"> <p class="sb-tag">{{ section.settings.paragraph }}</p> <div class="sb-hero-cta"><a class="btn btn-primary" href='{{ section.settings.button_link | default: "/products/general-starter-deck" }}'> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></a><a class="btn btn-ivory" href='{{ section.settings.button_2_link | default: "#expansion" }}'> {{ section.settings.button_2_label }} </a></div> </div> <p class="sb-lock">{{ section.settings.paragraph_2 }}</p> </div> <div aria-hidden="true" class="sb-stripe"><span></span><span></span></div> </section>
 
 {% schema %}
 {
-  "name": "Squarebody · Hero",
+  "name": "Squarebody hero",
   "settings": [
     {
       "type": "image_picker",
@@ -10,15 +10,21 @@
       "label": "Image"
     },
     {
+      "type": "checkbox",
+      "id": "show_kicker",
+      "label": "Show subheading",
+      "default": true
+    },
+    {
       "type": "text",
       "id": "kicker_number",
-      "label": "Kicker number",
+      "label": "Subheading number",
       "default": "SS"
     },
     {
       "type": "text",
       "id": "kicker",
-      "label": "Kicker",
+      "label": "Subheading",
       "default": "Collab · Syndicated since 1973"
     },
     {
@@ -42,19 +48,19 @@
     {
       "type": "text",
       "id": "paragraph",
-      "label": "Paragraph",
+      "label": "Paragraph 1",
       "default": "It’s not just a hobby. It’s a lifestyle."
     },
     {
       "type": "text",
       "id": "button_label",
-      "label": "Button label",
+      "label": "Button 1 label",
       "default": "Pre-order the Starter Deck"
     },
     {
       "type": "url",
       "id": "button_link",
-      "label": "Button link"
+      "label": "Button 1 link"
     },
     {
       "type": "text",
@@ -76,7 +82,7 @@
   ],
   "presets": [
     {
-      "name": "Squarebody · Hero"
+      "name": "Squarebody hero"
     }
   ]
 }

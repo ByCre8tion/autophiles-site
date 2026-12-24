@@ -52,25 +52,120 @@
 </div>
 {% schema %}
 {
-  "name": "Product · Top",
+  "name": "Product details",
   "settings": [
-    { "type": "paragraph", "content": "Title, price, photos and the buy button come from the product in Products. Edit those there." },
-    { "type": "textarea", "id": "lead", "label": "Lead text", "info": "Leave empty to use the start of the product description." },
-    { "type": "checkbox", "id": "show_gift", "label": "Show the free gift note", "default": false },
-    { "type": "text", "id": "gift_title", "label": "Free gift title", "default": "Free Squarebody Syndicate Expansion" },
-    { "type": "textarea", "id": "bullets", "label": "Bullet points", "info": "One per line." },
-    { "type": "textarea", "id": "specs", "label": "Specs", "info": "One per line, written as Label: Value. For example Card size: 2.5 × 3.5 in" },
-    { "type": "checkbox", "id": "show_sku", "label": "Show the SKU from the product", "default": true },
-    { "type": "select", "id": "accent", "label": "Accent stripe", "default": "starter", "options": [ { "value": "starter", "label": "Starter red" }, { "value": "sb", "label": "Squarebody blue" }, { "value": "jdm", "label": "JDM" } ] },
-    { "type": "text", "id": "buy_label", "label": "Buy button label", "default": "Pre-order" },
-    { "type": "text", "id": "pay_line", "label": "Line under the button", "default": "Charged at checkout · Shop Pay at checkout" },
-    { "type": "text", "id": "cap", "label": "Photo caption", "default": "Concept art. Final packaging may vary." },
-    { "type": "header", "content": "Coming later products", "info": "Products tagged notify-me (see Theme settings › Products) show this instead of a buy button." },
-    { "type": "text", "id": "gate_tagline", "label": "Badge tagline", "default": "Coming later" },
-    { "type": "text", "id": "gate_title", "label": "Title", "default": "Still in the shop." },
-    { "type": "textarea", "id": "gate_text", "label": "Text", "default": "This pack is being built and checked. Drop your email and you’ll be first to know when it’s ready." },
-    { "type": "text", "id": "gate_button", "label": "Button label", "default": "Notify me" }
+    {
+      "type": "paragraph",
+      "content": "Title, price, photos and the buy button come from the product in Products. Edit those there."
+    },
+    {
+      "type": "textarea",
+      "id": "lead",
+      "label": "Body text",
+      "info": "Leave empty to use the start of the product description."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_gift",
+      "label": "Show the free gift note",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "gift_title",
+      "label": "Free gift title",
+      "default": "Free Squarebody Syndicate Expansion"
+    },
+    {
+      "type": "textarea",
+      "id": "bullets",
+      "label": "Bullet points",
+      "info": "One per line."
+    },
+    {
+      "type": "textarea",
+      "id": "specs",
+      "label": "Specs",
+      "info": "One per line, written as Label: Value. For example Card size: 2.5 × 3.5 in"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sku",
+      "label": "Show the SKU from the product",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "accent",
+      "label": "Accent stripe",
+      "default": "starter",
+      "options": [
+        {
+          "value": "starter",
+          "label": "Starter red"
+        },
+        {
+          "value": "sb",
+          "label": "Squarebody blue"
+        },
+        {
+          "value": "jdm",
+          "label": "JDM"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "buy_label",
+      "label": "Buy button label",
+      "default": "Pre-order"
+    },
+    {
+      "type": "text",
+      "id": "pay_line",
+      "label": "Line under the button",
+      "default": "Charged at checkout · Shop Pay at checkout"
+    },
+    {
+      "type": "text",
+      "id": "cap",
+      "label": "Photo caption",
+      "default": "Concept art. Final packaging may vary."
+    },
+    {
+      "type": "header",
+      "content": "Coming later products",
+      "info": "Products tagged notify-me (see Theme settings › Products) show this instead of a buy button."
+    },
+    {
+      "type": "text",
+      "id": "gate_tagline",
+      "label": "Badge tagline",
+      "default": "Coming later"
+    },
+    {
+      "type": "text",
+      "id": "gate_title",
+      "label": "Title",
+      "default": "Still in the shop."
+    },
+    {
+      "type": "textarea",
+      "id": "gate_text",
+      "label": "Text",
+      "default": "This pack is being built and checked. Drop your email and you’ll be first to know when it’s ready."
+    },
+    {
+      "type": "text",
+      "id": "gate_button",
+      "label": "Button label",
+      "default": "Notify me"
+    }
   ],
-  "blocks": [ { "type": "@app" } ]
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ]
 }
 {% endschema %}

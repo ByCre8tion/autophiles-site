@@ -1,8 +1,8 @@
-<section class="dk-sec dk-ink" id="watch"> <span aria-hidden="true" class="ghost">Watch</span><div class="wrap"> <div class="dhead"> <div><p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p><h2 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h2></div> <div class="dhead-r"><p class="lead">{{ section.settings.lead }}</p></div> </div> <div class="htp-video"> <img alt="" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-group-night.jpg' | asset_url }}{% endif %}"/> <button aria-label="Play: How to play AUTOPHILES, the demo round" class="htp-play" data-video=""><svg aria-hidden="true" class="ico lg" data-draw="" data-i="play"><use href="#i-play"></use></svg></button> <span class="htp-vlabel">Demo round · about 3 min</span> </div> <ul class="htp-chapters"><li><svg aria-hidden="true" class="ico" data-draw="" data-i="deck"><use href="#i-deck"></use></svg>{{ section.settings.item }}</li><li><svg aria-hidden="true" class="ico" data-draw="" data-i="die"><use href="#i-die"></use></svg>{{ section.settings.item_2 }}</li><li><svg aria-hidden="true" class="ico" data-draw="" data-i="tally"><use href="#i-tally"></use></svg>{{ section.settings.item_3 }}</li></ul> </div></section>
+<section class="dk-sec dk-ink" id="watch"> <span aria-hidden="true" class="ghost">Watch</span><div class="wrap"> <div class="dhead"> <div>{% if section.settings.show_kicker %}<p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p>{% endif %}<h2 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h2></div> <div class="dhead-r"><p class="lead">{{ section.settings.lead }}</p></div> </div> <div class="htp-video"> <img alt="" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-group-night.jpg' | asset_url }}{% endif %}"/> <button aria-label="Play: How to play AUTOPHILES, the demo round" class="htp-play" data-video=""><svg aria-hidden="true" class="ico lg" data-draw="" data-i="play"><use href="#i-play"></use></svg></button> <span class="htp-vlabel">Demo round · about 3 min</span> </div> <ul class="htp-chapters"><li><svg aria-hidden="true" class="ico" data-draw="" data-i="deck"><use href="#i-deck"></use></svg>{{ section.settings.item }}</li><li><svg aria-hidden="true" class="ico" data-draw="" data-i="die"><use href="#i-die"></use></svg>{{ section.settings.item_2 }}</li><li><svg aria-hidden="true" class="ico" data-draw="" data-i="tally"><use href="#i-tally"></use></svg>{{ section.settings.item_3 }}</li></ul> </div></section>
 
 {% schema %}
 {
-  "name": "How to play · Watch",
+  "name": "Watch and play",
   "settings": [
     {
       "type": "image_picker",
@@ -10,15 +10,21 @@
       "label": "Image"
     },
     {
+      "type": "checkbox",
+      "id": "show_kicker",
+      "label": "Show subheading",
+      "default": true
+    },
+    {
       "type": "text",
       "id": "kicker_number",
-      "label": "Kicker number",
+      "label": "Subheading number",
       "default": "02"
     },
     {
       "type": "text",
       "id": "kicker",
-      "label": "Kicker",
+      "label": "Subheading",
       "default": "Now showing"
     },
     {
@@ -41,7 +47,7 @@
     {
       "type": "text",
       "id": "lead",
-      "label": "Lead text",
+      "label": "Body text",
       "default": "The best way to learn AUTOPHILES is to watch somebody lose at it. Three minutes, start to finish."
     },
     {
@@ -65,7 +71,7 @@
   ],
   "presets": [
     {
-      "name": "How to play · Watch"
+      "name": "Watch and play"
     }
   ]
 }

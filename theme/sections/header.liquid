@@ -1,0 +1,26 @@
+{%- assign hmenu = section.settings.menu | default: 'main-menu' -%}
+{%- assign fmenu = section.settings.menu_more -%}
+{%- assign cta_url = section.settings.cta_url | default: routes.all_products_collection_url -%}
+<header class="hdr" data-hdr=""> <div class="wrap hdr-in"> <a aria-label="{{ shop.name | escape }} home" class="logo" href="{{ routes.root_url }}">{% if section.settings.logo %}<img alt="{{ shop.name | escape }}" class="mark-img" decoding="async" height="35" src="{{ section.settings.logo | image_url: width: 240 }}" width="44"/>{% else %}<img alt="" class="mark-img" decoding="async" height="35" src="{{ 'brand-ap-gear.png' | asset_url }}" width="44"/>{% endif %}{% if section.settings.logo_text != blank %}{{ section.settings.logo_text }}{% if section.settings.logo_tm %}<span class="tm">™</span>{% endif %}{% endif %}</a> <nav aria-label="Main" class="nav">{% if section.settings.show_home %}<a href="{{ routes.root_url }}"{% if request.path == "/" %} aria-current="page"{% endif %}><span>Home</span></a>{% endif %}{% for link in linklists[hmenu].links %}<a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}><span>{{ link.title }}</span></a>{% endfor %}</nav> <div class="hdr-cta"> <a aria-label="Cart" class="cart-btn" href="{{ routes.cart_url }}"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" width="20"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"></path><circle cx="10" cy="20" r="1.3"></circle><circle cx="17" cy="20" r="1.3"></circle></svg><span class="n" data-cart-count="" {% if cart.item_count == 0 %}data-zero{% endif %}>{{ cart.item_count }}</span></a> {% if section.settings.cta_label != blank %}<a class="btn btn-primary btn-sm" href="{{ cta_url }}">{{ section.settings.cta_label }}</a>{% endif %} <button aria-controls="sheet" aria-expanded="false" aria-label="Menu" class="menu-btn"><i></i></button> </div> </div> </header>
+<nav aria-label="Menu" class="sheet" id="sheet">{% if section.settings.show_home %}<a class="big" href="{{ routes.root_url }}"><small>01</small>Home</a>{% endif %}{% for link in linklists[hmenu].links %}<a class="big" href="{{ link.url }}"><small>{{ forloop.index | plus: 1 | prepend: "0" | slice: -2, 2 }}</small>{{ link.title }}</a>{% endfor %}  <div class="more">{% for col in linklists[fmenu].links %}{% if col.links.size > 0 %}{% for link in col.links %}<a href="{{ link.url }}">{{ link.title }}</a>{% endfor %}{% else %}<a href="{{ col.url }}">{{ col.title }}</a>{% endif %}{% endfor %}</div> {% if section.settings.cta_label_long != blank %}<a class="btn btn-primary" href="{{ cta_url }}">{{ section.settings.cta_label_long }}</a>{% endif %} </nav>
+{% if section.settings.cta_label_long != blank %}<nav aria-label="Quick actions" class="mbar"><a aria-label="Cart" class="cart-btn" href="{{ routes.cart_url }}"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" width="20"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"></path><circle cx="10" cy="20" r="1.3"></circle><circle cx="17" cy="20" r="1.3"></circle></svg><span class="n" data-cart-count="" {% if cart.item_count == 0 %}data-zero{% endif %}>{{ cart.item_count }}</span></a><a class="btn btn-primary" href="{{ cta_url }}">{{ section.settings.cta_label_long }}</a></nav>{% endif %}
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "header", "content": "Logo" },
+    { "type": "image_picker", "id": "logo", "label": "Logo mark", "info": "Small square mark shown before the wordmark. Leave empty for the built in gear." },
+    { "type": "text", "id": "logo_text", "label": "Wordmark text", "default": "AUTOPHILES" },
+    { "type": "checkbox", "id": "logo_tm", "label": "Show ™ after the wordmark", "default": true },
+    { "type": "header", "content": "Menu" },
+    { "type": "checkbox", "id": "show_home", "label": "Show a Home link first", "default": true },
+    { "type": "link_list", "id": "menu", "label": "Main menu", "default": "main-menu" },
+    { "type": "link_list", "id": "menu_more", "label": "Extra links in the phone menu", "info": "Usually the footer menu." },
+    { "type": "header", "content": "Button" },
+    { "type": "text", "id": "cta_label", "label": "Header button label", "default": "Pre-order" },
+    { "type": "text", "id": "cta_label_long", "label": "Phone bar button label", "default": "Pre-order the Starter Deck · $29.99", "info": "Shown in the phone menu and the sticky bar at the bottom on phones. Leave empty to hide the bar." },
+    { "type": "url", "id": "cta_url", "label": "Button link", "info": "Leave empty to link to the shop." }
+  ],
+  "enabled_on": { "groups": ["header"] }
+}
+{% endschema %}

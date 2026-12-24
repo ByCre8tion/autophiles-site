@@ -1,19 +1,25 @@
-<section class="dk-sec dk-cream2"><div class="wrap sub-split"> <aside class="sub-aside"> <p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p> <h2 class="sub-h">{{ section.settings.heading }}</h2> <ul class="sub-list"> <li><i>{{ section.settings.item_1_number }}</i><b>{{ section.settings.item_1_title }}</b><span>{{ section.settings.item_1_text }}</span></li> <li><i>{{ section.settings.item_2_number }}</i><b>{{ section.settings.item_2_title }}</b><span>{{ section.settings.item_2_text }}</span></li> <li><i>{{ section.settings.item_3_number }}</i><b>{{ section.settings.item_3_title }}</b><span>{{ section.settings.item_3_text }}</span></li> </ul> </aside> {% form 'contact', class: 'form dk-form dk-card', id: 'form-correction' %}<input name="contact[form]" type="hidden" value="correction"/> <div class="fh"><b>Correction slip</b><small>{{ section.settings.note }}</small></div> <div class="two"><label class="f">Name<input autocomplete="name" name="contact[name]" required=""/></label><label class="f">Email<input autocomplete="email" name="contact[email]" placeholder="you@garage.com" required="" type="email"/></label></div> <div class="two"><label class="f">Card ID or vehicle name<input autocapitalize="characters" autocorrect="off" name="contact[card]" placeholder="DB-0011" required=""/></label><label class="f">Question<select name="contact[q]" required=""><option value="">Choose one</option><option>Q1</option><option>Q2</option><option>Q3</option></select></label></div> <label class="f">What’s wrong<textarea name="contact[what]" required=""></textarea></label> <label class="f">Source link<input name="contact[src]" placeholder="https://" type="url"/></label> {% if form.posted_successfully? %}<p class="ok" tabindex="-1">Sent. We will be in touch.</p>{% endif %}{{ form.errors | default_errors }} <div class="ff"><small>{{ section.settings.note_2 }}</small><button class="btn btn-primary" type="submit"> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></button></div> {% endform %} </div></section>
+<section class="dk-sec dk-cream2"><div class="wrap sub-split"> <aside class="sub-aside"> {% if section.settings.show_kicker %}<p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p>{% endif %} <h2 class="sub-h">{{ section.settings.heading }}</h2> <ul class="sub-list"> <li><i>{{ section.settings.item_1_number }}</i><b>{{ section.settings.item_1_title }}</b><span>{{ section.settings.item_1_text }}</span></li> <li><i>{{ section.settings.item_2_number }}</i><b>{{ section.settings.item_2_title }}</b><span>{{ section.settings.item_2_text }}</span></li> <li><i>{{ section.settings.item_3_number }}</i><b>{{ section.settings.item_3_title }}</b><span>{{ section.settings.item_3_text }}</span></li> </ul> </aside> {% form 'contact', class: 'form dk-form dk-card', id: 'form-correction' %}<input name="contact[form]" type="hidden" value="correction"/> <div class="fh"><b>Correction slip</b><small>{{ section.settings.note }}</small></div> <div class="two"><label class="f">Name<input autocomplete="name" name="contact[name]" required=""/></label><label class="f">Email<input autocomplete="email" name="contact[email]" placeholder="you@garage.com" required="" type="email"/></label></div> <div class="two"><label class="f">Card ID or vehicle name<input autocapitalize="characters" autocorrect="off" name="contact[card]" placeholder="DB-0011" required=""/></label><label class="f">Question<select name="contact[q]" required=""><option value="">Choose one</option><option>Q1</option><option>Q2</option><option>Q3</option></select></label></div> <label class="f">What’s wrong<textarea name="contact[what]" required=""></textarea></label> <label class="f">Source link<input name="contact[src]" placeholder="https://" type="url"/></label> {% if form.posted_successfully? %}<p class="ok" tabindex="-1">Sent. We will be in touch.</p>{% endif %}{{ form.errors | default_errors }} <div class="ff"><small>{{ section.settings.note_2 }}</small><button class="btn btn-primary" type="submit"> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></button></div> {% endform %} </div></section>
 
 {% schema %}
 {
-  "name": "Correction · Form",
+  "name": "Card correction form",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_kicker",
+      "label": "Show subheading",
+      "default": true
+    },
     {
       "type": "text",
       "id": "kicker_number",
-      "label": "Kicker number",
+      "label": "Subheading number",
       "default": "02"
     },
     {
       "type": "text",
       "id": "kicker",
-      "label": "Kicker",
+      "label": "Subheading",
       "default": "What helps"
     },
     {
@@ -97,7 +103,7 @@
   ],
   "presets": [
     {
-      "name": "Correction · Form"
+      "name": "Card correction form"
     }
   ]
 }

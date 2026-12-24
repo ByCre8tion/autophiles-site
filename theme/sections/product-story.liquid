@@ -1,7 +1,7 @@
 <section class="dk-sec dk-cream2 pdp-sec">
   <div class="wrap aik" style="align-items:start">
     <div>
-      <p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p>
+      {% if section.settings.show_kicker %}<p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p>{% endif %}
       {% if section.settings.heading != blank %}<h2 class="h2"><span class="mask"><span>{{ section.settings.heading }}</span></span></h2>{% endif %}
       {%- for block in section.blocks -%}
         {%- if block.type == 'paragraph' -%}<p class="lead" style="margin-top:16px" {{ block.shopify_attributes }}>{{ block.settings.text }}</p>{%- endif -%}
@@ -19,21 +19,92 @@
 </section>
 {% schema %}
 {
-  "name": "Product · Story",
+  "name": "Product story",
   "settings": [
-    { "type": "text", "id": "kicker_number", "label": "Kicker number", "default": "01" },
-    { "type": "text", "id": "kicker", "label": "Kicker", "default": "About this deck" },
-    { "type": "text", "id": "heading", "label": "Heading" },
-    { "type": "checkbox", "id": "use_description", "label": "Also show the product description from admin", "default": false },
-    { "type": "header", "content": "What's inside card" },
-    { "type": "text", "id": "inside_number", "label": "Card kicker number", "default": "02" },
-    { "type": "text", "id": "inside_kicker", "label": "Card kicker", "default": "What’s inside" }
+    {
+      "type": "checkbox",
+      "id": "show_kicker",
+      "label": "Show subheading",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "kicker_number",
+      "label": "Subheading number",
+      "default": "01"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Subheading",
+      "default": "About this deck"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_description",
+      "label": "Also show the product description from admin",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "What's inside card"
+    },
+    {
+      "type": "text",
+      "id": "inside_number",
+      "label": "Card subheading number",
+      "default": "02"
+    },
+    {
+      "type": "text",
+      "id": "inside_kicker",
+      "label": "Card subheading",
+      "default": "What’s inside"
+    }
   ],
   "blocks": [
-    { "type": "paragraph", "name": "Paragraph", "settings": [ { "type": "textarea", "id": "text", "label": "Text" } ] },
-    { "type": "inside", "name": "What's inside item", "settings": [ { "type": "text", "id": "name", "label": "Item", "default": "Cards" }, { "type": "text", "id": "qty", "label": "Quantity", "default": "Qty 202" } ] },
-    { "type": "@app" }
+    {
+      "type": "paragraph",
+      "name": "Paragraph",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "inside",
+      "name": "What's inside item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Item",
+          "default": "Cards"
+        },
+        {
+          "type": "text",
+          "id": "qty",
+          "label": "Quantity",
+          "default": "Qty 202"
+        }
+      ]
+    },
+    {
+      "type": "@app"
+    }
   ],
-  "presets": [ { "name": "Product · Story" } ]
+  "presets": [
+    {
+      "name": "Product story"
+    }
+  ]
 }
 {% endschema %}

@@ -1,8 +1,8 @@
-<section class="dk-sec dk-paper" id="legacy"><div class="wrap sb-legacy"> <div class="sb-legacy-ph" data-rise=""> <figure class="polaroid tacked" style="--tilt:-3deg"> <span class="ph"><img alt="" data-gen="r-sb-jacket" decoding="async" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-sb-jacket.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption }}</span><span class="dymo">{{ section.settings.caption_tag }}</span></figcaption> </figure> </div> <div> <div class="dhead-l"><p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p><h2 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h2></div> <p class="lead">{{ section.settings.lead }}</p> <div class="sb-points"> <div><b>A tribute to nostalgia</b><p>{{ section.settings.paragraph }}</p></div> <div><b>Built for the community</b><p>{{ section.settings.paragraph_2 }}</p></div> </div> <div class="sb-cta"><a class="btn btn-line" href='{{ section.settings.button_link | default: "https://squarebodysyndicate.com" }}' rel="noopener" target="_blank"> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></a><a class="btn btn-line" href='{{ section.settings.button_2_link | default: "https://www.instagram.com/squarebodysyndicate/" }}' rel="noopener" target="_blank"> {{ section.settings.button_2_label }} </a></div> </div> </div></section>
+<section class="dk-sec dk-paper" id="legacy"><div class="wrap sb-legacy"> <div class="sb-legacy-ph" data-rise=""> <figure class="polaroid tacked" style="--tilt:-3deg"> <span class="ph"><img alt="" data-gen="r-sb-jacket" decoding="async" loading="lazy" src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1800 }}{% else %}{{ 'r-sb-jacket.jpg' | asset_url }}{% endif %}"/></span> <figcaption><span>{{ section.settings.caption }}</span><span class="dymo">{{ section.settings.caption_tag }}</span></figcaption> </figure> </div> <div> <div class="dhead-l">{% if section.settings.show_kicker %}<p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p>{% endif %}<h2 class="h2">{% if section.settings.heading_line_1 != blank %}<span class="mask"><span>{{ section.settings.heading_line_1 }}</span></span>{% endif %}{% if section.settings.heading_line_2 != blank %}<span class="mask"><span>{{ section.settings.heading_line_2 }}</span></span>{% endif %}{% if section.settings.heading_line_3 != blank %}<span class="mask"><span>{{ section.settings.heading_line_3 }}</span></span>{% endif %}</h2></div> <p class="lead">{{ section.settings.lead }}</p> <div class="sb-points"> <div><b>A tribute to nostalgia</b><p>{{ section.settings.paragraph }}</p></div> <div><b>Built for the community</b><p>{{ section.settings.paragraph_2 }}</p></div> </div> <div class="sb-cta"><a class="btn btn-line" href='{{ section.settings.button_link | default: "https://squarebodysyndicate.com" }}' rel="noopener" target="_blank"> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></a><a class="btn btn-line" href='{{ section.settings.button_2_link | default: "https://www.instagram.com/squarebodysyndicate/" }}' rel="noopener" target="_blank"> {{ section.settings.button_2_label }} </a></div> </div> </div></section>
 
 {% schema %}
 {
-  "name": "Squarebody · Legacy",
+  "name": "Squarebody legacy",
   "settings": [
     {
       "type": "image_picker",
@@ -22,15 +22,21 @@
       "default": "Where it started"
     },
     {
+      "type": "checkbox",
+      "id": "show_kicker",
+      "label": "Show subheading",
+      "default": true
+    },
+    {
       "type": "text",
       "id": "kicker_number",
-      "label": "Kicker number",
+      "label": "Subheading number",
       "default": "03"
     },
     {
       "type": "text",
       "id": "kicker",
-      "label": "Kicker",
+      "label": "Subheading",
       "default": "Reviving the legacy"
     },
     {
@@ -53,13 +59,13 @@
     {
       "type": "textarea",
       "id": "lead",
-      "label": "Lead text",
+      "label": "Body text",
       "default": "Squarebody Syndicate celebrates GM’s 1973 to 1987 trucks. It started with a blue and white 1973 GMC that brought back founder Joe Yezzi’s memories of working on trucks with his father."
     },
     {
       "type": "text",
       "id": "paragraph",
-      "label": "Paragraph",
+      "label": "Paragraph 1",
       "default": "Restoring one with a parent, or buying one as a first ride. These trucks carry the memory."
     },
     {
@@ -71,13 +77,13 @@
     {
       "type": "text",
       "id": "button_label",
-      "label": "Button label",
+      "label": "Button 1 label",
       "default": "squarebodysyndicate.com"
     },
     {
       "type": "url",
       "id": "button_link",
-      "label": "Button link"
+      "label": "Button 1 link"
     },
     {
       "type": "text",
@@ -93,7 +99,7 @@
   ],
   "presets": [
     {
-      "name": "Squarebody · Legacy"
+      "name": "Squarebody legacy"
     }
   ]
 }

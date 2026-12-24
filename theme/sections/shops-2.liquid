@@ -1,19 +1,25 @@
-<section class="dk-sec dk-cream2"><div class="wrap sub-split"> <aside class="sub-aside"> <p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p> <h2 class="sub-h">{{ section.settings.heading }}</h2> <ul class="sub-list"> <li><i>{{ section.settings.item_1_number }}</i><b>{{ section.settings.item_1_title }}</b><span>{{ section.settings.item_1_text }}</span></li> <li><i>{{ section.settings.item_2_number }}</i><b>{{ section.settings.item_2_title }}</b><span>{{ section.settings.item_2_text }}</span></li> <li><i>{{ section.settings.item_3_number }}</i><b>{{ section.settings.item_3_title }}</b><span>{{ section.settings.item_3_text }}</span></li> <li><i>{{ section.settings.item_4_number }}</i><b>{{ section.settings.item_4_title }}</b><span>{{ section.settings.item_4_text }}</span></li> </ul> </aside> {% form 'contact', class: 'form dk-form dk-card', id: 'form-shops' %}<input name="contact[form]" type="hidden" value="shops"/> <div class="fh"><b>Wholesale interest</b><small>{{ section.settings.note }}</small></div> <div class="two"><label class="f">Business name<input autocomplete="organization" name="contact[biz]" required=""/></label><label class="f">Contact name<input autocomplete="name" name="contact[name]" required=""/></label></div> <div class="two"><label class="f">Email<input autocomplete="email" name="contact[email]" placeholder="you@garage.com" required="" type="email"/></label><label class="f">Phone<input autocomplete="tel" name="contact[phone]" placeholder="(555) 555 0199" type="tel"/></label></div> <div class="two"><label class="f">City/State<input name="contact[city]" required=""/></label><label class="f">Business type<select name="contact[type]" required=""><option value="">Choose one</option><option>Auto shop</option><option>Parts store</option><option>Garage</option><option>Game store</option><option>Other</option></select></label></div> <label class="f">Estimated monthly units<input inputmode="numeric" name="contact[units]"/></label> <label class="f">Notes<textarea name="contact[notes]"></textarea></label> {% if form.posted_successfully? %}<p class="ok" tabindex="-1">Sent. We will be in touch.</p>{% endif %}{{ form.errors | default_errors }} <div class="ff"><small>{{ section.settings.note_2 }}</small><button class="btn btn-primary" type="submit"> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></button></div> {% endform %} </div></section>
+<section class="dk-sec dk-cream2"><div class="wrap sub-split"> <aside class="sub-aside"> {% if section.settings.show_kicker %}<p class="dl"><b>{{ section.settings.kicker_number }}</b> {{ section.settings.kicker }}</p>{% endif %} <h2 class="sub-h">{{ section.settings.heading }}</h2> <ul class="sub-list"> <li><i>{{ section.settings.item_1_number }}</i><b>{{ section.settings.item_1_title }}</b><span>{{ section.settings.item_1_text }}</span></li> <li><i>{{ section.settings.item_2_number }}</i><b>{{ section.settings.item_2_title }}</b><span>{{ section.settings.item_2_text }}</span></li> <li><i>{{ section.settings.item_3_number }}</i><b>{{ section.settings.item_3_title }}</b><span>{{ section.settings.item_3_text }}</span></li> <li><i>{{ section.settings.item_4_number }}</i><b>{{ section.settings.item_4_title }}</b><span>{{ section.settings.item_4_text }}</span></li> </ul> </aside> {% form 'contact', class: 'form dk-form dk-card', id: 'form-shops' %}<input name="contact[form]" type="hidden" value="shops"/> <div class="fh"><b>Wholesale interest</b><small>{{ section.settings.note }}</small></div> <div class="two"><label class="f">Business name<input autocomplete="organization" name="contact[biz]" required=""/></label><label class="f">Contact name<input autocomplete="name" name="contact[name]" required=""/></label></div> <div class="two"><label class="f">Email<input autocomplete="email" name="contact[email]" placeholder="you@garage.com" required="" type="email"/></label><label class="f">Phone<input autocomplete="tel" name="contact[phone]" placeholder="(555) 555 0199" type="tel"/></label></div> <div class="two"><label class="f">City/State<input name="contact[city]" required=""/></label><label class="f">Business type<select name="contact[type]" required=""><option value="">Choose one</option><option>Auto shop</option><option>Parts store</option><option>Garage</option><option>Game store</option><option>Other</option></select></label></div> <label class="f">Estimated monthly units<input inputmode="numeric" name="contact[units]"/></label> <label class="f">Notes<textarea name="contact[notes]"></textarea></label> {% if form.posted_successfully? %}<p class="ok" tabindex="-1">Sent. We will be in touch.</p>{% endif %}{{ form.errors | default_errors }} <div class="ff"><small>{{ section.settings.note_2 }}</small><button class="btn btn-primary" type="submit"> {{ section.settings.button_label }} <svg aria-hidden="true" class="ico" style="width:18px;height:18px"><use href="#i-arrow"></use></svg></button></div> {% endform %} </div></section>
 
 {% schema %}
 {
-  "name": "Shops · Form",
+  "name": "Shops form",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_kicker",
+      "label": "Show subheading",
+      "default": true
+    },
     {
       "type": "text",
       "id": "kicker_number",
-      "label": "Kicker number",
+      "label": "Subheading number",
       "default": "02"
     },
     {
       "type": "text",
       "id": "kicker",
-      "label": "Kicker",
+      "label": "Subheading",
       "default": "Who it’s for"
     },
     {
@@ -115,7 +121,7 @@
   ],
   "presets": [
     {
-      "name": "Shops · Form"
+      "name": "Shops form"
     }
   ]
 }
