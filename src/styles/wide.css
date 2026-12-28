@@ -1,0 +1,159 @@
+/* AUTOPHILES wide screens (Dec 28, 2026). Loads last.
+   Everything here sits behind min-width: 1441px, so phones and laptops stay exactly as they were.
+   --g is the width beyond 1440 (0 at 1440, 1120 at 2560, stops at 1360), --cw is the real content width.
+   Sizes start at their 1440 value and grow with --g, so nothing jumps while the window is resized. */
+
+@media (min-width: 1441px) {
+  :root {
+    --g: clamp(0px, 100vw - 1440px, 1360px);
+    --max: min(calc(1360px + var(--g) * 1.1), 2640px);
+    --gutter: calc(64px + clamp(0px, 100vw - 1600px, 1200px) * .04);
+    --cw: calc(min(var(--max), 100vw) - 2 * var(--gutter));
+    --sec: calc(144px + var(--g) * .02);
+  }
+  /* Every rem in the site grows from here: 16px at 1440, 20px at 2560 */
+  html { font-size: calc(100% + var(--g) * .0036); }
+  body { font-size: 1.0625rem; }
+
+  /* ---------- Headings follow the content width ---------- */
+  .h2 { font-size: min(calc(1rem + 5vw), 8rem); }
+  .h1 { font-size: min(calc(1rem + 7vw), 9.5rem); }
+  .dk-h2 { font-size: min(calc(1rem + 7vw), 11rem); }
+  .dhead { margin-bottom: calc(86px + var(--g) * .012); }
+
+  /* ---------- Header and buttons ---------- */
+  .hdr-in { min-height: calc(72px + var(--g) * .014); }
+  .nav { gap: calc(4px + var(--g) * .01); }
+  .logo .mark-img { width: 2.75rem; }
+  .btn, .btn-primary { min-height: 3.25rem; padding-inline: 1.625rem; }
+  .btn-sm { min-height: 2.625rem; padding-inline: 1rem; }
+  .cart-btn { width: 2.875rem; height: 2.875rem; }
+
+  /* ---------- Home: hero ---------- */
+  .dk-display { font-size: calc(10rem + var(--g) * .05); }
+  .dk-hand { min-height: calc(640px + var(--g) * .2); }
+  .dk-hand-cards { width: calc(270px + var(--g) * .13); }
+
+  /* ---------- Home: statement and lineup ---------- */
+  .dk-statement { font-size: min(calc(1rem + 4.6vw), 7.5rem); }
+  .dk-buy .dk-spec { align-content: center; min-height: calc(640px + var(--g) * .27); }
+  .dk-price { font-size: calc(6.4rem + var(--g) * .04); margin-top: calc(var(--g) * .014); }
+  .dk-line { gap: calc(20px + var(--g) * .009); margin-top: calc(40px + var(--g) * .009); }
+  .dk-prod-b { padding: 1.125rem 1.25rem 1.25rem; }
+  .dk-prod-t { font-size: calc(1.25rem + var(--g) * .004); }
+
+  /* ---------- Home: Polaroid rows. One set is always wider than the screen, so the loop never shows a gap ---------- */
+  .pmq .polaroid { width: max(calc(273px + var(--g) * .1), 13.5vw); }
+
+  /* ---------- Home: deal yourself in ---------- */
+  .dk-deal .dk-cut-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .dk-deal .dk-cut-head .dk-h2 { grid-area: 1 / 1; }
+  .dk-deal .dk-cut-head .dl { grid-area: 1 / 2; }
+  .dk-deal .dk-cut-head .dk-deal-lead { grid-area: 2 / 1; }
+  .dk-deal .pc-stat { width: calc(124px + var(--g) * .1); }
+  .motion .dk-deal .dk-pile { width: calc(134px + var(--g) * .1); }
+  .dk-deal .pc-stat .pc-big { font-size: calc(2.9rem + var(--g) * .032); }
+  .dk-deal .pc-stat .pc-s { font-size: calc(.625rem + var(--g) * .003); }
+  .pc-stat.pc-face .pc-face-hd { font-size: calc(.5rem + var(--g) * .0045); }
+  .pc-stat.pc-face .pc-face-ap { font-size: calc(.75rem + var(--g) * .006); }
+
+  /* ---------- Shop and product cards ---------- */
+  .pgrid { gap: calc(16px + var(--g) * .014); }
+  .pcard .bd { padding: 1.125rem 1.25rem 1.375rem; }
+
+  /* ---------- Product page ---------- */
+  .pdp { gap: calc(72px + var(--g) * .03); }
+  .thumbs button { flex-basis: calc(80px + var(--g) * .04); height: calc(80px + var(--g) * .04); }
+
+  /* ---------- About ---------- */
+  .dk-inspect { max-width: calc(480px + var(--g) * .24); }
+  .dk-checks { max-width: calc(560px + var(--g) * .36); }
+  main#main .ab-h { font-size: calc(3.75rem + var(--g) * .016); }
+  main#main .ab-story-ph { min-height: calc(520px + var(--g) * .22); }
+
+  /* ---------- Squarebody ---------- */
+  main#main .sb-hero { min-height: min(92svh, calc(860px + var(--g) * .25)); }
+  main#main .sb-hero .sb-h1 { font-size: min(calc(1rem + 8vw), 12rem); }
+  main#main .sb-rows { max-width: calc(460px + var(--g) * .27); }
+  main#main .sb-cards-row img { width: max(200px, calc((100% - 8 * 14px - 8px) / 9)); }
+  main#main .sb-tiles { gap: calc(16px + var(--g) * .009); }
+  main#main .sb-tile-b { left: 1.125rem; right: 1.125rem; bottom: 1.125rem; }
+  main#main .sb-legacy-ph { max-width: calc(420px + var(--g) * .26); }
+  main#main .sb-points { max-width: calc(620px + var(--g) * .33); }
+  main#main .sb-builds { gap: calc(22px + var(--g) * .012); }
+  main#main .sb-sample { max-width: 110ch; }
+  main#main .sb-swag-ph { min-height: calc(470px + var(--g) * .36); }
+
+  /* ---------- How to Play ---------- */
+  .dk-steps { --tab: 4.5rem; }
+  .dk-step { height: clamp(400px, calc(100svh - var(--top) - 3 * var(--tab) - 28px), calc(560px + var(--g) * .22)); }
+  .dk-step-n { font-size: calc(7.4rem + var(--g) * .06); }
+  main#main .gm { gap: calc(24px + var(--g) * .012); }
+  main#main .board-wall { gap: calc(32px + var(--g) * .018) calc(24px + var(--g) * .022); }
+  main#main .board-receipt { width: 100%; max-width: calc(380px + var(--g) * .2); }
+  main#main .board-receipt .receipt { width: 100%; max-width: none; font-size: calc(.8125rem + var(--g) * .0018); }
+
+  /* ---------- FAQ, forms, terms, cart, 404 ---------- */
+  main#main .lookup { max-width: calc(520px + var(--g) * .2); }
+  main#main .wrap[style*="1080px"] { max-width: min(var(--max), calc(1080px + var(--g) * 1.7)) !important; }
+  main#main .invoice { max-width: calc(1040px + var(--g) * .42); }
+  main#main .inv-empty { grid-template-columns: minmax(0, 1fr) calc(260px + var(--g) * .12); }
+  main#main .inv-grid { grid-template-columns: minmax(0, 1fr) calc(360px + var(--g) * .1); }
+  main#main .tow { max-width: calc(520px + var(--g) * .13); }
+  main#main .tow .h1 { font-size: calc(115px + var(--g) * .03); }
+
+  /* ---------- Footer: the wordmark runs edge to edge ---------- */
+  .ftr .cut-mark { font-size: calc(var(--cw) * .157 + var(--g) * .014); }
+  .ftr-badge img { width: calc(200px + var(--g) * .07); }
+}
+
+/* Really wide: enough room to put more side by side */
+@media (min-width: 1700px) {
+  /* Home hero: enough room to keep “Know your” on one line */
+  .dk-hero-in { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+
+  /* Three product cards: a wider photo, so a card still fits the screen */
+  .pcard .slot { aspect-ratio: 5 / 4; }
+  /* Only two product cards: photo left, text right, so the row is full */
+  .pgrid:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pgrid:has(> :nth-child(2):last-child) > .pcard { flex-direction: row; }
+  .pgrid:has(> :nth-child(2):last-child) > .pcard > :first-child { flex: 0 0 54%; }
+  .pgrid:has(> :nth-child(2):last-child) .pcard .slot { height: 100%; border-bottom: 0; border-right: 1.5px solid var(--ink); }
+  .pgrid:has(> :nth-child(2):last-child) .pcard .bd { padding: 1.75rem; gap: 12px; }
+  .pgrid:has(> :nth-child(2):last-child) .pcard .h3 { font-size: calc(1.75rem + var(--g) * .008); }
+  .pgrid:has(> :nth-child(2):last-child) .pcard .bd p { font-size: 1.0625rem; }
+
+  /* Lineup photo: a little narrower next to the taller spec sheet, so the box keeps air above and below */
+  .dk-buy { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+
+  /* Truck cards: as tall as their text, not a fixed card shape with an empty lower half */
+  main#main .sb-build { aspect-ratio: auto; padding: 3.75rem 1.75rem 4rem; }
+  main#main .sb-build h3 { font-size: calc(1.75rem + var(--g) * .008); }
+  main#main .sb-build p { font-size: 1.0625rem; }
+
+  /* Product page: thumbnails stand next to the photo */
+  .gal:has(> .thumbs) { display: grid; grid-template-columns: minmax(0, 1fr) calc(80px + var(--g) * .04); gap: calc(10px + var(--g) * .008); align-items: start; }
+  .gal .thumbs { flex-direction: column; margin-top: 0; gap: calc(10px + var(--g) * .008); }
+  .gal .thumbs button { flex: 0 0 auto; width: 100%; }
+
+  /* Product story: the contents card travels with the long text */
+  .aik > .pdp-in { position: sticky; top: 7.5rem; }
+
+  /* No contents card on this product: title left, text right, so neither half is empty */
+  .aik > div:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; grid-template-rows: auto auto auto 1fr; }
+  .aik > div:only-child > .h2 { grid-column: 1; grid-row: 2 / 5; }
+  .aik > div:only-child > .lead { grid-column: 2; grid-row: 2; margin-top: 0 !important; }
+  .aik > div:only-child > .lead + .lead { grid-row: 3; margin-top: 16px !important; }
+
+  /* Questions and terms in two columns: short lines, half the scroll */
+  main#main .tickets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(64px + var(--g) * .04); align-items: start; }
+  .sub-terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(64px + var(--g) * .03); }
+  .sub-terms > div { grid-template-columns: 2.75rem minmax(0, 12rem) minmax(0, 1fr); align-content: start; }
+
+  /* How to Play film: wide frame, so it fits one screen */
+  main#main .htp-video { aspect-ratio: 2.2 / 1; }
+
+  /* Footer small print: links left, year right, text at a readable length */
+  .ftr .legal { grid-template-columns: minmax(0, 1fr) auto; }
+  .ftr .legal > p:nth-of-type(1) { grid-row: 2; grid-column: 1 / -1; max-width: 120ch !important; }
+}
